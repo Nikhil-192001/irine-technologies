@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Solutions | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+    <style>
+        /* =====================================================
+   NETWORKING SOLUTIONS - PREMIUM DARK 3D DESIGN
+===================================================== */
+
+        .netx-page {
+            --netx-bg: #070d18;
+            --netx-card: #0d1828;
+            --netx-cyan: #00e5ff;
+            --netx-blue: #168cff;
+            --netx-text: #f3f8ff;
+            --netx-muted: #9aabc0;
+            background: var(--netx-bg);
+            color: var(--netx-text);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .netx-page * {
+            box-sizing: border-box;
+        }
+
+        .netx-page a {
+            text-decoration: none;
+        }
+
+        .netx-page section {
+            position: relative;
+        }
+
+        /* HERO */
+
+        .netx-hero {
+            min-height: 720px;
+            display: flex;
+            align-items: center;
+            padding: 130px 0;
+            background:
+                radial-gradient(ellipse at 80% 45%, rgba(0, 135, 255, .12), transparent 38%),
+                linear-gradient(120deg, #070d18, #091526 65%, #07101d);
+        }
+
+        .netx-grid-bg {
+            position: absolute;
+            inset: 0;
+            opacity: .16;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, .12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, .12) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to right, transparent, black);
+        }
+
+        .netx-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .netx-glow-one {
+            background: rgba(0, 195, 255, .15);
+            top: 10%;
+            right: 10%;
+        }
+
+        .netx-glow-two {
+            background: rgba(0, 93, 255, .12);
+            bottom: -15%;
+            left: 15%;
+        }
+
+        .netx-tag,
+        .netx-section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--netx-cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .netx-tag {
+            display: inline-flex;
+            padding: 11px 16px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            background: rgba(0, 229, 255, .06);
+            border-radius: 50px;
+            margin-bottom: 25px;
+        }
+
+        .netx-live-dot,
+        .netx-status-dot {
+            width: 8px;
+            height: 8px;
+            display: inline-block;
+            border-radius: 50%;
+            background: #00f5a0;
+            box-shadow: 0 0 12px #00f5a0;
+            animation: netxPulse 1.5s infinite;
+        }
+
+        .netx-content h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .netx-content h1 span,
+        .netx-heading h2 span,
+        .netx-infra-title span,
+        .netx-cta h2 span {
+            background: linear-gradient(90deg, #00e5ff, #168cff, #8c7bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .netx-content>p,
+        .netx-infra-desc {
+            color: var(--netx-muted);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 570px;
+        }
+
+        .netx-hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .netx-btn-primary,
+        .netx-btn-outline {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 23px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .35s ease;
+        }
+
+        .netx-btn-primary {
+            color: #06111e;
+            background: linear-gradient(110deg, #00e5ff, #168cff);
+            box-shadow: 0 8px 30px rgba(0, 177, 255, .22);
+        }
+
+        .netx-btn-primary:hover {
+            color: #06111e;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 177, 255, .4);
+        }
+
+        .netx-btn-outline {
+            color: #fff;
+            border: 1px solid rgba(0, 229, 255, .35);
+            background: rgba(255, 255, 255, .025);
+        }
+
+        .netx-btn-outline:hover {
+            color: var(--netx-cyan);
+            border-color: var(--netx-cyan);
+            transform: translateY(-5px);
+        }
+
+        .netx-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 55px;
+        }
+
+        .netx-stats h3 {
+            color: var(--netx-cyan);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .netx-stats span {
+            color: #8295ad;
+            font-size: 11px;
+        }
+
+
+        /* 3D NETWORK ANIMATION */
+
+        .netx-visual {
+            position: relative;
+            height: 530px;
+            max-width: 580px;
+            margin: auto;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        .netx-orbit {
+            position: absolute;
+            width: 410px;
+            height: 410px;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(0, 229, 255, .15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(65deg);
+            animation: netxOrbit 18s linear infinite;
+        }
+
+        .netx-orbit-two {
+            width: 330px;
+            height: 330px;
+            border-color: rgba(22, 140, 255, .3);
+            transform: translate(-50%, -50%) rotateX(65deg) rotateZ(45deg);
+            animation-direction: reverse;
+        }
+
+        .netx-orbit-three {
+            width: 490px;
+            height: 490px;
+            border-style: dashed;
+            border-color: rgba(0, 229, 255, .09);
+        }
+
+        .netx-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 160px;
+            height: 160px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #103d5a, #07192d);
+            border: 2px solid rgba(0, 229, 255, .7);
+            box-shadow:
+                0 0 25px rgba(0, 229, 255, .3),
+                inset 0 0 35px rgba(0, 229, 255, .15);
+            transform: translate(-50%, -50%);
+            animation: netxCoreFloat 4s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .netx-core-inner {
+            width: 125px;
+            height: 125px;
+            border: 1px solid rgba(0, 229, 255, .3);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #10486b, #081a2b);
+        }
+
+        .netx-core-inner i {
+            font-size: 38px;
+            color: var(--netx-cyan);
+            margin-bottom: 9px;
+            filter: drop-shadow(0 0 12px var(--netx-cyan));
+        }
+
+        .netx-core-inner span {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .netx-core-inner small {
+            color: #00efa8;
+            font-size: 8px;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .netx-node {
+            position: absolute;
+            z-index: 5;
+            width: 88px;
+            height: 88px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(0, 229, 255, .35);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(20, 51, 76, .95), rgba(7, 19, 34, .98));
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .4), inset 0 0 20px rgba(0, 229, 255, .04);
+            animation: netxNodeFloat 4s ease-in-out infinite;
+        }
+
+        .netx-node i {
+            color: var(--netx-cyan);
+            font-size: 25px;
+        }
+
+        .netx-node span {
+            font-size: 8px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #b9d3e9;
+        }
+
+        .node-one {
+            top: 4%;
+            left: 40%;
+        }
+
+        .node-two {
+            top: 25%;
+            right: 0;
+            animation-delay: .5s;
+        }
+
+        .node-three {
+            bottom: 9%;
+            right: 9%;
+            animation-delay: 1s;
+        }
+
+        .node-four {
+            bottom: 4%;
+            left: 38%;
+            animation-delay: 1.5s;
+        }
+
+        .node-five {
+            bottom: 28%;
+            left: 0;
+            animation-delay: 2s;
+        }
+
+        .node-six {
+            top: 25%;
+            left: 3%;
+            animation-delay: 2.5s;
+        }
+
+        .netx-network-lines {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .netx-line {
+            position: absolute;
+            height: 1px;
+            width: 175px;
+            left: 50%;
+            top: 50%;
+            transform-origin: left center;
+            background: linear-gradient(90deg, var(--netx-cyan), transparent);
+            opacity: .65;
+        }
+
+        .line-a {
+            transform: rotate(-90deg);
+            width: 125px;
+        }
+
+        .line-b {
+            transform: rotate(-25deg);
+            width: 180px;
+        }
+
+        .line-c {
+            transform: rotate(45deg);
+            width: 180px;
+        }
+
+        .line-d {
+            transform: rotate(90deg);
+            width: 130px;
+        }
+
+        .line-e {
+            transform: rotate(155deg);
+            width: 185px;
+        }
+
+        .line-f {
+            transform: rotate(215deg);
+            width: 180px;
+        }
+
+        .netx-floating-card {
+            position: absolute;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid rgba(0, 229, 255, .22);
+            border-radius: 12px;
+            background: rgba(9, 25, 43, .94);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+            backdrop-filter: blur(12px);
+        }
+
+        .netx-floating-card>i {
+            font-size: 21px;
+            color: var(--netx-cyan);
+        }
+
+        .netx-floating-card strong,
+        .netx-floating-card small {
+            display: block;
+        }
+
+        .netx-floating-card strong {
+            font-size: 10px;
+        }
+
+        .netx-floating-card small {
+            color: #8298af;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .netx-card-top {
+            top: 4%;
+            right: -2%;
+            animation: netxNodeFloat 5s ease-in-out infinite;
+        }
+
+        .netx-card-bottom {
+            bottom: 2%;
+            left: -2%;
+            animation: netxNodeFloat 5s ease-in-out infinite reverse;
+        }
+
+        .netx-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--netx-cyan);
+            box-shadow: 0 0 15px var(--netx-cyan);
+            animation: netxPulse 2s infinite;
+        }
+
+        .particle-one {
+            top: 17%;
+            left: 23%;
+        }
+
+        .particle-two {
+            top: 70%;
+            right: 20%;
+            animation-delay: .4s;
+        }
+
+        .particle-three {
+            bottom: 15%;
+            left: 22%;
+            animation-delay: .8s;
+        }
+
+        .particle-four {
+            top: 45%;
+            right: 5%;
+            animation-delay: 1.2s;
+        }
+
+
+        /* INTRO */
+
+        .netx-intro {
+            padding: 85px 0;
+            background: #0a1422;
+            border-top: 1px solid rgba(0, 229, 255, .08);
+            border-bottom: 1px solid rgba(0, 229, 255, .08);
+        }
+
+        .netx-section-label span {
+            width: 27px;
+            height: 2px;
+            background: var(--netx-cyan);
+            box-shadow: 0 0 10px var(--netx-cyan);
+        }
+
+        .netx-intro h2,
+        .netx-infra-title {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 20px;
+        }
+
+        .netx-intro h2 span {
+            color: var(--netx-cyan);
+        }
+
+        .netx-intro p {
+            color: var(--netx-muted);
+            font-size: 14px;
+            line-height: 2;
+            margin: 0;
+        }
+
+
+        /* SERVICE CARDS */
+
+        .netx-services {
+            padding: 110px 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(0, 129, 255, .09), transparent 45%),
+                #070d18;
+        }
+
+        .netx-heading h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 800;
+            margin: 18px 0 12px;
+        }
+
+        .netx-heading>p {
+            color: var(--netx-muted);
+            font-size: 14px;
+        }
+
+        .netx-service-card {
+            height: 100%;
+            min-height: 280px;
+            position: relative;
+            overflow: hidden;
+            padding: 32px 27px;
+            border: 1px solid rgba(0, 229, 255, .12);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #101f32, #0a1422);
+            transition: .45s ease;
+            transform-style: preserve-3d;
+        }
+
+        .netx-service-card::before {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            top: -80px;
+            right: -70px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, .12);
+            filter: blur(30px);
+            transition: .5s;
+        }
+
+        .netx-service-card:hover {
+            transform: translateY(-12px) rotateX(3deg);
+            border-color: rgba(0, 229, 255, .55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .35), 0 0 25px rgba(0, 229, 255, .08);
+        }
+
+        .netx-service-card:hover::before {
+            transform: scale(2);
+        }
+
+        .netx-service-icon {
+            position: relative;
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            color: var(--netx-cyan);
+            font-size: 25px;
+            background: linear-gradient(145deg, rgba(0, 229, 255, .18), rgba(22, 140, 255, .07));
+            border: 1px solid rgba(0, 229, 255, .25);
+            box-shadow: 0 0 20px rgba(0, 229, 255, .06);
+            transition: .4s;
+        }
+
+        .netx-service-card:hover .netx-service-icon {
+            transform: rotateY(180deg) scale(1.08);
+            box-shadow: 0 0 25px rgba(0, 229, 255, .2);
+        }
+
+        .netx-card-number {
+            position: absolute;
+            top: 29px;
+            right: 27px;
+            color: rgba(0, 229, 255, .18);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .netx-service-card h4 {
+            position: relative;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .netx-service-card p {
+            position: relative;
+            color: #92a4ba;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 69px;
+        }
+
+        .netx-service-card a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--netx-cyan);
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 12px;
+            transition: .3s;
+        }
+
+        .netx-service-card a:hover {
+            gap: 15px;
+        }
+
+
+        /* INFRASTRUCTURE */
+
+        .netx-infrastructure {
+            padding: 110px 0;
+            background: linear-gradient(110deg, #0a1422, #0c1c30);
+        }
+
+        .netx-infra-visual {
+            min-height: 440px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 900px;
+        }
+
+        .netx-infra-ring {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            border-radius: 50%;
+            transform: rotateX(65deg);
+            box-shadow: 0 0 30px rgba(0, 229, 255, .05);
+            animation: netxOrbit 16s linear infinite;
+        }
+
+        .netx-infra-ring.ring-two {
+            width: 420px;
+            height: 420px;
+            border-style: dashed;
+            border-color: rgba(22, 140, 255, .2);
+            animation-direction: reverse;
+        }
+
+        .netx-router {
+            position: relative;
+            width: 290px;
+            height: 175px;
+            z-index: 2;
+            transform: rotateX(16deg) rotateY(-20deg);
+            animation: netxRouterFloat 5s ease-in-out infinite;
+            filter: drop-shadow(0 25px 25px rgba(0, 0, 0, .45));
+        }
+
+        .netx-router-top {
+            position: absolute;
+            width: 100%;
+            height: 45px;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: linear-gradient(145deg, #1e5879, #102a43);
+            border: 1px solid #2b7da0;
+            transform: skewY(-12deg);
+            border-radius: 9px 9px 0 0;
+        }
+
+        .netx-router-top span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--netx-cyan);
+            box-shadow: 0 0 9px var(--netx-cyan);
+        }
+
+        .netx-router-front {
+            position: absolute;
+            top: 35px;
+            width: 100%;
+            height: 125px;
+            padding: 20px;
+            border: 1px solid #24708f;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #12364e, #071725);
+            box-shadow: inset 0 0 25px rgba(0, 229, 255, .09);
+        }
+
+        .netx-router-brand {
+            font-size: 11px;
+            font-weight: 800;
+            color: #bcefff;
+            letter-spacing: 3px;
+        }
+
+        .netx-router-ports {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .netx-router-ports i {
+            width: 19px;
+            height: 15px;
+            border-radius: 3px;
+            border: 2px solid #3d7590;
+            background: #03101b;
+            box-shadow: inset 0 0 5px #00bfff;
+        }
+
+        .netx-router-lights {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .netx-router-lights span {
+            width: 6px;
+            height: 6px;
+            background: #00efa8;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00efa8;
+            animation: netxPulse 1.5s infinite;
+        }
+
+        .netx-infra-label {
+            position: absolute;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 16px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            border-radius: 9px;
+            background: #10243a;
+            color: #c5eaff;
+            font-size: 10px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .netx-infra-label i {
+            color: var(--netx-cyan);
+            font-size: 15px;
+        }
+
+        .infra-label-one {
+            top: 9%;
+            left: 3%;
+        }
+
+        .infra-label-two {
+            top: 13%;
+            right: 1%;
+        }
+
+        .infra-label-three {
+            bottom: 9%;
+            left: 33%;
+        }
+
+        .netx-feature-list {
+            display: grid;
+            gap: 17px;
+            margin-top: 28px;
+        }
+
+        .netx-feature-list div {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c4d1e0;
+            font-size: 13px;
+        }
+
+        .netx-feature-list i {
+            color: var(--netx-cyan);
+            font-size: 17px;
+        }
+
+
+        /* PROCESS */
+
+        .netx-process {
+            padding: 110px 0;
+            background: #070d18;
+        }
+
+        .netx-process-card {
+            position: relative;
+            height: 100%;
+            padding: 35px 25px;
+            border: 1px solid rgba(0, 229, 255, .13);
+            border-radius: 14px;
+            background: linear-gradient(145deg, #102036, #0a1422);
+            transition: .4s;
+        }
+
+        .netx-process-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--netx-cyan);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+        }
+
+        .netx-process-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: rgba(0, 229, 255, .17);
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .netx-process-card>i {
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            margin-bottom: 25px;
+            border-radius: 13px;
+            color: var(--netx-cyan);
+            background: rgba(0, 229, 255, .1);
+            font-size: 23px;
+        }
+
+        .netx-process-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .netx-process-card p {
+            color: var(--netx-muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+
+        /* CTA */
+
+        .netx-cta {
+            padding: 35px 0 100px;
+            background: #070d18;
+        }
+
+        .netx-cta-box {
+            position: relative;
+            overflow: hidden;
+            padding: 60px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            border-radius: 20px;
+            background: linear-gradient(110deg, #10253c, #0a192b);
+        }
+
+        .netx-cta-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            right: 10%;
+            top: -150px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, .15);
+            filter: blur(75px);
+        }
+
+        .netx-cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin: 18px 0;
+        }
+
+        .netx-cta p {
+            color: var(--netx-muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes netxPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .45;
+                transform: scale(.75);
+            }
+        }
+
+        @keyframes netxOrbit {
+            from {
+                rotate: 0deg;
+            }
+
+            to {
+                rotate: 360deg;
+            }
+        }
+
+        @keyframes netxCoreFloat {
+
+            0%,
+            100% {
+                margin-top: -7px;
+            }
+
+            50% {
+                margin-top: 7px;
+            }
+        }
+
+        @keyframes netxNodeFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -12px;
+            }
+        }
+
+        @keyframes netxRouterFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -15px;
+            }
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+
+            .netx-hero {
+                padding: 85px 0 60px;
+            }
+
+            .netx-visual {
+                max-width: 550px;
+                height: 500px;
+                margin-top: 20px;
+            }
+
+            .netx-content {
+                text-align: center;
+            }
+
+            .netx-tag,
+            .netx-hero-buttons,
+            .netx-stats {
+                justify-content: center;
+            }
+
+            .netx-content>p {
+                margin: auto;
+            }
+
+            .netx-intro,
+            .netx-services,
+            .netx-infrastructure,
+            .netx-process {
+                padding: 80px 0;
+            }
+
+            .netx-cta-box {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 575px) {
+
+            .netx-hero {
+                padding: 100px 0 40px;
+            }
+
+            .netx-content h1 {
+                font-size: 39px;
+                letter-spacing: -1.5px;
+            }
+
+            .netx-content>p {
+                font-size: 13px;
+            }
+
+            .netx-tag {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .netx-hero-buttons {
+                flex-direction: column;
+            }
+
+            .netx-hero-buttons a {
+                width: 100%;
+            }
+
+            .netx-stats {
+                gap: 22px;
+                margin-top: 35px;
+            }
+
+            .netx-stats h3 {
+                font-size: 21px;
+            }
+
+            .netx-stats span {
+                font-size: 9px;
+            }
+
+            .netx-visual {
+                height: 370px;
+                transform: scale(.78);
+                transform-origin: center center;
+                margin: -20px auto;
+                width: 125%;
+                left: -12.5%;
+            }
+
+            .netx-orbit {
+                width: 330px;
+                height: 330px;
+            }
+
+            .netx-orbit-two {
+                width: 270px;
+                height: 270px;
+            }
+
+            .netx-orbit-three {
+                width: 380px;
+                height: 380px;
+            }
+
+            .netx-core {
+                width: 140px;
+                height: 140px;
+            }
+
+            .netx-core-inner {
+                width: 110px;
+                height: 110px;
+            }
+
+            .netx-node {
+                width: 75px;
+                height: 75px;
+            }
+
+            .netx-node i {
+                font-size: 21px;
+            }
+
+            .netx-floating-card {
+                padding: 9px;
+                gap: 7px;
+            }
+
+            .netx-floating-card strong {
+                font-size: 8px;
+            }
+
+            .netx-floating-card small {
+                font-size: 7px;
+            }
+
+            .netx-card-top {
+                right: 0;
+            }
+
+            .netx-card-bottom {
+                left: 0;
+            }
+
+            .netx-intro,
+            .netx-services,
+            .netx-infrastructure,
+            .netx-process {
+                padding: 65px 0;
+            }
+
+            .netx-heading h2,
+            .netx-intro h2,
+            .netx-infra-title {
+                font-size: 29px;
+            }
+
+            .netx-service-card {
+                min-height: auto;
+            }
+
+            .netx-infra-visual {
+                min-height: 350px;
+                transform: scale(.85);
+            }
+
+            .netx-infra-ring {
+                width: 290px;
+                height: 290px;
+            }
+
+            .netx-infra-ring.ring-two {
+                width: 350px;
+                height: 350px;
+            }
+
+            .netx-router {
+                transform: scale(.85) rotateX(16deg) rotateY(-20deg);
+            }
+
+            .infra-label-one {
+                left: -3%;
+            }
+
+            .infra-label-two {
+                right: -3%;
+            }
+
+            .infra-label-three {
+                bottom: 2%;
+            }
+
+            .netx-cta {
+                padding-bottom: 65px;
+            }
+
+            .netx-cta-box {
+                padding: 30px 22px;
+                text-align: center;
+            }
+
+            .netx-cta .netx-section-label {
+                justify-content: center;
+            }
+
+            .netx-cta h2 {
+                font-size: 29px;
+            }
+
+            .netx-cta-box .netx-btn-primary {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .netx-page *,
+            .netx-page *::before,
+            .netx-page *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <!-- ================= NETWORKING SOLUTIONS PAGE ================= -->
+
+    <section class="netx-page">
+
+        <!-- HERO SECTION -->
+        <section class="netx-hero">
+            <div class="netx-grid-bg"></div>
+            <div class="netx-glow netx-glow-one"></div>
+            <div class="netx-glow netx-glow-two"></div>
+
+            <div class="container position-relative">
+                <div class="row align-items-center gy-5">
+
+                    <div class="col-lg-6">
+                        <div class="netx-content">
+
+                            <div class="netx-tag">
+                                <span class="netx-live-dot"></span>
+                                SMART NETWORKING INFRASTRUCTURE
+                            </div>
+
+                            <h1>
+                                Powerful Network.
+                                <span>Seamless Connectivity.</span>
+                            </h1>
+
+                            <p>
+                                Build a faster, smarter and more secure digital
+                                environment with our advanced networking solutions.
+                                We design, install and manage reliable network
+                                infrastructure for businesses of every size.
+                            </p>
+
+                            <div class="netx-hero-buttons">
+                                <a href="#netx-services" class="netx-btn-primary">
+                                    Explore Solutions
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+
+                                <a href="tel:+917410184170" class="netx-btn-outline">
+                                    <i class="fas fa-phone-alt"></i>
+                                    Talk to Expert
+                                </a>
+                            </div>
+
+                            <div class="netx-stats">
+                                <div>
+                                    <h3>24/7</h3>
+                                    <span>Network Support</span>
+                                </div>
+                                <div>
+                                    <h3>99.9%</h3>
+                                    <span>Uptime Focus</span>
+                                </div>
+                                <div>
+                                    <h3>360°</h3>
+                                    <span>IT Connectivity</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3D NETWORK VISUAL -->
+                    <div class="col-lg-6">
+                        <div class="netx-visual">
+
+                            <div class="netx-orbit netx-orbit-one"></div>
+                            <div class="netx-orbit netx-orbit-two"></div>
+                            <div class="netx-orbit netx-orbit-three"></div>
+
+                            <div class="netx-network-lines">
+                                <span class="netx-line line-a"></span>
+                                <span class="netx-line line-b"></span>
+                                <span class="netx-line line-c"></span>
+                                <span class="netx-line line-d"></span>
+                                <span class="netx-line line-e"></span>
+                                <span class="netx-line line-f"></span>
+                            </div>
+
+                            <div class="netx-core">
+                                <div class="netx-core-inner">
+                                    <i class="fas fa-network-wired"></i>
+                                    <span>NETWORK</span>
+                                    <small>CONNECTED</small>
+                                </div>
+                            </div>
+
+                            <div class="netx-node node-one">
+                                <i class="fas fa-server"></i>
+                                <span>SERVER</span>
+                            </div>
+
+                            <div class="netx-node node-two">
+                                <i class="fas fa-wifi"></i>
+                                <span>WI-FI</span>
+                            </div>
+
+                            <div class="netx-node node-three">
+                                <i class="fas fa-desktop"></i>
+                                <span>WORKSTATION</span>
+                            </div>
+
+                            <div class="netx-node node-four">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>SECURITY</span>
+                            </div>
+
+                            <div class="netx-node node-five">
+                                <i class="fas fa-cloud"></i>
+                                <span>CLOUD</span>
+                            </div>
+
+                            <div class="netx-node node-six">
+                                <i class="fas fa-database"></i>
+                                <span>DATA</span>
+                            </div>
+
+                            <div class="netx-floating-card netx-card-top">
+                                <i class="fas fa-signal"></i>
+                                <div>
+                                    <strong>Network Status</strong>
+                                    <small>All Systems Active</small>
+                                </div>
+                                <span class="netx-status-dot"></span>
+                            </div>
+
+                            <div class="netx-floating-card netx-card-bottom">
+                                <i class="fas fa-lock"></i>
+                                <div>
+                                    <strong>Secure Network</strong>
+                                    <small>Protection Enabled</small>
+                                </div>
+                            </div>
+
+                            <div class="netx-particle particle-one"></div>
+                            <div class="netx-particle particle-two"></div>
+                            <div class="netx-particle particle-three"></div>
+                            <div class="netx-particle particle-four"></div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTRO SECTION -->
+        <section class="netx-intro">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+
+                    <div class="col-lg-5">
+                        <div class="netx-section-label">
+                            <span></span> CONNECTIVITY REDEFINED
+                        </div>
+
+                        <h2>
+                            The Foundation of
+                            <span>Modern Business</span>
+                        </h2>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <p>
+                            A strong network is the backbone of every successful
+                            organization. From office LAN and enterprise Wi-Fi
+                            to secure server connectivity, we create scalable
+                            networking environments that keep your business
+                            connected, productive and ready for growth.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section class="netx-services" id="netx-services">
+            <div class="container">
+
+                <div class="netx-heading text-center">
+                    <div class="netx-section-label justify-content-center">
+                        <span></span> OUR NETWORKING EXPERTISE
+                    </div>
+
+                    <h2>
+                        Complete <span>Networking Solutions</span>
+                    </h2>
+
+                    <p>
+                        Smart infrastructure, seamless communication
+                        and reliable connectivity for your business.
+                    </p>
+                </div>
+
+                <div class="row g-4 mt-4">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <span class="netx-card-number">01</span>
+                            <h4>LAN Networking Solutions</h4>
+                            <p>
+                                Professional wired network installation
+                                for smooth communication between computers,
+                                servers and office devices.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <span class="netx-card-number">02</span>
+                            <h4>Wireless Wi-Fi Solutions</h4>
+                            <p>
+                                High-performance wireless connectivity,
+                                access point installation and complete
+                                Wi-Fi coverage planning.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <span class="netx-card-number">03</span>
+                            <h4>Server Networking</h4>
+                            <p>
+                                Reliable server connectivity, network
+                                configuration and infrastructure setup
+                                for business-critical systems.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-ethernet"></i>
+                            </div>
+                            <span class="netx-card-number">04</span>
+                            <h4>Structured Cabling</h4>
+                            <p>
+                                Organized Cat5e, Cat6 and fiber optic
+                                cabling solutions for efficient and
+                                scalable network infrastructure.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <span class="netx-card-number">05</span>
+                            <h4>Router & Switch Configuration</h4>
+                            <p>
+                                Router, managed switch and VLAN configuration
+                                to improve network performance, control
+                                and connectivity.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span class="netx-card-number">06</span>
+                            <h4>Network Security</h4>
+                            <p>
+                                Firewall configuration, access control
+                                and network protection to safeguard
+                                your business infrastructure.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <span class="netx-card-number">07</span>
+                            <h4>Office Network Setup</h4>
+                            <p>
+                                End-to-end networking for new offices,
+                                branches and corporate workspaces
+                                with future-ready infrastructure.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <span class="netx-card-number">08</span>
+                            <h4>VPN & Remote Connectivity</h4>
+                            <p>
+                                Secure remote access and VPN connectivity
+                                for employees, branches and distributed
+                                business operations.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="netx-service-card">
+                            <div class="netx-service-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <span class="netx-card-number">09</span>
+                            <h4>Network Maintenance & Support</h4>
+                            <p>
+                                Network troubleshooting, performance
+                                monitoring and ongoing maintenance
+                                to minimize connectivity issues.
+                            </p>
+                            <a href="Contact.html">
+                                Discuss Solution <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INFRASTRUCTURE SECTION -->
+        <section class="netx-infrastructure">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+
+                    <div class="col-lg-6">
+                        <div class="netx-infra-visual">
+
+                            <div class="netx-infra-ring"></div>
+                            <div class="netx-infra-ring ring-two"></div>
+
+                            <div class="netx-router">
+                                <div class="netx-router-top">
+                                    <span></span><span></span><span></span>
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="netx-router-front">
+                                    <div class="netx-router-brand">NETWORK CORE</div>
+                                    <div class="netx-router-ports">
+                                        <i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i>
+                                    </div>
+                                    <div class="netx-router-lights">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="netx-infra-label infra-label-one">
+                                <i class="fas fa-globe"></i> INTERNET
+                            </div>
+                            <div class="netx-infra-label infra-label-two">
+                                <i class="fas fa-server"></i> SERVER
+                            </div>
+                            <div class="netx-infra-label infra-label-three">
+                                <i class="fas fa-desktop"></i> CLIENTS
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="netx-section-label">
+                            <span></span> FUTURE-READY INFRASTRUCTURE
+                        </div>
+
+                        <h2 class="netx-infra-title">
+                            Designed for
+                            <span>Speed, Security & Scale</span>
+                        </h2>
+
+                        <p class="netx-infra-desc">
+                            We build networking infrastructure that supports
+                            your current operations and adapts to your future
+                            business requirements.
+                        </p>
+
+                        <div class="netx-feature-list">
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Scalable Network Architecture</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Secure Network Configuration</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>High-Speed Data Connectivity</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Centralized Network Management</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Reliable Technical Support</span>
+                            </div>
+                        </div>
+
+                        <a href="Contact.html" class="netx-btn-primary mt-4">
+                            Get Networking Consultation
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROCESS SECTION -->
+        <section class="netx-process">
+            <div class="container">
+
+                <div class="netx-heading text-center">
+                    <div class="netx-section-label justify-content-center">
+                        <span></span> HOW WE WORK
+                    </div>
+                    <h2>
+                        Our Networking <span>Process</span>
+                    </h2>
+                    <p>
+                        A structured approach to building dependable
+                        networking infrastructure.
+                    </p>
+                </div>
+
+                <div class="row g-4 mt-4">
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="netx-process-card">
+                            <div class="netx-process-number">01</div>
+                            <i class="fas fa-search"></i>
+                            <h4>Network Assessment</h4>
+                            <p>Understand your business needs and analyze existing infrastructure.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="netx-process-card">
+                            <div class="netx-process-number">02</div>
+                            <i class="fas fa-drafting-compass"></i>
+                            <h4>Planning & Design</h4>
+                            <p>Design a suitable network architecture based on your requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="netx-process-card">
+                            <div class="netx-process-number">03</div>
+                            <i class="fas fa-cogs"></i>
+                            <h4>Installation & Setup</h4>
+                            <p>Install, configure and test network equipment and connectivity.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="netx-process-card">
+                            <div class="netx-process-number">04</div>
+                            <i class="fas fa-headset"></i>
+                            <h4>Support & Maintenance</h4>
+                            <p>Provide ongoing troubleshooting and network maintenance.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA SECTION -->
+        <section class="netx-cta">
+            <div class="container">
+                <div class="netx-cta-box">
+
+                    <div class="netx-cta-glow"></div>
+
+                    <div class="row align-items-center gy-4 position-relative">
+                        <div class="col-lg-8">
+                            <div class="netx-section-label">
+                                <span></span> LET'S CONNECT
+                            </div>
+
+                            <h2>
+                                Ready to Build a
+                                <span>Smarter Network?</span>
+                            </h2>
+
+                            <p>
+                                Let's create a secure, fast and reliable
+                                networking environment for your business.
+                            </p>
+                        </div>
+
+                        <div class="col-lg-4 text-lg-end">
+                            <a href="tel:+917410184170" class="netx-btn-primary">
+                                <i class="fas fa-phone-alt"></i>
+                                Get In Touch </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+    <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

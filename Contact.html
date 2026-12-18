@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+    <style>
+        .background-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            z-index: -1;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .circle1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #8a2be2, #00d4ff);
+            top: 5%;
+            left: -100px;
+            opacity: .35;
+        }
+
+        .circle2 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #ff00cc, #3333ff);
+            bottom: 0;
+            right: -70px;
+            opacity: .3;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-35px) rotate(15deg);
+            }
+        }
+
+        /* Main section */
+        .contact-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 139px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeDown 1s ease;
+        }
+
+        .section-heading h1 {
+            font-size: clamp(35px, 5vw, 52px);
+            font-weight: 700;
+            background: linear-gradient(90deg, #00eaff, #c77dff, #ff55d9);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-heading p {
+            color: #c6c6e6;
+        }
+
+        /* 3D card */
+        .contact-card {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .18);
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+            padding: 40px;
+            transform-style: preserve-3d;
+            transition: transform .4s ease, box-shadow .4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+            animation: cardEntry 1s ease;
+        }
+
+        .contact-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0, 212, 255, .18);
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .contact-card h3 {
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Form */
+        .form-control {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .2);
+            color: white;
+            border-radius: 12px;
+            padding: 13px 15px;
+            margin-bottom: 18px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, .12);
+            border-color: #00d4ff;
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 212, 255, .2);
+        }
+
+        .form-control::placeholder {
+            color: #b9b9d0;
+        }
+
+        .form-label {
+            color: #e5e5ff;
+        }
+
+        .form-control option {
+            color: #111;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #00c6ff, #8a2be2);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            transition: .4s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 198, 255, .4);
+        }
+
+        /* Contact information */
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+            transition: .4s;
+        }
+
+        .info-box:hover {
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            min-width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00c6ff, #8a2be2);
+            font-size: 21px;
+            box-shadow: 0 8px 20px rgba(0, 198, 255, .25);
+        }
+
+        .info-box h6 {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #c4c4df;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Social icons */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .social-icons a {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: rgba(255, 255, 255, .1);
+            text-decoration: none;
+            transition: .4s;
+        }
+
+        .social-icons a:hover {
+            background: #00c6ff;
+            transform: translateY(-7px) rotateY(180deg);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media(max-width: 767px) {
+            .contact-section {
+                padding: 106px 15px;
+            }
+
+            .contact-card {
+                padding: 25px 20px;
+                margin-bottom: 20px;
+            }
+
+            .section-heading {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+     <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <div class="background-circle circle1"></div>
+    <div class="background-circle circle2"></div>
+
+    <section class="contact-section">
+        <div class="container">
+
+            <!-- Heading -->
+            <div class="section-heading">
+                <h1>Get In Touch</h1>
+                <p>We would love to hear from you. Let's create something amazing!</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+
+                <!-- Contact Information -->
+                <div class="col-lg-5">
+                    <div class="contact-card h-100">
+
+                        <h3>Let's Connect</h3>
+                        <p class="text-light mb-4">
+                            Have a question or project in mind?
+                            Contact us and our team will get back to you.
+                        </p>
+
+                        <div class="info-box">
+                            <div class="info-icon">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h6>Our Location</h6>
+                                <p>101, CTS No.278, Balaji Niwas, opp. Sakhlipir Talim, near Chacha Halwai Building, New
+                                    Nana Peth, Ganesh Peth, Pune, Maharashtra 411002.</p>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6>Phone Number</h6>
+                                <p>
+                                    <a href="tel:+917410184170" class="text-decoration-none text-light">
+                                        +91 7410184170
+                                    </a>
+                                    <br>
+                                    <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                        +91 7276303045
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>Email Address</h6>
+                                <p>irinetechologies@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6>Working Hours</h6>
+                                <p>Monday - Saturday: 10 AM - 7 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="contact-card h-100">
+
+                        <h3>Send Us a Message</h3>
+
+
+                        <form id="contactForm" action="contact.php" method="POST">
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Enter your name"
+                                        required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" placeholder="Enter your email"
+                                        required>
+                                </div>
+
+                            </div>
+
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="Enter your phone number"
+                                required>
+
+                            <label class="form-label">Subject</label>
+                            <input type="text" name="subject" class="form-control" placeholder="Enter subject" required>
+
+                            <label class="form-label">Your Message</label>
+                            <textarea name="message" class="form-control" rows="5"
+                                placeholder="Write your message here..." required></textarea>
+
+                            <button type="submit" class="submit-btn">
+                                Send Message
+                                <i class="fas fa-paper-plane ms-2"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+      <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            document.getElementById("successMessage")
+                .classList.remove("d-none");
+
+            this.reset();
+        });
+    </script>
+
+
+</body>
+
+</html>

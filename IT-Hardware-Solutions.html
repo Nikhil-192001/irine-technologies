@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Hardware Solutions | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* ==========================================
+   IT HARDWARE SOLUTIONS
+========================================== */
+
+.ith-section {
+    --ith-primary: #00d9ff;
+    --ith-secondary: #1677ff;
+    --ith-bg: #070b16;
+    --ith-card: #101a2d;
+    position: relative;
+    overflow: hidden;
+    background: var(--ith-bg);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    isolation: isolate;
+}
+
+.ith-section * {
+    box-sizing: border-box;
+}
+
+.ith-container {
+    position: relative;
+    z-index: 2;
+}
+
+.ith-bg-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .17;
+    pointer-events: none;
+}
+
+.ith-glow-one {
+    top: 5%;
+    left: -200px;
+    background: #0077ff;
+}
+
+.ith-glow-two {
+    top: 40%;
+    right: -200px;
+    background: #00d9ff;
+}
+
+.ith-grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(0, 217, 255, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 217, 255, .13) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+    pointer-events: none;
+}
+
+/* HERO */
+
+.ith-hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 50px 0;
+    animation: ithFadeUp 1s ease both;
+}
+
+.ith-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(0, 217, 255, .3);
+    border-radius: 50px;
+    background: rgba(0, 217, 255, .07);
+    color: #8deaff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.ith-live-dot {
+    width: 8px;
+    height: 8px;
+    background: #00e5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00e5ff;
+    animation: ithPulse 1.5s infinite;
+}
+
+.ith-hero-content h1 {
+    margin: 28px 0 20px;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.16;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.ith-hero-content h1 span,
+.ith-heading h2 span,
+.ith-showcase-content h2 span {
+    display: block;
+    background: linear-gradient(90deg, #00e5ff, #438bff, #00e5ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ithGradient 5s linear infinite;
+}
+
+.ith-hero-content > p {
+    max-width: 540px;
+    color: #9aa9c0;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.ith-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.ith-btn-primary,
+.ith-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 14px 24px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.ith-btn-primary {
+    color: #00121b;
+    background: linear-gradient(110deg, #00e5ff, #3a9bff);
+    box-shadow: 0 8px 30px rgba(0, 217, 255, .22);
+}
+
+.ith-btn-primary:hover {
+    color: #00121b;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 217, 255, .4);
+}
+
+.ith-btn-outline {
+    border: 1px solid rgba(0, 217, 255, .4);
+    color: #fff;
+    background: rgba(0, 217, 255, .04);
+}
+
+.ith-btn-outline:hover {
+    background: rgba(0, 217, 255, .14);
+    color: #00e5ff;
+    transform: translateY(-5px);
+}
+
+.ith-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.ith-trust-row div {
+    color: #aab8ce;
+    font-size: 11px;
+}
+
+.ith-trust-row i {
+    margin-right: 6px;
+    color: #00d9ff;
+}
+
+/* 3D VISUAL */
+
+.ith-visual {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    animation: ithFadeIn 1.3s ease both;
+}
+
+.ith-orbit {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(0, 217, 255, .15);
+    border-radius: 50%;
+    transform: rotateX(68deg) rotateZ(-25deg);
+}
+
+.ith-orbit-one {
+    animation: ithRotate 20s linear infinite;
+}
+
+.ith-orbit-two {
+    width: 340px;
+    height: 340px;
+    border-style: dashed;
+    border-color: rgba(60, 130, 255, .3);
+    transform: rotateX(68deg) rotateZ(35deg);
+    animation: ithRotateReverse 25s linear infinite;
+}
+
+.ith-3d-platform {
+    position: absolute;
+    width: 420px;
+    height: 160px;
+    bottom: 85px;
+    transform: rotateX(62deg) rotateZ(-25deg);
+    transform-style: preserve-3d;
+}
+
+.ith-platform-top {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(0, 217, 255, .45);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #122a45, #07101d);
+    box-shadow: 0 0 50px rgba(0, 217, 255, .15);
+}
+
+.ith-platform-side {
+    position: absolute;
+    width: 100%;
+    height: 35px;
+    top: 100%;
+    background: #07101c;
+    border: 1px solid #17415c;
+    transform: rotateX(-90deg);
+    transform-origin: top;
+}
+
+/* Monitor */
+
+.ith-monitor {
+    position: absolute;
+    z-index: 3;
+    top: 85px;
+    left: 50%;
+    width: 250px;
+    transform: translateX(-50%) rotateY(-12deg);
+    animation: ithMonitorFloat 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.ith-monitor-frame {
+    padding: 9px;
+    border: 2px solid #31546d;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #263e55, #080f19);
+    box-shadow: 15px 25px 50px rgba(0, 0, 0, .6),
+                0 0 30px rgba(0, 217, 255, .15);
+}
+
+.ith-screen {
+    height: 165px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: radial-gradient(circle at center, #102b48, #040a15);
+    border: 1px solid #1e577b;
+}
+
+.ith-screen-top {
+    display: flex;
+    gap: 5px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(0, 217, 255, .2);
+}
+
+.ith-screen-top span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00d9ff;
+}
+
+.ith-screen-content {
+    text-align: center;
+    padding: 10px;
+}
+
+.ith-screen-logo {
+    color: #00e5ff;
+    font-size: 27px;
+    text-shadow: 0 0 20px #00d9ff;
+}
+
+.ith-screen-content h4 {
+    margin: 5px 0;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.ith-screen-line {
+    width: 65%;
+    height: 3px;
+    margin: 5px auto;
+    background: linear-gradient(90deg, transparent, #00d9ff, transparent);
+}
+
+.ith-screen-line.short {
+    width: 35%;
+    opacity: .5;
+}
+
+.ith-screen-bars {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 5px;
+    height: 22px;
+    margin-top: 7px;
+}
+
+.ith-screen-bars span {
+    width: 12px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(#00e5ff, #126bff);
+    animation: ithBar 1s ease-in-out infinite alternate;
+}
+
+.ith-screen-bars span:nth-child(1) { height: 35%; }
+.ith-screen-bars span:nth-child(2) { height: 75%; animation-delay: .2s; }
+.ith-screen-bars span:nth-child(3) { height: 55%; animation-delay: .4s; }
+.ith-screen-bars span:nth-child(4) { height: 90%; animation-delay: .6s; }
+.ith-screen-bars span:nth-child(5) { height: 65%; animation-delay: .8s; }
+
+.ith-monitor-neck {
+    width: 32px;
+    height: 42px;
+    margin: auto;
+    background: linear-gradient(90deg, #1b334a, #56738a, #172c40);
+}
+
+.ith-monitor-base {
+    width: 100px;
+    height: 10px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(#506d82, #14283b);
+    box-shadow: 0 8px 15px #000;
+}
+
+/* CPU */
+
+.ith-cpu {
+    position: absolute;
+    z-index: 4;
+    width: 115px;
+    height: 200px;
+    right: 8%;
+    bottom: 115px;
+    display: flex;
+    transform: rotateY(-20deg) rotateX(4deg);
+    transform-style: preserve-3d;
+    animation: ithCpuFloat 4s ease-in-out infinite;
+}
+
+.ith-cpu-front {
+    position: relative;
+    width: 100px;
+    height: 100%;
+    border: 2px solid #35556d;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1b3047, #080f19);
+    box-shadow: 12px 15px 30px rgba(0, 0, 0, .6);
+}
+
+.ith-cpu-side {
+    width: 15px;
+    height: 100%;
+    background: linear-gradient(90deg, #102339, #07101a);
+    transform: skewY(-15deg);
+    transform-origin: left;
+    border-right: 1px solid #00d9ff;
+}
+
+.ith-cpu-light {
+    width: 7px;
+    height: 7px;
+    margin: 15px auto;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 15px #00e5ff;
+    animation: ithPulse 1s infinite;
+}
+
+.ith-cpu-fan {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    margin: 10px auto;
+    border: 2px solid #24718c;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00d9ff 0 8%, #0c2335 10% 100%);
+    box-shadow: 0 0 22px rgba(0, 217, 255, .2);
+}
+
+.ith-cpu-fan span {
+    position: absolute;
+    width: 7px;
+    height: 24px;
+    top: 8px;
+    left: 27px;
+    border-radius: 50%;
+    background: #1686ac;
+    transform-origin: 50% 25px;
+    animation: ithFan 3s linear infinite;
+}
+
+.ith-cpu-fan span:nth-child(2) { transform: rotate(60deg); }
+.ith-cpu-fan span:nth-child(3) { transform: rotate(120deg); }
+.ith-cpu-fan span:nth-child(4) { transform: rotate(180deg); }
+.ith-cpu-fan span:nth-child(5) { transform: rotate(240deg); }
+.ith-cpu-fan span:nth-child(6) { transform: rotate(300deg); }
+
+.ith-cpu-slots {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.ith-cpu-slots span {
+    width: 5px;
+    height: 22px;
+    background: #294d66;
+    border: 1px solid #54758b;
+}
+
+.ith-cpu-power {
+    width: 9px;
+    height: 9px;
+    margin: 8px auto;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+/* Floating icons */
+
+.ith-float-icon {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 57px;
+    border: 1px solid rgba(0, 217, 255, .45);
+    border-radius: 15px;
+    color: #00e5ff;
+    font-size: 23px;
+    background: linear-gradient(145deg, rgba(19, 51, 76, .95), rgba(7, 16, 29, .95));
+    box-shadow: 0 10px 35px rgba(0, 217, 255, .12);
+    animation: ithFloat 4s ease-in-out infinite;
+}
+
+.ith-icon-chip { top: 85px; left: 8%; }
+.ith-icon-server { top: 200px; right: 2%; animation-delay: .6s; }
+.ith-icon-network { bottom: 150px; left: 5%; animation-delay: 1s; }
+.ith-icon-hdd { top: 50px; right: 17%; animation-delay: 1.5s; }
+
+/* Floating cards */
+
+.ith-float-card {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid rgba(0, 217, 255, .25);
+    border-radius: 12px;
+    background: rgba(10, 25, 42, .92);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(12px);
+    animation: ithFloat 5s ease-in-out infinite;
+}
+
+.ith-float-card > i {
+    color: #00d9ff;
+    font-size: 22px;
+}
+
+.ith-float-card strong,
+.ith-float-card small {
+    display: block;
+}
+
+.ith-float-card strong {
+    font-size: 11px;
+}
+
+.ith-float-card small {
+    margin-top: 3px;
+    color: #8da5bd;
+    font-size: 9px;
+}
+
+.ith-card-top {
+    top: 30%;
+    left: -2%;
+}
+
+.ith-card-bottom {
+    right: -3%;
+    bottom: 12%;
+    animation-delay: 1.2s;
+}
+
+/* HEADINGS */
+
+.ith-heading {
+    margin: 90px auto 50px;
+    max-width: 700px;
+}
+
+.ith-subtitle {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ith-heading h2,
+.ith-showcase-content h2 {
+    margin-bottom: 18px;
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.ith-heading h2 span {
+    display: inline;
+}
+
+.ith-heading p {
+    color: #8fa1b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SERVICE CARDS */
+
+.ith-service-card {
+    position: relative;
+    height: 100%;
+    min-height: 265px;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid rgba(100, 160, 210, .15);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #111f34, #0a1221);
+    transition: .4s ease;
+    transform-style: preserve-3d;
+}
+
+.ith-service-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -110px;
+    right: -100px;
+    border-radius: 50%;
+    background: #00d9ff;
+    filter: blur(75px);
+    opacity: 0;
+    transition: .4s;
+}
+
+.ith-service-card:hover {
+    transform: translateY(-10px) rotateX(3deg);
+    border-color: rgba(0, 217, 255, .55);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35),
+                0 0 25px rgba(0, 217, 255, .08);
+}
+
+.ith-service-card:hover::before {
+    opacity: .2;
+}
+
+.ith-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 23px;
+    border: 1px solid rgba(0, 217, 255, .25);
+    border-radius: 15px;
+    background: rgba(0, 217, 255, .08);
+    color: #00d9ff;
+    font-size: 25px;
+    transition: .4s;
+}
+
+.ith-service-card:hover .ith-service-icon {
+    transform: rotateY(180deg);
+    background: #00d9ff;
+    color: #07111d;
+}
+
+.ith-service-card h4 {
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ith-service-card p {
+    position: relative;
+    margin-bottom: 20px;
+    color: #8fa1b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ith-service-card a {
+    position: relative;
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ith-service-card a i {
+    margin-left: 5px;
+    transition: .3s;
+}
+
+.ith-service-card a:hover i {
+    transform: translateX(6px);
+}
+
+.ith-card-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    color: rgba(255, 255, 255, .06);
+    font-size: 38px;
+    font-weight: 800;
+}
+
+/* SHOWCASE */
+
+.ith-showcase {
+    position: relative;
+    margin-top: 110px;
+    padding: 90px 0;
+    background: linear-gradient(100deg, rgba(11, 28, 49, .95), rgba(7, 13, 25, .96));
+    border-top: 1px solid rgba(0, 217, 255, .1);
+    border-bottom: 1px solid rgba(0, 217, 255, .1);
+}
+
+.ith-showcase-visual {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.ith-showcase-circle {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(0, 217, 255, .3);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(0, 217, 255, .08),
+                inset 0 0 60px rgba(0, 217, 255, .08);
+    animation: ithRotate 20s linear infinite;
+}
+
+.ith-showcase-center {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #00d9ff;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #17415c, #071426);
+    color: #00e5ff;
+    font-size: 45px;
+    box-shadow: 0 0 45px rgba(0, 217, 255, .25);
+    animation: ithCenterFloat 4s ease-in-out infinite;
+}
+
+.ith-hardware-box {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100px;
+    height: 95px;
+    border: 1px solid rgba(0, 217, 255, .35);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #16344c, #0a1525);
+    color: #00d9ff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
+    animation: ithFloat 4s ease-in-out infinite;
+}
+
+.ith-hardware-box i {
+    font-size: 26px;
+}
+
+.ith-hardware-box span {
+    color: #c8eaff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ith-box-ram { top: 5%; left: 15%; }
+.ith-box-ssd { top: 8%; right: 10%; animation-delay: .7s; }
+.ith-box-chip { bottom: 7%; left: 14%; animation-delay: 1.1s; }
+.ith-box-router { bottom: 5%; right: 10%; animation-delay: 1.5s; }
+
+.ith-showcase-content {
+    padding: 20px 0;
+}
+
+.ith-showcase-content h2 span {
+    display: inline;
+}
+
+.ith-showcase-content > p {
+    color: #91a3ba;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.ith-feature-list {
+    display: grid;
+    gap: 16px;
+    margin: 27px 0 32px;
+}
+
+.ith-feature-list div {
+    color: #c3d1e3;
+    font-size: 12px;
+}
+
+.ith-feature-list i {
+    width: 22px;
+    height: 22px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: rgba(0, 217, 255, .12);
+    color: #00d9ff;
+    text-align: center;
+    line-height: 22px;
+}
+
+/* WHY CHOOSE US */
+
+.ith-why-section {
+    padding-bottom: 90px;
+}
+
+.ith-why-card {
+    height: 100%;
+    padding: 28px 22px;
+    border: 1px solid rgba(100, 160, 210, .15);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #101d30, #0a1220);
+    text-align: center;
+    transition: .35s ease;
+}
+
+.ith-why-card:hover {
+    transform: translateY(-8px);
+    border-color: #00d9ff;
+    box-shadow: 0 15px 40px rgba(0, 217, 255, .1);
+}
+
+.ith-why-card > i {
+    margin-bottom: 20px;
+    color: #00d9ff;
+    font-size: 32px;
+    transition: .35s;
+}
+
+.ith-why-card:hover > i {
+    transform: scale(1.2) rotateY(180deg);
+}
+
+.ith-why-card h5 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ith-why-card p {
+    margin: 0;
+    color: #8fa1b8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.ith-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+    margin: 0 0 90px;
+    padding: 55px;
+    border: 1px solid rgba(0, 217, 255, .35);
+    border-radius: 22px;
+    background: linear-gradient(110deg, #102b45, #101c32 55%, #0b172a);
+}
+
+.ith-cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: -150px;
+    right: 15%;
+    border-radius: 50%;
+    background: #00d9ff;
+    filter: blur(110px);
+    opacity: .15;
+}
+
+.ith-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.ith-cta-content > span {
+    color: #00d9ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ith-cta-content h2 {
+    margin: 14px 0;
+    font-size: clamp(25px, 4vw, 37px);
+    font-weight: 800;
+}
+
+.ith-cta-content p {
+    margin-bottom: 25px;
+    color: #9aadc4;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ith-cta-icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(0, 217, 255, .5);
+    border-radius: 30px;
+    background: rgba(0, 217, 255, .07);
+    color: #00d9ff;
+    font-size: 65px;
+    transform: rotate(-10deg);
+    animation: ithCenterFloat 4s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes ithFadeUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ithFadeIn {
+    from { opacity: 0; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ithPulse {
+    50% { opacity: .4; box-shadow: 0 0 4px #00e5ff; }
+}
+
+@keyframes ithGradient {
+    to { background-position: 200% center; }
+}
+
+@keyframes ithRotate {
+    to { transform: rotateX(68deg) rotateZ(335deg); }
+}
+
+@keyframes ithRotateReverse {
+    to { transform: rotateX(68deg) rotateZ(-325deg); }
+}
+
+@keyframes ithMonitorFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotateY(-12deg); }
+    50% { transform: translateX(-50%) translateY(-12px) rotateY(-7deg); }
+}
+
+@keyframes ithCpuFloat {
+    0%, 100% { transform: rotateY(-20deg) translateY(0); }
+    50% { transform: rotateY(-12deg) translateY(-12px); }
+}
+
+@keyframes ithFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes ithFan {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ithBar {
+    to { height: 100%; }
+}
+
+@keyframes ithCenterFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .ith-hero-content {
+        padding: 65px 0 20px;
+        text-align: center;
+    }
+
+    .ith-hero-content > p {
+        margin: auto;
+    }
+
+    .ith-hero-buttons,
+    .ith-trust-row {
+        justify-content: center;
+    }
+
+    .ith-visual {
+        min-height: 540px;
+    }
+
+    .ith-showcase {
+        padding: 65px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .ith-hero-content h1 {
+        font-size: 42px;
+        letter-spacing: -1.5px;
+    }
+
+    .ith-badge {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .ith-visual {
+        min-height: 450px;
+        transform: scale(.88);
+        transform-origin: top center;
+        margin-bottom: -40px;
+    }
+
+    .ith-monitor {
+        top: 65px;
+        width: 220px;
+    }
+
+    .ith-screen {
+        height: 145px;
+    }
+
+    .ith-cpu {
+        right: 3%;
+        bottom: 90px;
+        transform: scale(.85);
+    }
+
+    .ith-orbit {
+        width: 330px;
+        height: 330px;
+    }
+
+    .ith-orbit-two {
+        width: 270px;
+        height: 270px;
+    }
+
+    .ith-3d-platform {
+        width: 330px;
+        bottom: 60px;
+    }
+
+    .ith-float-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .ith-float-card {
+        padding: 9px 11px;
+    }
+
+    .ith-card-top {
+        left: 0;
+        top: 28%;
+    }
+
+    .ith-card-bottom {
+        right: 0;
+        bottom: 10%;
+    }
+
+    .ith-heading {
+        margin: 60px auto 35px;
+    }
+
+    .ith-service-card {
+        min-height: 240px;
+        padding: 25px;
+    }
+
+    .ith-showcase-visual {
+        min-height: 350px;
+    }
+
+    .ith-showcase-circle {
+        width: 260px;
+        height: 260px;
+    }
+
+    .ith-hardware-box {
+        width: 85px;
+        height: 80px;
+    }
+
+    .ith-showcase-center {
+        width: 85px;
+        height: 85px;
+        font-size: 35px;
+    }
+
+    .ith-cta {
+        padding: 35px 25px;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .ith-cta-icon {
+        width: 100px;
+        height: 100px;
+        font-size: 43px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ith-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .ith-hero-content > p {
+        font-size: 13px;
+    }
+
+    .ith-hero-buttons {
+        flex-direction: column;
+    }
+
+    .ith-btn-primary,
+    .ith-btn-outline {
+        width: 100%;
+    }
+
+    .ith-trust-row {
+        gap: 12px;
+    }
+
+    .ith-trust-row div {
+        font-size: 9px;
+    }
+
+    .ith-visual {
+        min-height: 390px;
+        transform: scale(.75);
+        margin-left: -10%;
+        margin-right: -10%;
+        margin-bottom: -80px;
+    }
+
+    .ith-cpu {
+        right: 0;
+    }
+
+    .ith-float-card {
+        transform: scale(.8);
+    }
+
+    .ith-heading h2 {
+        font-size: 28px;
+    }
+
+    .ith-showcase-visual {
+        min-height: 300px;
+        transform: scale(.9);
+    }
+
+    .ith-cta-content h2 {
+        font-size: 26px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .ith-section *,
+    .ith-section *::before,
+    .ith-section *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+<!-- ================= IT HARDWARE SOLUTIONS START ================= -->
+<section class="ith-section">
+
+    <!-- Background Effects -->
+    <div class="ith-bg-glow ith-glow-one"></div>
+    <div class="ith-bg-glow ith-glow-two"></div>
+    <div class="ith-grid-bg"></div>
+
+    <!-- HERO -->
+    <div class="container ith-container">
+        <div class="row align-items-center min-vh-100 py-5">
+
+            <div class="col-lg-6">
+                <div class="ith-hero-content">
+
+                    <div class="ith-badge">
+                        <span class="ith-live-dot"></span>
+                        COMPLETE IT HARDWARE SOLUTIONS
+                    </div>
+
+                    <h1>
+                        Powerful Hardware.
+                        <span>Smarter Business.</span>
+                    </h1>
+
+                    <p>
+                        Build a powerful and reliable IT infrastructure with
+                        our professional hardware solutions. From desktops
+                        and servers to networking and security devices,
+                        we deliver technology that keeps your business moving.
+                    </p>
+
+                    <div class="ith-hero-buttons">
+                        <a href="#ith-services" class="ith-btn-primary">
+                            Explore Solutions <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="tel:+917410184170" class="ith-btn-outline">
+                            <i class="fas fa-phone-alt"></i> Contact Us
+                        </a>
+                    </div>
+
+                    <div class="ith-trust-row">
+                        <div>
+                            <i class="fas fa-check-circle"></i>
+                            Quality Hardware
+                        </div>
+                        <div>
+                            <i class="fas fa-check-circle"></i>
+                            Expert Support
+                        </div>
+                        <div>
+                            <i class="fas fa-check-circle"></i>
+                            Reliable Solutions
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3D HARDWARE VISUAL -->
+            <div class="col-lg-6">
+                <div class="ith-visual">
+
+                    <div class="ith-orbit ith-orbit-one"></div>
+                    <div class="ith-orbit ith-orbit-two"></div>
+
+                    <div class="ith-3d-platform">
+                        <div class="ith-platform-top"></div>
+                        <div class="ith-platform-side"></div>
+                    </div>
+
+                    <!-- Desktop Monitor -->
+                    <div class="ith-monitor">
+                        <div class="ith-monitor-frame">
+                            <div class="ith-screen">
+                                <div class="ith-screen-top">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="ith-screen-content">
+                                    <div class="ith-screen-logo">
+                                        <i class="fas fa-microchip"></i>
+                                    </div>
+                                    <h4>IT SOLUTIONS</h4>
+                                    <div class="ith-screen-line"></div>
+                                    <div class="ith-screen-line short"></div>
+                                    <div class="ith-screen-bars">
+                                        <span></span><span></span><span></span>
+                                        <span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ith-monitor-neck"></div>
+                        <div class="ith-monitor-base"></div>
+                    </div>
+
+                    <!-- CPU Cabinet -->
+                    <div class="ith-cpu">
+                        <div class="ith-cpu-front">
+                            <div class="ith-cpu-light"></div>
+                            <div class="ith-cpu-fan">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="ith-cpu-slots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="ith-cpu-power"></div>
+                        </div>
+                        <div class="ith-cpu-side"></div>
+                    </div>
+
+                    <!-- Floating Hardware Icons -->
+                    <div class="ith-float-icon ith-icon-chip">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+
+                    <div class="ith-float-icon ith-icon-server">
+                        <i class="fas fa-server"></i>
+                    </div>
+
+                    <div class="ith-float-icon ith-icon-network">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+
+                    <div class="ith-float-icon ith-icon-hdd">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+
+                    <!-- Floating Info Cards -->
+                    <div class="ith-float-card ith-card-top">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Secure Hardware</strong>
+                            <small>Business Ready</small>
+                        </div>
+                    </div>
+
+                    <div class="ith-float-card ith-card-bottom">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <strong>High Performance</strong>
+                            <small>Optimized Systems</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SERVICE INTRO -->
+    <div class="container ith-container">
+        <div class="ith-heading text-center">
+            <span class="ith-subtitle">WHAT WE PROVIDE</span>
+            <h2>Complete <span>IT Hardware Solutions</span></h2>
+            <p>
+                Everything your business needs to build, upgrade and maintain
+                a powerful IT infrastructure.
+            </p>
+        </div>
+
+        <!-- SERVICE CARDS -->
+        <div class="row g-4" id="ith-services">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h4>Desktop & Laptop Solutions</h4>
+                    <p>
+                        Business desktops, laptops, workstations and
+                        customized computing systems for every requirement.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">01</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h4>Server & Storage Solutions</h4>
+                    <p>
+                        Reliable server infrastructure, data storage,
+                        backup systems and business-grade hardware.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">02</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>Networking Hardware</h4>
+                    <p>
+                        Routers, switches, access points and structured
+                        networking equipment for seamless connectivity.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">03</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h4>Printer & Scanner Solutions</h4>
+                    <p>
+                        Office printers, scanners, multifunction devices
+                        and document management hardware.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">04</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4>CCTV & Security Devices</h4>
+                    <p>
+                        CCTV cameras, NVR, DVR and security hardware
+                        to help protect your workplace.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">05</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="ith-service-card">
+                    <div class="ith-service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Hardware Repair & Upgrade</h4>
+                    <p>
+                        RAM, SSD, hard disk upgrades, diagnostics
+                        and professional hardware maintenance.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    <span class="ith-card-number">06</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- HARDWARE SHOWCASE -->
+    <div class="ith-showcase">
+        <div class="container ith-container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <div class="ith-showcase-visual">
+
+                        <div class="ith-showcase-circle"></div>
+
+                        <div class="ith-hardware-box ith-box-ram">
+                            <i class="fas fa-memory"></i>
+                            <span>RAM</span>
+                        </div>
+
+                        <div class="ith-hardware-box ith-box-ssd">
+                            <i class="fas fa-hdd"></i>
+                            <span>SSD STORAGE</span>
+                        </div>
+
+                        <div class="ith-hardware-box ith-box-chip">
+                            <i class="fas fa-microchip"></i>
+                            <span>PROCESSOR</span>
+                        </div>
+
+                        <div class="ith-hardware-box ith-box-router">
+                            <i class="fas fa-wifi"></i>
+                            <span>NETWORK</span>
+                        </div>
+
+                        <div class="ith-showcase-center">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="ith-showcase-content">
+                        <span class="ith-subtitle">BUILT FOR PERFORMANCE</span>
+                        <h2>Upgrade Your Technology. <span>Empower Your Business.</span></h2>
+
+                        <p>
+                            The right hardware makes your business faster,
+                            more productive and more reliable. We help you
+                            choose the right components and infrastructure
+                            based on your business needs.
+                        </p>
+
+                        <div class="ith-feature-list">
+                            <div><i class="fas fa-check"></i> Customized hardware recommendations</div>
+                            <div><i class="fas fa-check"></i> Genuine and quality-focused products</div>
+                            <div><i class="fas fa-check"></i> Professional installation and configuration</div>
+                            <div><i class="fas fa-check"></i> Ongoing technical support</div>
+                        </div>
+
+                        <a href="Contact.html" class="ith-btn-primary">
+                            Get Hardware Consultation
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="container ith-container ith-why-section">
+
+        <div class="ith-heading text-center">
+            <span class="ith-subtitle">WHY CHOOSE US</span>
+            <h2>Your Trusted <span>IT Hardware Partner</span></h2>
+            <p>Technology solutions backed by quality, expertise and dependable support.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="ith-why-card">
+                    <i class="fas fa-award"></i>
+                    <h5>Quality Products</h5>
+                    <p>Hardware selected for performance and reliability.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="ith-why-card">
+                    <i class="fas fa-user-cog"></i>
+                    <h5>Expert Assistance</h5>
+                    <p>Professional guidance for your IT requirements.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="ith-why-card">
+                    <i class="fas fa-headset"></i>
+                    <h5>Technical Support</h5>
+                    <p>Support to keep your systems running smoothly.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="ith-why-card">
+                    <i class="fas fa-cubes"></i>
+                    <h5>Complete Solutions</h5>
+                    <p>Hardware, installation and maintenance in one place.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container ith-container">
+        <div class="ith-cta">
+            <div class="ith-cta-glow"></div>
+
+            <div class="ith-cta-content">
+                <span>LET'S BUILD YOUR IT INFRASTRUCTURE</span>
+                <h2>Need the Right Hardware for Your Business?</h2>
+                <p>
+                    Talk to our team and find the right IT hardware
+                    solution for your business requirements.
+                </p>
+                <a href="tel:+917410184170" class="ith-btn-primary">
+                    <i class="fas fa-phone-alt"></i>
+                    Get In Touch
+                </a>
+            </div>
+
+            <div class="ith-cta-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- ================= IT HARDWARE SOLUTIONS END ================= -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+
+</head>
+<style>
+    /* =====================================
+   IRINE TECHNOLOGIES - ABOUT US CSS
+===================================== */
+
+    .ir-about-page {
+        --ir-primary: #08d9f5;
+        --ir-secondary: #008cff;
+        --ir-bg: #071321;
+        --ir-card: #0d2033;
+        --ir-white: #ffffff;
+        --ir-muted: #a5b5c8;
+
+        background: var(--ir-bg);
+        color: var(--ir-white);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    /* HERO */
+
+    .ir-about-hero {
+        position: relative;
+        min-height: 760px;
+        padding: 155px 0 100px;
+        display: flex;
+        align-items: center;
+        background:
+            radial-gradient(ellipse at 75% 50%, #063b5860, transparent 45%),
+            linear-gradient(135deg, #071321, #091d30);
+    }
+
+    .ir-about-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .ir-about-tag {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--ir-primary);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        padding: 10px 18px;
+        border: 1px solid #08d9f550;
+        border-radius: 30px;
+        background: #08d9f510;
+    }
+
+    .ir-about-content h1 {
+        font-size: clamp(38px, 5vw, 65px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 25px 0;
+        letter-spacing: -2px;
+    }
+
+    .ir-about-content h1 span {
+        display: block;
+        background: linear-gradient(90deg, #08d9f5, #008cff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .ir-about-content>p {
+        color: var(--ir-muted);
+        font-size: 15px;
+        line-height: 2;
+        max-width: 530px;
+    }
+
+    .ir-about-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 27px;
+        color: #061522;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 7px;
+        background: linear-gradient(110deg, #08d9f5, #008cff);
+        box-shadow: 0 10px 35px #08d9f530;
+        transition: .4s;
+    }
+
+    .ir-about-btn:hover {
+        color: #fff;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px #08d9f550;
+    }
+
+    .ir-about-trust {
+        display: flex;
+        gap: 40px;
+        margin-top: 45px;
+    }
+
+    .ir-about-trust div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ir-about-trust strong {
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .ir-about-trust small {
+        color: #8196aa;
+        font-size: 12px;
+    }
+
+
+    /* 3D VISUAL */
+
+    .ir-about-visual {
+        position: relative;
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1000px;
+    }
+
+    .ir-about-glow {
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: #008cff;
+        filter: blur(110px);
+        opacity: .35;
+    }
+
+    .ir-about-orbit {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 1px solid #08d9f535;
+        border-radius: 50%;
+    }
+
+    .ir-orbit-one {
+        transform: rotateX(65deg);
+        animation: irOrbit 12s linear infinite;
+    }
+
+    .ir-orbit-two {
+        width: 420px;
+        height: 420px;
+        transform: rotateY(65deg);
+        animation: irOrbit 16s linear infinite reverse;
+    }
+
+    .ir-orbit-three {
+        width: 270px;
+        height: 270px;
+        border-style: dashed;
+        animation: irOrbit 20s linear infinite;
+    }
+
+    @keyframes irOrbit {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .ir-about-main-object {
+        position: relative;
+        width: 170px;
+        height: 170px;
+        transform-style: preserve-3d;
+        animation: irFloat 4s ease-in-out infinite;
+        z-index: 2;
+    }
+
+    @keyframes irFloat {
+
+        0%,
+        100% {
+            transform: translateY(0) rotateX(-10deg);
+        }
+
+        50% {
+            transform: translateY(-25px) rotateX(10deg);
+        }
+    }
+
+    .ir-about-cube {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: irCubeRotate 14s linear infinite;
+    }
+
+    @keyframes irCubeRotate {
+        from {
+            transform: rotateX(0deg) rotateY(0deg);
+        }
+
+        to {
+            transform: rotateX(360deg) rotateY(360deg);
+        }
+    }
+
+    .ir-cube-face {
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+        color: #fff;
+        border: 2px solid #08d9f5;
+        background: linear-gradient(145deg, #08d9f540, #007bff35);
+        box-shadow: inset 0 0 40px #08d9f530,
+            0 0 30px #08d9f530;
+        backdrop-filter: blur(10px);
+    }
+
+    .ir-front {
+        transform: translateZ(85px);
+    }
+
+    .ir-back {
+        transform: rotateY(180deg) translateZ(85px);
+    }
+
+    .ir-right {
+        transform: rotateY(90deg) translateZ(85px);
+    }
+
+    .ir-left {
+        transform: rotateY(-90deg) translateZ(85px);
+    }
+
+    .ir-top {
+        transform: rotateX(90deg) translateZ(85px);
+    }
+
+    .ir-bottom {
+        transform: rotateX(-90deg) translateZ(85px);
+    }
+
+
+    /* FLOATING LABELS */
+
+    .ir-about-float {
+        position: absolute;
+        z-index: 4;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 18px;
+        border: 1px solid #08d9f550;
+        border-radius: 10px;
+        background: #10283bd9;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 40px #0005;
+        color: #fff;
+        font-size: 12px;
+        animation: irLabelFloat 4s ease-in-out infinite;
+    }
+
+    .ir-about-float i {
+        color: var(--ir-primary);
+        font-size: 20px;
+    }
+
+    .ir-float-one {
+        top: 65px;
+        left: 0;
+    }
+
+    .ir-float-two {
+        right: 0;
+        top: 190px;
+        animation-delay: 1s;
+    }
+
+    .ir-float-three {
+        bottom: 65px;
+        left: 20px;
+        animation-delay: 2s;
+    }
+
+    @keyframes irLabelFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    .ir-about-bottom-glow {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #08d9f5, transparent);
+    }
+
+
+    /* COMMON HEADING */
+
+    .ir-about-heading {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 65px;
+    }
+
+    .ir-about-heading>span,
+    .ir-about-small-tag {
+        color: var(--ir-primary);
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+
+    .ir-about-heading h2 {
+        font-size: clamp(27px, 4vw, 42px);
+        font-weight: 700;
+        margin: 15px 0;
+    }
+
+    .ir-about-heading h2 span,
+    .ir-about-description h2 span {
+        color: var(--ir-primary);
+    }
+
+    .ir-about-heading p {
+        color: var(--ir-muted);
+        line-height: 1.9;
+        font-size: 14px;
+    }
+
+
+    /* COMPANY SECTION */
+
+    .ir-about-company {
+        padding: 110px 0;
+        background: #091827;
+    }
+
+    .ir-about-image-box {
+        position: relative;
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 25px;
+        background:
+            radial-gradient(circle at center, #008cff35, transparent 65%),
+            linear-gradient(135deg, #102e47, #071321);
+        border: 1px solid #08d9f530;
+        overflow: hidden;
+        perspective: 800px;
+    }
+
+    .ir-about-image-frame {
+        width: 75%;
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 1px solid #08d9f550;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #08d9f520, #008cff15);
+        box-shadow: 0 20px 60px #0005;
+        transform: rotateY(-12deg) rotateX(5deg);
+        animation: irFrame 5s ease-in-out infinite;
+    }
+
+    @keyframes irFrame {
+
+        0%,
+        100% {
+            transform: rotateY(-12deg) rotateX(5deg);
+        }
+
+        50% {
+            transform: rotateY(12deg) rotateX(-5deg);
+        }
+    }
+
+    .ir-about-image-content i {
+        color: var(--ir-primary);
+        font-size: 75px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 30px #08d9f5;
+    }
+
+    .ir-about-image-content h3 {
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .ir-about-image-content p {
+        color: var(--ir-muted);
+        font-size: 12px;
+    }
+
+    .ir-about-experience {
+        position: absolute;
+        bottom: 25px;
+        right: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 20px;
+        background: #102b40;
+        border: 1px solid #08d9f550;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px #0005;
+    }
+
+    .ir-about-experience i {
+        font-size: 28px;
+        color: var(--ir-primary);
+    }
+
+    .ir-about-experience div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ir-about-experience strong {
+        font-size: 13px;
+    }
+
+    .ir-about-experience span {
+        color: var(--ir-muted);
+        font-size: 11px;
+    }
+
+    .ir-about-description h2 {
+        font-size: clamp(27px, 3vw, 39px);
+        font-weight: 700;
+        line-height: 1.4;
+        margin: 20px 0;
+    }
+
+    .ir-about-description p {
+        color: var(--ir-muted);
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .ir-about-checks {
+        display: grid;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .ir-about-checks div {
+        color: #d8e6f2;
+        font-size: 13px;
+    }
+
+    .ir-about-checks i {
+        color: var(--ir-primary);
+        margin-right: 10px;
+    }
+
+    .ir-about-link {
+        display: inline-flex;
+        gap: 12px;
+        color: var(--ir-primary);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .ir-about-link:hover {
+        gap: 20px;
+        color: #fff;
+    }
+
+
+    /* MISSION VISION */
+
+    .ir-about-mission {
+        padding: 100px 0;
+        background: #071321;
+    }
+
+    .ir-about-purpose-card {
+        position: relative;
+        height: 100%;
+        min-height: 300px;
+        padding: 40px;
+        border: 1px solid #08d9f530;
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #102a40, #0a1a2b);
+        transition: .5s;
+        transform-style: preserve-3d;
+    }
+
+    .ir-about-purpose-card:hover {
+        transform: translateY(-10px) rotateX(3deg);
+        border-color: var(--ir-primary);
+        box-shadow: 0 20px 50px #08d9f515;
+    }
+
+    .ir-purpose-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 15px;
+        color: #061522;
+        font-size: 27px;
+        background: linear-gradient(135deg, #08d9f5, #008cff);
+        margin-bottom: 25px;
+    }
+
+    .ir-about-purpose-card>span {
+        color: var(--ir-primary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .ir-about-purpose-card h3 {
+        font-size: 23px;
+        line-height: 1.5;
+        font-weight: 700;
+        margin: 15px 0;
+        max-width: 400px;
+    }
+
+    .ir-about-purpose-card p {
+        color: var(--ir-muted);
+        font-size: 13px;
+        line-height: 2;
+        max-width: 460px;
+    }
+
+    .ir-purpose-decoration {
+        position: absolute;
+        right: 15px;
+        bottom: -35px;
+        color: #08d9f509;
+        font-size: 150px;
+        font-weight: 800;
+    }
+
+
+    /* FEATURES */
+
+    .ir-about-choose {
+        padding: 100px 0;
+        background: #091827;
+    }
+
+    .ir-about-feature {
+        position: relative;
+        height: 100%;
+        min-height: 260px;
+        padding: 30px 25px;
+        background: #102437;
+        border: 1px solid #08d9f525;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: .4s;
+    }
+
+    .ir-about-feature:hover {
+        transform: translateY(-12px) scale(1.02);
+        border-color: var(--ir-primary);
+        box-shadow: 0 15px 40px #08d9f520;
+    }
+
+    .ir-feature-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 13px;
+        font-size: 25px;
+        color: #071321;
+        background: linear-gradient(135deg, #08d9f5, #008cff);
+        margin-bottom: 25px;
+        transition: .4s;
+    }
+
+    .ir-about-feature:hover .ir-feature-icon {
+        transform: rotateY(180deg);
+    }
+
+    .ir-about-feature h4 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .ir-about-feature p {
+        color: var(--ir-muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .ir-feature-number {
+        position: absolute;
+        right: 15px;
+        bottom: -15px;
+        font-size: 75px;
+        font-weight: 800;
+        color: #08d9f509;
+    }
+
+
+    /* CTA */
+
+    .ir-about-cta {
+        padding: 80px 0 110px;
+        background: #091827;
+    }
+
+    .ir-about-cta-inner {
+        position: relative;
+        text-align: center;
+        padding: 85px 20px;
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid #08d9f550;
+        background:
+            radial-gradient(circle at 50% 50%, #008cff35, transparent 65%),
+            linear-gradient(120deg, #102c45, #071321);
+    }
+
+    .ir-about-cta-inner>span {
+        color: var(--ir-primary);
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+
+    .ir-about-cta-inner h2 {
+        font-size: clamp(30px, 5vw, 50px);
+        font-weight: 800;
+        line-height: 1.3;
+        margin: 20px 0;
+    }
+
+    .ir-about-cta-inner p {
+        max-width: 550px;
+        margin: 0 auto 30px;
+        color: var(--ir-muted);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .ir-cta-decoration {
+        position: absolute;
+        border: 1px solid #08d9f525;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .ir-cta-circle-one {
+        width: 250px;
+        height: 250px;
+        top: -130px;
+        left: -80px;
+    }
+
+    .ir-cta-circle-two {
+        width: 350px;
+        height: 350px;
+        right: -150px;
+        bottom: -200px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 991px) {
+
+        .ir-about-hero {
+            padding: 140px 0 70px;
+            text-align: center;
+        }
+
+        .ir-about-content>p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ir-about-trust {
+            justify-content: center;
+        }
+
+        .ir-about-visual {
+            height: 460px;
+            margin-top: 35px;
+        }
+
+        .ir-about-company,
+        .ir-about-mission,
+        .ir-about-choose {
+            padding: 75px 0;
+        }
+
+        .ir-about-description {
+            margin-top: 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+
+        .ir-about-hero {
+            padding: 125px 0 50px;
+        }
+
+        .ir-about-content h1 {
+            font-size: 37px;
+            letter-spacing: -1px;
+        }
+
+        .ir-about-content>p {
+            font-size: 13px;
+        }
+
+        .ir-about-trust {
+            gap: 20px;
+        }
+
+        .ir-about-trust strong {
+            font-size: 13px;
+        }
+
+        .ir-about-trust small {
+            font-size: 10px;
+        }
+
+        .ir-about-visual {
+            height: 350px;
+            transform: scale(.85);
+            margin: 0 -15px;
+        }
+
+        .ir-about-orbit {
+            width: 280px;
+            height: 280px;
+        }
+
+        .ir-orbit-two {
+            width: 330px;
+            height: 330px;
+        }
+
+        .ir-about-float {
+            padding: 10px;
+            font-size: 9px;
+        }
+
+        .ir-about-float i {
+            font-size: 15px;
+        }
+
+        .ir-float-one {
+            top: 20px;
+        }
+
+        .ir-float-two {
+            right: -5px;
+            top: 140px;
+        }
+
+        .ir-float-three {
+            bottom: 20px;
+            left: 0;
+        }
+
+        .ir-about-heading {
+            margin-bottom: 40px;
+        }
+
+        .ir-about-company,
+        .ir-about-mission,
+        .ir-about-choose {
+            padding: 65px 0;
+        }
+
+        .ir-about-image-box {
+            min-height: 330px;
+        }
+
+        .ir-about-image-frame {
+            height: 220px;
+        }
+
+        .ir-about-image-content i {
+            font-size: 55px;
+        }
+
+        .ir-about-experience {
+            right: 5px;
+            bottom: 10px;
+        }
+
+        .ir-about-purpose-card {
+            padding: 28px 22px;
+            min-height: 280px;
+        }
+
+        .ir-about-purpose-card h3 {
+            font-size: 20px;
+        }
+
+        .ir-about-cta-inner {
+            padding: 65px 15px;
+        }
+
+        .ir-about-cta-inner h2 {
+            font-size: 32px;
+        }
+    }
+
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .ir-about-page *,
+        .ir-about-page *::before,
+        .ir-about-page *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
+<body>
+
+   <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <br><br>
+
+
+
+
+
+
+
+    <!-- ================= ABOUT US SECTION ================= -->
+
+    <section class="ir-about-page">
+
+        <!-- HERO SECTION -->
+        <div class="ir-about-hero">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-6">
+                        <div class="ir-about-content">
+
+                            <span class="ir-about-tag">
+                                <i class="fas fa-circle-nodes"></i>
+                                WHO WE ARE
+                            </span>
+
+                            <h1>
+                                Innovating Today,
+                                <span>Transforming</span>
+                                Tomorrow.
+                            </h1>
+
+                            <p>
+                                At IRINE TECHNOLOGIES, we deliver innovative
+                                IT solutions, advanced technology, and reliable
+                                digital services that empower businesses to grow
+                                smarter, faster, and stronger.
+                            </p>
+
+                            <div class="ir-about-buttons">
+                                <a href="Contact.html" class="ir-about-btn">
+                                    Let's Work Together
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="ir-about-trust">
+                                <div>
+                                    <strong>Smart</strong>
+                                    <small>Technology</small>
+                                </div>
+                                <div>
+                                    <strong>Modern</strong>
+                                    <small>Solutions</small>
+                                </div>
+                                <div>
+                                    <strong>Reliable</strong>
+                                    <small>Support</small>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3D ANIMATION -->
+                    <div class="col-lg-6">
+                        <div class="ir-about-visual">
+
+                            <div class="ir-about-orbit ir-orbit-one"></div>
+                            <div class="ir-about-orbit ir-orbit-two"></div>
+                            <div class="ir-about-orbit ir-orbit-three"></div>
+
+                            <div class="ir-about-glow"></div>
+
+                            <div class="ir-about-main-object">
+                                <div class="ir-about-cube">
+                                    <div class="ir-cube-face ir-front">
+                                        <i class="fas fa-microchip"></i>
+                                    </div>
+                                    <div class="ir-cube-face ir-back">
+                                        <i class="fas fa-server"></i>
+                                    </div>
+                                    <div class="ir-cube-face ir-right">
+                                        <i class="fas fa-network-wired"></i>
+                                    </div>
+                                    <div class="ir-cube-face ir-left">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="ir-cube-face ir-top">
+                                        <i class="fas fa-cloud"></i>
+                                    </div>
+                                    <div class="ir-cube-face ir-bottom">
+                                        <i class="fas fa-shield-halved"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ir-about-float ir-float-one">
+                                <i class="fas fa-laptop-code"></i>
+                                <span>IT Solutions</span>
+                            </div>
+
+                            <div class="ir-about-float ir-float-two">
+                                <i class="fas fa-screwdriver-wrench"></i>
+                                <span>Hardware Support</span>
+                            </div>
+
+                            <div class="ir-about-float ir-float-three">
+                                <i class="fas fa-cloud"></i>
+                                <span>Cloud Technology</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="ir-about-bottom-glow"></div>
+        </div>
+
+
+        <!-- ABOUT COMPANY -->
+        <section class="ir-about-company">
+            <div class="container">
+
+                <div class="ir-about-heading">
+                    <span>ABOUT IRINE TECHNOLOGIES</span>
+                    <h2>Technology That <span>Moves You Forward</span></h2>
+                    <p>
+                        We combine innovation, expertise and technology
+                        to create solutions that make businesses more efficient.
+                    </p>
+                </div>
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-lg-6">
+                        <div class="ir-about-image-box">
+
+                            <div class="ir-about-image-frame">
+                                <div class="ir-about-image-content">
+                                    <i class="fas fa-laptop-code"></i>
+                                    <h3>Future Ready</h3>
+                                    <p>Technology. Innovation. Growth.</p>
+                                </div>
+                            </div>
+
+                            <div class="ir-about-experience">
+                                <i class="fas fa-lightbulb"></i>
+                                <div>
+                                    <strong>Smart Ideas</strong>
+                                    <span>Powerful Solutions</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ir-about-description">
+
+                            <span class="ir-about-small-tag">OUR COMPANY</span>
+
+                            <h2>
+                                Your Trusted Partner in
+                                <span>Digital Transformation</span>
+                            </h2>
+
+                            <p>
+                                IRINE TECHNOLOGIES is committed to providing
+                                comprehensive IT infrastructure, computer
+                                hardware, networking, security, and technical
+                                support solutions.
+                            </p>
+
+                            <p>
+                                From hardware support and workstation leasing
+                                to CCTV installation, web development,
+                                application development and digital marketing,
+                                we help businesses build a stronger digital future.
+                            </p>
+
+                            <div class="ir-about-checks">
+                                <div>
+                                    <i class="fas fa-circle-check"></i>
+                                    Reliable IT Infrastructure
+                                </div>
+                                <div>
+                                    <i class="fas fa-circle-check"></i>
+                                    Innovative Digital Solutions
+                                </div>
+                                <div>
+                                    <i class="fas fa-circle-check"></i>
+                                    Professional Technical Support
+                                </div>
+                                <div>
+                                    <i class="fas fa-circle-check"></i>
+                                    Customer-Focused Approach
+                                </div>
+                            </div>
+
+                            <a href="Services.html" class="ir-about-link">
+                                Explore Our Services
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MISSION & VISION -->
+        <section class="ir-about-mission">
+            <div class="container">
+
+                <div class="ir-about-heading">
+                    <span>OUR PURPOSE</span>
+                    <h2>What Drives <span>Our Journey</span></h2>
+                    <p>Our values and vision shape everything we do.</p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="ir-about-purpose-card">
+                            <div class="ir-purpose-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+
+                            <span>01 / OUR MISSION</span>
+
+                            <h3>Empowering Businesses Through Technology</h3>
+
+                            <p>
+                                Our mission is to deliver dependable, innovative,
+                                and cost-effective technology solutions that
+                                simplify business operations and help our clients
+                                achieve their goals.
+                            </p>
+
+                            <div class="ir-purpose-decoration">01</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="ir-about-purpose-card ir-purpose-two">
+                            <div class="ir-purpose-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+
+                            <span>02 / OUR VISION</span>
+
+                            <h3>Building A Smarter Digital Future</h3>
+
+                            <p>
+                                Our vision is to become a trusted technology
+                                partner recognized for innovation, quality,
+                                customer satisfaction, and long-term business
+                                relationships.
+                            </p>
+
+                            <div class="ir-purpose-decoration">02</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- WHY CHOOSE US -->
+        <section class="ir-about-choose">
+            <div class="container">
+
+                <div class="ir-about-heading">
+                    <span>WHY CHOOSE US</span>
+                    <h2>Technology With <span>A Difference</span></h2>
+                    <p>
+                        We focus on quality, reliability and delivering
+                        meaningful results for every business.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ir-about-feature">
+                            <div class="ir-feature-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h4>Innovation</h4>
+                            <p>
+                                Modern technology and creative solutions
+                                for evolving business needs.
+                            </p>
+                            <span class="ir-feature-number">01</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ir-about-feature">
+                            <div class="ir-feature-icon">
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                            <h4>Reliability</h4>
+                            <p>
+                                Dependable technology services with
+                                a strong focus on quality.
+                            </p>
+                            <span class="ir-feature-number">02</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ir-about-feature">
+                            <div class="ir-feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Customer First</h4>
+                            <p>
+                                Understanding your needs and providing
+                                solutions that matter.
+                            </p>
+                            <span class="ir-feature-number">03</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ir-about-feature">
+                            <div class="ir-feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h4>Expert Support</h4>
+                            <p>
+                                Professional assistance to keep your
+                                technology running smoothly.
+                            </p>
+                            <span class="ir-feature-number">04</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA SECTION -->
+        <section class="ir-about-cta">
+            <div class="container">
+                <div class="ir-about-cta-inner">
+
+                    <div class="ir-cta-decoration ir-cta-circle-one"></div>
+                    <div class="ir-cta-decoration ir-cta-circle-two"></div>
+
+                    <span>LET'S BUILD THE FUTURE TOGETHER</span>
+
+                    <h2>
+                        Ready To Transform
+                        <br>
+                        Your Business?
+                    </h2>
+
+                    <p>
+                        Let's connect and discover how IRINE TECHNOLOGIES
+                        can help your business move forward.
+                    </p>
+
+                    <a href="Contact.html" class="ir-about-btn">
+                        Contact Our Team
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <!-- ================= END ABOUT US SECTION ================= -->
+
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+
+   <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+
+</html>

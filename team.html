@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+    <style>
+        /* ================= OUR TEAM SECTION ================= */
+
+        .our-team-section {
+            padding: 100px 0;
+            background: #071426;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Effects */
+        .our-team-section::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #00c6ff;
+            filter: blur(150px);
+            opacity: 0.13;
+            top: 10%;
+            left: -150px;
+        }
+
+        .our-team-section::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #007bff;
+            filter: blur(150px);
+            opacity: 0.13;
+            bottom: 0;
+            right: -150px;
+        }
+
+        .team-heading {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 55px;
+        }
+
+        .team-tag {
+            display: inline-block;
+            padding: 9px 22px;
+            border: 1px solid rgba(0, 198, 255, 0.5);
+            border-radius: 30px;
+            color: #00c6ff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .team-heading h2 {
+            color: #fff;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .team-heading h2 span {
+            color: #00c6ff;
+        }
+
+        .team-heading p {
+            color: #aab8c8;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* Team Card */
+
+        .team-card {
+            position: relative;
+            z-index: 2;
+            perspective: 1200px;
+            height: 100%;
+        }
+
+        .team-card-inner {
+            background: #10233a;
+            border: 1px solid rgba(0, 198, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .team-card:hover .team-card-inner {
+            transform: rotateY(5deg) rotateX(4deg) translateY(-12px);
+            border-color: #00c6ff;
+            box-shadow: 0 25px 50px rgba(0, 198, 255, 0.2);
+        }
+
+        /* Team Image */
+
+        .team-image {
+            height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.12);
+        }
+
+        /* Social Icons */
+
+        .team-social {
+            position: absolute;
+            bottom: 18px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s ease;
+        }
+
+        .team-card:hover .team-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-social a {
+            width: 38px;
+            height: 38px;
+            background: #00c6ff;
+            color: #071426;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .team-social a:hover {
+            background: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* Team Details */
+
+        .team-info {
+            text-align: center;
+            padding: 28px 20px 30px;
+            transform: translateZ(20px);
+        }
+
+        .team-role {
+            color: #00c6ff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .team-info h4 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .team-info p {
+            color: #aab8c8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 991px) {
+            .our-team-section {
+                padding: 75px 0;
+            }
+
+            .team-image {
+                height: 280px;
+            }
+
+            .team-heading h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .our-team-section {
+                padding: 60px 0;
+            }
+
+            .team-heading h2 {
+                font-size: 27px;
+            }
+
+            .team-heading p {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+
+            .team-image {
+                height: 300px;
+            }
+
+            .team-card:hover .team-card-inner {
+                transform: translateY(-7px);
+            }
+
+            .team-social {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= END OUR TEAM SECTION ================= */
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav><br><br>
+
+
+
+
+
+
+
+    <!-- ================= TEAM US SECTION ================= -->
+
+    <!-- ================= OUR TEAM SECTION ================= -->
+
+    <section class="our-team-section">
+        <div class="container">
+
+            <!-- Section Heading -->
+            <div class="team-heading text-center">
+                <span class="team-tag">
+                    <i class="fas fa-users"></i> OUR TEAM
+                </span>
+
+                <h2>Meet The <span>Experts</span> Behind Our Success</h2>
+
+                <p>
+                    Our talented professionals bring innovation, creativity,
+                    and technical expertise to deliver exceptional IT solutions.
+                </p>
+            </div>
+
+            <!-- Team Members -->
+            <div class="row g-4 justify-content-center">
+
+                <!-- Team 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team1.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">Founder</span>
+                                <h4>Kshitij S. Bhambure</h4>
+                                <p>
+                                    Leading innovation and technology with
+                                    a vision to transform businesses.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team2.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">CEO</span>
+                                <h4>Apoorv S. Bhambure</h4>
+                                <p>
+                                    Driving business growth, strategic vision, innovation, and overall company success.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team3.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">IT Manager</span>
+                                <h4>Nikhil N. Gupta</h4>
+                                <p>
+                                    Specializing in software development, IT operations, and innovative
+                                    technology solutions.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team3.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">Marketing</span>
+                                <h4>Navin N. Barangale</h4>
+                                <p>
+                                    Our Marketing Team builds brand awareness and drives business growth through
+                                    creative strategies.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team3.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">TL</span>
+                                <h4>Mansi V. Katkam</h4>
+                                <p>
+                                    Team Leader guides, motivates, and supports the team to achieve goals and deliver
+                                    results.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/images/team3.jpg" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">Operations</span>
+                                <h4>Sakshi S. Patil</h4>
+                                <p>
+                                   Our Operations Team ensures smooth daily activities, efficient processes, and seamless business operations.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+
+                            <div class="team-image">
+                                <img src="assets/img/bhuvaneswari1.png" alt="Team Member">
+                                <div class="team-social">
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <span class="team-role">Operations</span>
+                                <h4>Bhuvaneswari Baskar</h4>
+                                <p>
+                                    Our Operations Team keeps everything running efficiently through effective planning and coordination.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= END OUR TEAM SECTION ================= -->
+
+
+    <!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+    <!-- ================= END TEAM US SECTION ================= -->
+
+
+  <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+
+</html>

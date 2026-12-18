@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Technology | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* =========================================
+   BUSINESS TECHNOLOGY - PREMIUM 3D DESIGN
+========================================= */
+
+.btx-business-section,
+.btx-intro-section,
+.btx-services-section,
+.btx-ecosystem-section,
+.btx-process-section,
+.btx-cta-section {
+    position: relative;
+    overflow: hidden;
+    background: #070b16;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btx-container {
+    position: relative;
+    z-index: 2;
+}
+
+.btx-business-section {
+    padding: 130px 0 90px;
+    min-height: 690px;
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(0, 191, 255, .13), transparent 40%),
+        linear-gradient(135deg, #070b16, #0b1428 60%, #080d19);
+}
+
+.btx-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(0, 204, 255, .15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 204, 255, .15) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.btx-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.btx-glow-one {
+    width: 300px;
+    height: 300px;
+    background: rgba(0, 153, 255, .14);
+    top: 10%;
+    left: -100px;
+}
+
+.btx-glow-two {
+    width: 350px;
+    height: 350px;
+    background: rgba(0, 238, 255, .10);
+    right: -100px;
+    bottom: 0;
+}
+
+.btx-hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.btx-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(0, 217, 255, .25);
+    background: rgba(0, 190, 255, .08);
+    border-radius: 30px;
+    color: #50dfff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.btx-tag-dot {
+    width: 8px;
+    height: 8px;
+    background: #00e5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00e5ff;
+    animation: btxBlink 1.5s infinite;
+}
+
+.btx-hero-content h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -2px;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.btx-hero-content h1 span,
+.btx-section-heading h2 span,
+.btx-ecosystem-content h2 span,
+.btx-cta-content h2 span {
+    background: linear-gradient(90deg, #00c6ff, #5b8cff, #00f2fe);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.btx-hero-content p {
+    max-width: 570px;
+    color: #aab9d0;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.btx-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btx-btn-primary,
+.btx-btn-outline {
+    min-height: 52px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.btx-btn-primary {
+    color: #04111d;
+    background: linear-gradient(110deg, #00d5ff, #548cff);
+    box-shadow: 0 8px 28px rgba(0, 184, 255, .25);
+}
+
+.btx-btn-primary:hover {
+    color: #04111d;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 184, 255, .45);
+}
+
+.btx-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .035);
+}
+
+.btx-btn-outline:hover {
+    color: #00dcff;
+    border-color: #00dcff;
+    transform: translateY(-5px);
+}
+
+.btx-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 38px;
+    margin-top: 45px;
+}
+
+.btx-hero-stats h3 {
+    color: #00d9ff;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.btx-hero-stats span {
+    font-size: 10px;
+    color: #8e9db5;
+    letter-spacing: .5px;
+}
+
+
+/* 3D HERO VISUAL */
+
+.btx-visual {
+    position: relative;
+    height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.btx-center-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0, 189, 255, .15);
+    filter: blur(80px);
+    border-radius: 50%;
+}
+
+.btx-orbit {
+    position: absolute;
+    border: 1px solid rgba(0, 210, 255, .2);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.btx-orbit-one {
+    width: 330px;
+    height: 330px;
+    animation: btxRotate 16s linear infinite;
+    transform: rotateX(65deg) rotateZ(-20deg);
+}
+
+.btx-orbit-two {
+    width: 420px;
+    height: 420px;
+    border-style: dashed;
+    animation: btxRotateReverse 25s linear infinite;
+    transform: rotateX(65deg) rotateZ(30deg);
+}
+
+.btx-orbit-three {
+    width: 490px;
+    height: 260px;
+    border-color: rgba(0, 140, 255, .2);
+    animation: btxRotate 22s linear infinite;
+    transform: rotateX(70deg) rotateZ(70deg);
+}
+
+.btx-tech-core {
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #172c49, #07111f);
+    border: 2px solid rgba(0, 220, 255, .7);
+    box-shadow:
+        0 0 30px rgba(0, 204, 255, .35),
+        inset 0 0 40px rgba(0, 204, 255, .13),
+        0 25px 60px rgba(0, 0, 0, .6);
+    animation: btxCoreFloat 4s ease-in-out infinite;
+    z-index: 3;
+}
+
+.btx-core-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.btx-core-inner i {
+    color: #00e5ff;
+    font-size: 55px;
+    filter: drop-shadow(0 0 15px #00c8ff);
+    margin-bottom: 8px;
+}
+
+.btx-core-inner span {
+    color: #8faec9;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.btx-core-inner strong {
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 5px;
+}
+
+.btx-float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    min-width: 180px;
+    background: rgba(15, 29, 50, .88);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 212, 255, .3);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+    z-index: 4;
+    animation: btxCardFloat 4s ease-in-out infinite;
+}
+
+.btx-float-card > i {
+    font-size: 24px;
+    color: #00d9ff;
+}
+
+.btx-float-card strong,
+.btx-float-card small {
+    display: block;
+}
+
+.btx-float-card strong {
+    color: #fff;
+    font-size: 11px;
+}
+
+.btx-float-card small {
+    color: #8299b5;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.btx-card-cloud {
+    top: 12%;
+    left: 0;
+}
+
+.btx-card-security {
+    top: 19%;
+    right: -3%;
+    animation-delay: .6s;
+}
+
+.btx-card-data {
+    bottom: 18%;
+    left: -2%;
+    animation-delay: 1.2s;
+}
+
+.btx-card-network {
+    bottom: 10%;
+    right: 0;
+    animation-delay: 1.8s;
+}
+
+.btx-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #00e5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #00e5ff;
+    animation: btxParticle 3s ease-in-out infinite;
+}
+
+.btx-particle-one { top: 10%; left: 50%; }
+.btx-particle-two { top: 45%; right: 5%; animation-delay: .8s; }
+.btx-particle-three { bottom: 13%; left: 40%; animation-delay: 1.2s; }
+.btx-particle-four { top: 65%; left: 8%; animation-delay: 1.7s; }
+
+.btx-visual-label {
+    position: absolute;
+    bottom: 0;
+    color: #6f8aa8;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.btx-visual-label span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00e5ff;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+
+/* COMMON SECTION HEADINGS */
+
+.btx-section-heading {
+    max-width: 760px;
+    margin: 0 auto 55px;
+}
+
+.btx-subtitle {
+    display: inline-block;
+    color: #00d9ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+.btx-section-heading h2,
+.btx-ecosystem-content h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.3;
+    color: #fff;
+    margin-bottom: 18px;
+}
+
+.btx-section-heading p {
+    color: #92a2ba;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+
+/* INTRO SECTION */
+
+.btx-intro-section {
+    padding: 100px 0;
+    background: #090f1d;
+}
+
+.btx-benefit-card {
+    height: 100%;
+    padding: 32px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #111e32, #0b1424);
+    border: 1px solid rgba(0, 199, 255, .12);
+    border-radius: 15px;
+    transition: .4s ease;
+}
+
+.btx-benefit-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 220, 255, .6);
+    box-shadow: 0 15px 40px rgba(0, 183, 255, .12);
+}
+
+.btx-benefit-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: rgba(0, 204, 255, .1);
+    color: #00dcff;
+    font-size: 25px;
+    box-shadow: inset 0 0 20px rgba(0, 204, 255, .08);
+}
+
+.btx-benefit-card h4 {
+    font-size: 17px;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.btx-benefit-card p {
+    color: #92a2ba;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* SERVICE CARDS */
+
+.btx-services-section {
+    padding: 105px 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 141, 255, .08), transparent 50%),
+        #070c17;
+}
+
+.btx-service-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 27px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #111e33, #0b1322);
+    border: 1px solid rgba(0, 191, 255, .13);
+    transition: .45s ease;
+}
+
+.btx-service-card::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(110deg, transparent 45%, rgba(0, 211, 255, .07), transparent 55%);
+    transform: rotate(20deg);
+    transition: .6s ease;
+    pointer-events: none;
+}
+
+.btx-service-card:hover::before {
+    top: -20%;
+    left: -20%;
+}
+
+.btx-service-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    border-color: rgba(0, 216, 255, .65);
+    box-shadow: 0 18px 40px rgba(0, 158, 255, .12);
+}
+
+.btx-service-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(0, 216, 255, .18), rgba(75, 114, 255, .12));
+    border: 1px solid rgba(0, 216, 255, .25);
+    border-radius: 15px;
+    color: #00dcff;
+    font-size: 24px;
+    margin-bottom: 25px;
+    transition: .4s ease;
+}
+
+.btx-service-card:hover .btx-service-icon {
+    transform: rotateY(180deg);
+    background: rgba(0, 216, 255, .2);
+}
+
+.btx-service-number {
+    position: absolute;
+    top: 28px;
+    right: 25px;
+    color: rgba(0, 208, 255, .3);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.btx-service-card h4 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.btx-service-card p {
+    color: #91a2ba;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 70px;
+    margin-bottom: 20px;
+}
+
+.btx-service-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btx-service-card a i {
+    transition: .3s;
+}
+
+.btx-service-card a:hover i {
+    transform: translateX(6px);
+}
+
+
+/* ECOSYSTEM */
+
+.btx-ecosystem-section {
+    padding: 105px 0;
+    background: #0a1221;
+}
+
+.btx-ecosystem-visual {
+    position: relative;
+    min-height: 470px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+}
+
+.btx-eco-ring {
+    position: absolute;
+    border: 1px solid rgba(0, 211, 255, .24);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.btx-eco-ring-one {
+    width: 330px;
+    height: 330px;
+    transform: rotateX(65deg) rotateZ(-20deg);
+    animation: btxRotate 20s linear infinite;
+}
+
+.btx-eco-ring-two {
+    width: 400px;
+    height: 250px;
+    transform: rotateX(70deg) rotateZ(35deg);
+    animation: btxRotateReverse 25s linear infinite;
+}
+
+.btx-eco-center {
+    width: 145px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(145deg, #15365a, #0b1427);
+    border: 2px solid #00cfff;
+    border-radius: 50%;
+    box-shadow: 0 0 45px rgba(0, 205, 255, .22);
+    z-index: 2;
+    animation: btxCoreFloat 4s ease-in-out infinite;
+}
+
+.btx-eco-center i {
+    font-size: 35px;
+    color: #00dcff;
+}
+
+.btx-eco-center span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.btx-eco-node {
+    position: absolute;
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    background: #142843;
+    border: 1px solid rgba(0, 213, 255, .7);
+    border-radius: 15px;
+    color: #00dcff;
+    font-size: 21px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .35), 0 0 20px rgba(0, 195, 255, .12);
+    animation: btxNodeFloat 3.5s ease-in-out infinite;
+}
+
+.btx-node-one { top: 14%; left: 46%; }
+.btx-node-two { top: 38%; right: 7%; animation-delay: .5s; }
+.btx-node-three { bottom: 14%; left: 46%; animation-delay: 1s; }
+.btx-node-four { top: 38%; left: 7%; animation-delay: 1.5s; }
+.btx-node-five { top: 7%; right: 15%; animation-delay: 2s; }
+
+.btx-ecosystem-content p {
+    color: #9baac0;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 27px;
+}
+
+.btx-eco-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.btx-eco-feature > i {
+    color: #00dfff;
+    font-size: 19px;
+    margin-top: 3px;
+}
+
+.btx-eco-feature strong,
+.btx-eco-feature span {
+    display: block;
+}
+
+.btx-eco-feature strong {
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.btx-eco-feature span {
+    color: #8fa1bb;
+    font-size: 11px;
+}
+
+
+/* PROCESS */
+
+.btx-process-section {
+    padding: 100px 0;
+    background: #070c17;
+}
+
+.btx-process-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 24px;
+    text-align: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #142139, #0b1424);
+    border: 1px solid rgba(0, 190, 255, .13);
+    transition: .4s ease;
+}
+
+.btx-process-card:hover {
+    transform: translateY(-9px);
+    border-color: #00d8ff;
+    box-shadow: 0 15px 35px rgba(0, 180, 255, .1);
+}
+
+.btx-process-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    background: rgba(0, 210, 255, .1);
+    color: #00dcff;
+    font-size: 25px;
+}
+
+.btx-process-card > span {
+    color: #00dfff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.btx-process-card h4 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.btx-process-card p {
+    color: #91a2ba;
+    font-size: 11px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+
+/* CTA */
+
+.btx-cta-section {
+    padding: 30px 0 100px;
+    background: #070c17;
+}
+
+.btx-cta-box {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 30px;
+    text-align: center;
+    border: 1px solid rgba(0, 210, 255, .35);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(0, 195, 255, .19), transparent 55%),
+        linear-gradient(120deg, #11223a, #0b1527);
+}
+
+.btx-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: auto;
+}
+
+.btx-cta-content h2 {
+    color: #fff;
+    font-size: clamp(29px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.btx-cta-content p {
+    color: #a0b2c9;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.btx-cta-decoration {
+    position: absolute;
+    border: 1px solid rgba(0, 210, 255, .12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.btx-cta-decoration-one {
+    width: 350px;
+    height: 350px;
+    top: -220px;
+    left: -80px;
+}
+
+.btx-cta-decoration-two {
+    width: 400px;
+    height: 400px;
+    bottom: -290px;
+    right: -70px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes btxRotate {
+    from { transform: rotateX(65deg) rotateZ(0deg); }
+    to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes btxRotateReverse {
+    from { transform: rotateX(65deg) rotateZ(360deg); }
+    to { transform: rotateX(65deg) rotateZ(0deg); }
+}
+
+@keyframes btxCoreFloat {
+    0%, 100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-13px) rotateY(5deg); }
+}
+
+@keyframes btxCardFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -13px; }
+}
+
+@keyframes btxNodeFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+@keyframes btxParticle {
+    0%, 100% { opacity: .3; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes btxBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1199px) {
+    .btx-card-security { right: -2%; }
+    .btx-card-network { right: -1%; }
+    .btx-visual { transform: scale(.9); }
+}
+
+@media (max-width: 991px) {
+    .btx-business-section {
+        padding: 80px 0 60px;
+    }
+
+    .btx-hero-content {
+        text-align: center;
+    }
+
+    .btx-hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .btx-hero-buttons,
+    .btx-hero-stats {
+        justify-content: center;
+    }
+
+    .btx-visual {
+        max-width: 600px;
+        margin: 35px auto 0;
+        transform: scale(.9);
+    }
+
+    .btx-ecosystem-content {
+        text-align: center;
+    }
+
+    .btx-eco-feature {
+        text-align: left;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .btx-business-section {
+        padding: 100px 0 45px;
+    }
+
+    .btx-hero-content h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .btx-hero-content p {
+        font-size: 13px;
+    }
+
+    .btx-hero-stats {
+        gap: 22px;
+    }
+
+    .btx-hero-stats h3 {
+        font-size: 21px;
+    }
+
+    .btx-visual {
+        height: 420px;
+        transform: scale(.78);
+        transform-origin: center center;
+        margin-top: 10px;
+        margin-bottom: -15px;
+    }
+
+    .btx-intro-section,
+    .btx-services-section,
+    .btx-ecosystem-section,
+    .btx-process-section {
+        padding: 75px 0;
+    }
+
+    .btx-section-heading {
+        margin-bottom: 38px;
+    }
+
+    .btx-ecosystem-visual {
+        min-height: 380px;
+        transform: scale(.85);
+        margin: -20px 0;
+    }
+
+    .btx-cta-box {
+        padding: 55px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btx-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .btx-tag {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .btx-hero-buttons {
+        flex-direction: column;
+    }
+
+    .btx-btn-primary,
+    .btx-btn-outline {
+        width: 100%;
+    }
+
+    .btx-hero-stats {
+        gap: 15px;
+    }
+
+    .btx-hero-stats span {
+        font-size: 9px;
+    }
+
+    .btx-visual {
+        transform: scale(.62);
+        transform-origin: center center;
+        margin: -25px -30px;
+        height: 370px;
+    }
+
+    .btx-ecosystem-visual {
+        transform: scale(.72);
+        margin: -45px -25px;
+    }
+
+    .btx-section-heading h2,
+    .btx-ecosystem-content h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .btx-business-section *,
+    .btx-intro-section *,
+    .btx-services-section *,
+    .btx-ecosystem-section *,
+    .btx-process-section *,
+    .btx-cta-section * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+<!-- ================= BUSINESS TECHNOLOGY SECTION START ================= -->
+
+<section class="btx-business-section">
+
+    <!-- Background Effects -->
+    <div class="btx-bg-grid"></div>
+    <div class="btx-glow btx-glow-one"></div>
+    <div class="btx-glow btx-glow-two"></div>
+
+    <!-- HERO SECTION -->
+    <div class="container btx-container">
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-6">
+                <div class="btx-hero-content">
+
+                    <div class="btx-tag">
+                        <span class="btx-tag-dot"></span>
+                        SMART BUSINESS TECHNOLOGY
+                    </div>
+
+                    <h1>
+                        Empower Your
+                        <span>Business</span>
+                        With Technology.
+                    </h1>
+
+                    <p>
+                        Transform the way your business works with innovative
+                        technology solutions. We help organizations improve
+                        productivity, strengthen operations and accelerate
+                        digital growth.
+                    </p>
+
+                    <div class="btx-hero-buttons">
+                        <a href="#btx-services" class="btx-btn-primary">
+                            Explore Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="tel:+917410184170" class="btx-btn-outline">
+                            <i class="fas fa-phone-alt"></i>
+                            Talk to an Expert
+                        </a>
+                    </div>
+
+                    <div class="btx-hero-stats">
+                        <div>
+                            <h3>360°</h3>
+                            <span>Business Solutions</span>
+                        </div>
+                        <div>
+                            <h3>24/7</h3>
+                            <span>Technology Support</span>
+                        </div>
+                        <div>
+                            <h3>Smart</h3>
+                            <span>Digital Operations</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3D BUSINESS TECHNOLOGY VISUAL -->
+            <div class="col-lg-6">
+                <div class="btx-visual">
+
+                    <div class="btx-orbit btx-orbit-one"></div>
+                    <div class="btx-orbit btx-orbit-two"></div>
+                    <div class="btx-orbit btx-orbit-three"></div>
+
+                    <div class="btx-center-glow"></div>
+
+                    <div class="btx-tech-core">
+                        <div class="btx-core-inner">
+                            <i class="fas fa-building"></i>
+                            <span>BUSINESS</span>
+                            <strong>TECH</strong>
+                        </div>
+                    </div>
+
+                    <div class="btx-float-card btx-card-cloud">
+                        <i class="fas fa-cloud"></i>
+                        <div>
+                            <strong>Cloud Solutions</strong>
+                            <small>Connected Business</small>
+                        </div>
+                    </div>
+
+                    <div class="btx-float-card btx-card-security">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Security</strong>
+                            <small>Protected Systems</small>
+                        </div>
+                    </div>
+
+                    <div class="btx-float-card btx-card-data">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <strong>Data Analytics</strong>
+                            <small>Smart Decisions</small>
+                        </div>
+                    </div>
+
+                    <div class="btx-float-card btx-card-network">
+                        <i class="fas fa-network-wired"></i>
+                        <div>
+                            <strong>Connectivity</strong>
+                            <small>Seamless Operations</small>
+                        </div>
+                    </div>
+
+                    <div class="btx-particle btx-particle-one"></div>
+                    <div class="btx-particle btx-particle-two"></div>
+                    <div class="btx-particle btx-particle-three"></div>
+                    <div class="btx-particle btx-particle-four"></div>
+
+                    <div class="btx-visual-label">
+                        <span></span> INTELLIGENT BUSINESS ECOSYSTEM
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRO SECTION -->
+<section class="btx-intro-section">
+    <div class="container">
+
+        <div class="btx-section-heading text-center">
+            <span class="btx-subtitle">TECHNOLOGY THAT MOVES BUSINESS FORWARD</span>
+
+            <h2>
+                Build a <span>Smarter Business</span>
+                Through Innovation
+            </h2>
+
+            <p>
+                Modern businesses need more than technology.
+                They need intelligent systems that connect people,
+                processes and information to create better outcomes.
+            </p>
+        </div>
+
+        <div class="row g-4 btx-benefit-row">
+
+            <div class="col-md-4">
+                <div class="btx-benefit-card">
+                    <div class="btx-benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Business Growth</h4>
+                    <p>Use modern technology to improve efficiency and support business expansion.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="btx-benefit-card">
+                    <div class="btx-benefit-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4>Operational Excellence</h4>
+                    <p>Streamline daily operations with reliable and integrated technology solutions.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="btx-benefit-card">
+                    <div class="btx-benefit-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>Business Protection</h4>
+                    <p>Strengthen your digital environment with dependable security solutions.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- BUSINESS SERVICES -->
+<section class="btx-services-section" id="btx-services">
+    <div class="container">
+
+        <div class="btx-section-heading text-center">
+            <span class="btx-subtitle">OUR BUSINESS TECHNOLOGY SERVICES</span>
+
+            <h2>
+                Technology Solutions for
+                <span>Every Business Need</span>
+            </h2>
+
+            <p>
+                From IT infrastructure to digital transformation,
+                we provide technology solutions designed around your business.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <span class="btx-service-number">01</span>
+                    <h4>Business IT Solutions</h4>
+                    <p>Complete IT solutions to support business operations, technology adoption and productivity.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-cloud"></i></div>
+                    <span class="btx-service-number">02</span>
+                    <h4>Cloud Computing Solutions</h4>
+                    <p>Flexible cloud infrastructure for secure data access, collaboration and business continuity.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-database"></i></div>
+                    <span class="btx-service-number">03</span>
+                    <h4>Business Data Management</h4>
+                    <p>Organize, manage and protect your important business information with reliable solutions.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <span class="btx-service-number">04</span>
+                    <h4>Cyber Security Solutions</h4>
+                    <p>Protect business systems, networks and sensitive information against digital threats.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-network-wired"></i></div>
+                    <span class="btx-service-number">05</span>
+                    <h4>Enterprise Networking</h4>
+                    <p>Build reliable and scalable network infrastructure for connected business environments.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-chart-pie"></i></div>
+                    <span class="btx-service-number">06</span>
+                    <h4>Business Intelligence</h4>
+                    <p>Turn business data into meaningful insights for informed and smarter decisions.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-sync-alt"></i></div>
+                    <span class="btx-service-number">07</span>
+                    <h4>Digital Transformation</h4>
+                    <p>Modernize traditional business processes through integrated digital technologies.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-server"></i></div>
+                    <span class="btx-service-number">08</span>
+                    <h4>IT Infrastructure Management</h4>
+                    <p>Manage servers, hardware and IT resources for stable business performance.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="btx-service-card">
+                    <div class="btx-service-icon"><i class="fas fa-headset"></i></div>
+                    <span class="btx-service-number">09</span>
+                    <h4>Managed IT Services</h4>
+                    <p>Get ongoing IT maintenance, technical assistance and proactive system support.</p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- TECHNOLOGY ECOSYSTEM -->
+<section class="btx-ecosystem-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="btx-ecosystem-visual">
+
+                    <div class="btx-eco-ring btx-eco-ring-one"></div>
+                    <div class="btx-eco-ring btx-eco-ring-two"></div>
+
+                    <div class="btx-eco-center">
+                        <i class="fas fa-city"></i>
+                        <span>YOUR BUSINESS</span>
+                    </div>
+
+                    <div class="btx-eco-node btx-node-one">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+
+                    <div class="btx-eco-node btx-node-two">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div class="btx-eco-node btx-node-three">
+                        <i class="fas fa-database"></i>
+                    </div>
+
+                    <div class="btx-eco-node btx-node-four">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+
+                    <div class="btx-eco-node btx-node-five">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="btx-ecosystem-content">
+
+                    <span class="btx-subtitle">CONNECTED BUSINESS ECOSYSTEM</span>
+
+                    <h2>
+                        One Technology Partner.
+                        <span>Multiple Possibilities.</span>
+                    </h2>
+
+                    <p>
+                        Your business technology should work together,
+                        not separately. We help bring your IT resources
+                        into a connected ecosystem that supports smooth
+                        communication, better control and future growth.
+                    </p>
+
+                    <div class="btx-eco-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Integrated Technology</strong>
+                            <span>Connect your business systems and resources.</span>
+                        </div>
+                    </div>
+
+                    <div class="btx-eco-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Scalable Infrastructure</strong>
+                            <span>Technology that can grow with your organization.</span>
+                        </div>
+                    </div>
+
+                    <div class="btx-eco-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Reliable IT Support</strong>
+                            <span>Consistent assistance for your business technology.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROCESS SECTION -->
+<section class="btx-process-section">
+    <div class="container">
+
+        <div class="btx-section-heading text-center">
+            <span class="btx-subtitle">HOW WE WORK</span>
+            <h2>From Business Needs to <span>Smart Solutions</span></h2>
+            <p>A structured approach to delivering the right technology for your organization.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="btx-process-card">
+                    <div class="btx-process-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <span>01</span>
+                    <h4>Understand</h4>
+                    <p>We understand your business goals, requirements and technology challenges.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="btx-process-card">
+                    <div class="btx-process-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <span>02</span>
+                    <h4>Plan</h4>
+                    <p>We identify suitable solutions and create a practical implementation plan.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="btx-process-card">
+                    <div class="btx-process-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <span>03</span>
+                    <h4>Implement</h4>
+                    <p>We deploy and configure technology according to your business requirements.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="btx-process-card">
+                    <div class="btx-process-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>04</span>
+                    <h4>Support & Grow</h4>
+                    <p>We provide ongoing assistance to keep your technology performing reliably.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="btx-cta-section">
+    <div class="container">
+        <div class="btx-cta-box">
+
+            <div class="btx-cta-decoration btx-cta-decoration-one"></div>
+            <div class="btx-cta-decoration btx-cta-decoration-two"></div>
+
+            <div class="btx-cta-content">
+                <span class="btx-subtitle">LET'S BUILD SOMETHING SMARTER</span>
+
+                <h2>
+                    Ready to Transform
+                    Your <span>Business Technology?</span>
+                </h2>
+
+                <p>
+                    Let's discuss the right technology solutions
+                    to make your business more connected, efficient and future-ready.
+                </p>
+
+                <a href="tel:+917410184170" class="btx-btn-primary">
+                    <i class="fas fa-phone-alt"></i>
+                    Contact Our Experts
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= BUSINESS TECHNOLOGY SECTION END ================= -->
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

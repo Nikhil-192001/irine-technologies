@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printer & Scanner | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+<style>
+
+/* ========================================
+   PRINTER & SCANNER PAGE
+======================================== */
+
+.ps-page {
+    --ps-blue: #00baff;
+    --ps-cyan: #00eaff;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #070d19;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.ps-page * {
+    box-sizing: border-box;
+}
+
+.ps-page a {
+    text-decoration: none;
+}
+
+.ps-grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(0,186,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,186,255,.035) 1px,transparent 1px);
+    background-size: 55px 55px;
+    pointer-events: none;
+}
+
+.ps-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .15;
+    z-index: -1;
+}
+
+.ps-glow-one {
+    top: 100px;
+    left: -200px;
+    background: #007bff;
+}
+
+.ps-glow-two {
+    top: 550px;
+    right: -200px;
+    background: #00eaff;
+}
+
+/* HERO */
+
+.ps-hero {
+    padding: 145px 0 85px;
+    min-height: 740px;
+}
+
+.ps-hero-content {
+    animation: psFadeUp 1s ease both;
+}
+
+.ps-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(0,186,255,.3);
+    border-radius: 50px;
+    color: #6bdcff;
+    background: rgba(0,186,255,.07);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ps-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 15px #00eaff;
+    animation: psPulse 1.5s infinite;
+}
+
+.ps-hero h1 {
+    font-size: clamp(42px,5.5vw,68px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 27px 0 20px;
+}
+
+.ps-hero h1 span,
+.ps-hero h1 strong {
+    color: #00baff;
+    display: inline-block;
+}
+
+.ps-hero-content > p {
+    max-width: 510px;
+    color: #a5b3c8;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.ps-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ps-primary-btn,
+.ps-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 51px;
+    padding: 14px 23px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .4s;
+}
+
+.ps-primary-btn {
+    color: #061321;
+    background: linear-gradient(110deg,#008bff,#00eaff);
+    box-shadow: 0 10px 30px rgba(0,186,255,.2);
+}
+
+.ps-primary-btn:hover {
+    color: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,186,255,.4);
+}
+
+.ps-outline-btn {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.03);
+}
+
+.ps-outline-btn:hover {
+    color: #00eaff;
+    border-color: #00eaff;
+    transform: translateY(-4px);
+}
+
+.ps-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 50px;
+}
+
+.ps-stats h3 {
+    color: #00dfff;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.ps-stats span {
+    color: #899bb1;
+    font-size: 10px;
+}
+
+/* ========================================
+   3D PRINTER SHOWCASE
+======================================== */
+
+.ps-showcase {
+    height: 530px;
+    width: 100%;
+    max-width: 570px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    animation: psFadeUp 1.2s ease both;
+}
+
+.ps-orbit {
+    position: absolute;
+    width: 410px;
+    height: 410px;
+    border: 1px solid rgba(0,186,255,.2);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.ps-orbit-one {
+    animation: psOrbit 20s linear infinite;
+}
+
+.ps-orbit-two {
+    width: 320px;
+    height: 320px;
+    border-style: dashed;
+    animation: psOrbitReverse 25s linear infinite;
+}
+
+/* Printer Body */
+
+.ps-printer {
+    position: absolute;
+    z-index: 3;
+    top: 95px;
+    left: 50%;
+    width: 290px;
+    transform: translateX(-50%);
+    transform-style: preserve-3d;
+    animation: psPrinterFloat 5s ease-in-out infinite;
+}
+
+.ps-printer-top {
+    width: 230px;
+    height: 35px;
+    margin: auto;
+    position: relative;
+    border-radius: 15px 15px 5px 5px;
+    background: linear-gradient(145deg,#758da4,#1b3048 65%);
+    border: 1px solid #849bb0;
+    box-shadow: 0 0 20px rgba(0,186,255,.15);
+}
+
+.ps-printer-top-line {
+    position: absolute;
+    left: 15%;
+    top: 10px;
+    width: 70%;
+    height: 4px;
+    border-radius: 5px;
+    background: #09182a;
+}
+
+.ps-printer-indicator {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+}
+
+.ps-printer-body {
+    height: 180px;
+    padding: 20px;
+    border-radius: 12px;
+    position: relative;
+    background: linear-gradient(135deg,#72889d,#273b53 35%,#101d30);
+    border: 1px solid #718ba1;
+    box-shadow:
+        15px 25px 50px rgba(0,0,0,.6),
+        inset 0 0 15px rgba(255,255,255,.12);
+}
+
+.ps-printer-brand {
+    font-size: 8px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #d9edff;
+}
+
+.ps-brand-light {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+    margin-right: 5px;
+}
+
+.ps-printer-display {
+    height: 47px;
+    width: 90px;
+    position: absolute;
+    right: 20px;
+    top: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(0,234,255,.5);
+    border-radius: 5px;
+    background: #06182a;
+    color: #00eaff;
+}
+
+.ps-printer-display i {
+    font-size: 18px;
+}
+
+.ps-printer-display span {
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+.ps-printer-paper-slot {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    width: 250px;
+    height: 33px;
+    border-radius: 3px;
+    background: #08182a;
+    border: 1px solid #425b73;
+    overflow: hidden;
+}
+
+.ps-printing-paper {
+    width: 100%;
+    height: 100%;
+    padding: 7px 20px;
+    background: #e7f2fa;
+    animation: psPaperFeed 3s ease-in-out infinite;
+}
+
+.ps-printing-paper div {
+    height: 2px;
+    width: 60%;
+    background: #9aaec0;
+    margin-bottom: 4px;
+}
+
+.ps-printing-paper div:nth-child(2) {
+    width: 85%;
+}
+
+.ps-printing-paper div:nth-child(3) {
+    width: 45%;
+}
+
+.ps-printer-control {
+    position: absolute;
+    bottom: 9px;
+    right: 20px;
+    display: flex;
+    gap: 5px;
+}
+
+.ps-printer-control span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00dfff;
+}
+
+.ps-printer-base {
+    height: 14px;
+    width: 275px;
+    margin: auto;
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(#8197aa,#1c3045);
+    box-shadow: 0 15px 30px #000;
+}
+
+/* Floating Paper */
+
+.ps-paper-sheet {
+    position: absolute;
+    z-index: 4;
+    width: 100px;
+    height: 125px;
+    top: -10px;
+    right: 5px;
+    padding: 15px 12px;
+    background: linear-gradient(140deg,#fff,#c9e4f5);
+    border-radius: 3px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    transform: rotate(12deg);
+    animation: psPaperFloat 4s ease-in-out infinite;
+}
+
+.ps-paper-content span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #7897ad;
+    margin-bottom: 12px;
+}
+
+.ps-paper-content span:nth-child(2) {
+    width: 65%;
+}
+
+.ps-paper-content span:nth-child(3) {
+    width: 85%;
+}
+
+.ps-paper-content span:nth-child(4) {
+    width: 50%;
+}
+
+.ps-paper-content span:nth-child(5) {
+    width: 75%;
+}
+
+/* Scanner */
+
+.ps-scanner {
+    position: absolute;
+    z-index: 4;
+    bottom: 35px;
+    left: 5px;
+    width: 205px;
+    transform: rotate(-8deg);
+    animation: psScannerFloat 5s ease-in-out infinite;
+}
+
+.ps-scanner-lid {
+    height: 27px;
+    width: 190px;
+    margin: auto;
+    border-radius: 10px 10px 3px 3px;
+    border: 1px solid #738ca5;
+    background: linear-gradient(140deg,#8499ac,#253c55);
+}
+
+.ps-scanner-logo {
+    color: #00dfff;
+    font-size: 12px;
+    text-align: right;
+    padding: 6px 15px;
+}
+
+.ps-scanner-base {
+    height: 48px;
+    padding: 7px 12px;
+    border-radius: 5px 5px 12px 12px;
+    background: linear-gradient(145deg,#627a91,#172b42);
+    border: 1px solid #718aa1;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,.5);
+}
+
+.ps-scanner-glass {
+    height: 25px;
+    width: 130px;
+    margin: auto;
+    border: 1px solid #00baff;
+    border-radius: 3px;
+    background: #071c32;
+    display: grid;
+    place-items: center;
+    color: #00dfff;
+    position: relative;
+    overflow: hidden;
+}
+
+.ps-scanner-glass i {
+    font-size: 13px;
+}
+
+.ps-scan-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: #00eaff;
+    box-shadow: 0 0 12px #00eaff;
+    animation: psScan 2s linear infinite;
+}
+
+.ps-scanner-button {
+    position: absolute;
+    right: 13px;
+    top: 15px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 8px #00eaff;
+}
+
+/* Floating icons */
+
+.ps-float-icon {
+    position: absolute;
+    z-index: 6;
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    border: 1px solid rgba(0,186,255,.4);
+    background: rgba(8,30,49,.9);
+    color: #00eaff;
+    font-size: 19px;
+    box-shadow: 0 0 25px rgba(0,186,255,.18);
+    backdrop-filter: blur(10px);
+    animation: psFloat 4s ease-in-out infinite;
+}
+
+.ps-icon-wifi { top: 65px; left: 45px; }
+.ps-icon-print { top: 165px; right: 5px; animation-delay: .5s; }
+.ps-icon-file { bottom: 100px; right: 25px; animation-delay: 1s; }
+.ps-icon-cloud { bottom: 100px; left: 15px; animation-delay: 1.5s; }
+
+/* Info Cards */
+
+.ps-info-card {
+    position: absolute;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,186,255,.3);
+    background: rgba(8,24,43,.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    animation: psFloat 5s infinite;
+}
+
+.ps-info-card > i {
+    color: #00eaff;
+    font-size: 20px;
+}
+
+.ps-info-card strong,
+.ps-info-card small {
+    display: block;
+}
+
+.ps-info-card strong {
+    font-size: 9px;
+}
+
+.ps-info-card small {
+    font-size: 8px;
+    color: #91a3b9;
+    margin-top: 3px;
+}
+
+.ps-info-one {
+    top: 20px;
+    right: 0;
+}
+
+.ps-info-two {
+    bottom: 5px;
+    left: 0;
+    animation-delay: 1s;
+}
+
+.ps-showcase-label {
+    position: absolute;
+    bottom: -20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7e9cb4;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.ps-showcase-label span {
+    width: 35px;
+    height: 1px;
+    background: #00caff;
+}
+
+/* TRUST BAR */
+
+.ps-trust-bar {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 15px;
+    border-top: 1px solid rgba(0,186,255,.2);
+    border-bottom: 1px solid rgba(0,186,255,.2);
+    border-radius: 10px;
+    background: rgba(10,24,42,.6);
+}
+
+.ps-trust-bar div {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c6d3e1;
+}
+
+.ps-trust-bar i {
+    color: #00caff;
+    font-size: 17px;
+    margin-right: 8px;
+}
+
+/* PRODUCTS */
+
+.ps-products {
+    padding: 110px 0;
+    background: linear-gradient(180deg,#080f1d,#0b1424);
+}
+
+.ps-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.ps-heading h2 {
+    font-size: clamp(30px,4vw,45px);
+    font-weight: 800;
+    margin: 25px 0 15px;
+}
+
+.ps-heading h2 span {
+    display: block;
+    color: #00caff;
+}
+
+.ps-heading p {
+    color: #91a3b9;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.ps-product-card {
+    height: 100%;
+    min-height: 350px;
+    padding: 30px 24px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(0,186,255,.15);
+    background: linear-gradient(145deg,#132740,#091422);
+    transition: .45s ease;
+}
+
+.ps-product-card:before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #00caff;
+    filter: blur(80px);
+    opacity: .1;
+    transition: .4s;
+}
+
+.ps-product-card:hover {
+    transform: translateY(-12px);
+    border-color: #00caff;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+.ps-product-card:hover:before {
+    opacity: .4;
+}
+
+.ps-product-no {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 30px;
+    font-weight: 800;
+    color: rgba(255,255,255,.15);
+}
+
+.ps-product-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 28px;
+    transition: .4s;
+}
+
+.ps-product-card:hover .ps-product-icon {
+    transform: rotateY(180deg) scale(1.08);
+}
+
+.ps-blue { color: #00caff; background: rgba(0,186,255,.12); }
+.ps-purple { color: #b38aff; background: rgba(179,138,255,.12); }
+.ps-green { color: #00e3a8; background: rgba(0,227,168,.12); }
+.ps-orange { color: #ffb44d; background: rgba(255,180,77,.12); }
+
+.ps-category {
+    font-size: 9px;
+    font-weight: 700;
+    color: #00caff;
+    letter-spacing: 1.5px;
+}
+
+.ps-product-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.ps-product-card p {
+    min-height: 65px;
+    color: #91a3b9;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.ps-product-card a {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+    color: #00caff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ps-product-card a i {
+    transition: .3s;
+}
+
+.ps-product-card a:hover i {
+    transform: translateX(6px);
+}
+
+/* FEATURES */
+
+.ps-features {
+    padding: 110px 0;
+    background: #070d19;
+}
+
+.ps-feature-visual {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center;
+}
+
+.ps-feature-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,186,255,.35);
+    box-shadow: 0 0 70px rgba(0,186,255,.1);
+    animation: psOrbit 20s linear infinite;
+}
+
+.ps-feature-document {
+    width: 220px;
+    height: 270px;
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    background: linear-gradient(145deg,#edf7ff,#b8d6e9);
+    border-radius: 10px;
+    transform: rotate(-8deg);
+    box-shadow: 15px 25px 50px rgba(0,0,0,.4);
+    animation: psDocumentFloat 5s infinite ease-in-out;
+}
+
+.ps-doc-header {
+    color: #0d4266;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.ps-doc-header i {
+    margin-right: 7px;
+    color: #009bdf;
+    font-size: 17px;
+}
+
+.ps-doc-line {
+    width: 100%;
+    height: 5px;
+    border-radius: 5px;
+    background: #92adc0;
+    margin-bottom: 15px;
+}
+
+.ps-doc-line.short { width: 60%; }
+.ps-doc-line.medium { width: 75%; }
+
+.ps-doc-scan {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #087f7a;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.ps-doc-scan i {
+    margin-right: 5px;
+}
+
+.ps-feature-circle {
+    position: absolute;
+    z-index: 3;
+    right: 45px;
+    bottom: 50px;
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    color: #00eaff;
+    background: #102d49;
+    border: 1px solid #00baff;
+    box-shadow: 0 0 35px rgba(0,186,255,.2);
+    animation: psFloat 4s infinite;
+}
+
+.ps-feature-mini {
+    position: absolute;
+    z-index: 4;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #122d48;
+    color: #00eaff;
+    border: 1px solid rgba(0,186,255,.4);
+    font-size: 20px;
+    animation: psFloat 4s infinite;
+}
+
+.mini-one { top: 55px; left: 70px; }
+.mini-two { bottom: 45px; left: 65px; animation-delay: 1s; }
+
+.ps-feature-content h2 {
+    font-size: clamp(30px,4vw,43px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 25px 0 15px;
+}
+
+.ps-feature-content h2 span {
+    display: block;
+    color: #00caff;
+}
+
+.ps-feature-content > p {
+    color: #91a3b9;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+.ps-feature-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px 20px;
+    margin-bottom: 35px;
+}
+
+.ps-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ps-feature-item > div {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #00caff;
+    background: rgba(0,186,255,.1);
+    border: 1px solid rgba(0,186,255,.2);
+    border-radius: 10px;
+}
+
+.ps-feature-item h4 {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 4px 0 7px;
+}
+
+.ps-feature-item p {
+    font-size: 10px;
+    color: #91a3b9;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* CTA */
+
+.ps-cta {
+    padding: 40px 0 110px;
+    background: #070d19;
+}
+
+.ps-cta-box {
+    position: relative;
+    min-height: 350px;
+    padding: 55px 60px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(0,186,255,.3);
+    border-radius: 22px;
+    background: linear-gradient(115deg,#102c49,#081627 75%);
+}
+
+.ps-cta-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 10%;
+    top: -100px;
+    border-radius: 50%;
+    background: #00baff;
+    filter: blur(130px);
+    opacity: .2;
+}
+
+.ps-cta-content {
+    position: relative;
+    z-index: 3;
+}
+
+.ps-cta-content > span {
+    color: #00dfff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ps-cta-content h2 {
+    font-size: clamp(30px,4vw,48px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 18px 0;
+}
+
+.ps-cta-content h2 strong {
+    color: #00caff;
+}
+
+.ps-cta-content p {
+    color: #a2b5c9;
+    font-size: 12px;
+    max-width: 450px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.ps-cta-icon {
+    position: absolute;
+    right: 100px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00dfff;
+    font-size: 110px;
+    text-shadow: 0 0 40px rgba(0,186,255,.5);
+    animation: psPrinterFloat 4s infinite;
+}
+
+.ps-cta-icon span {
+    position: absolute;
+    inset: -35px;
+    border: 1px solid rgba(0,186,255,.4);
+    border-radius: 50%;
+    animation: psOrbit 15s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes psFadeUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes psPulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .4; }
+}
+
+@keyframes psOrbit {
+    from { transform: rotateX(65deg) rotateZ(0deg); }
+    to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes psOrbitReverse {
+    from { transform: rotateX(65deg) rotateZ(360deg); }
+    to { transform: rotateX(65deg) rotateZ(0deg); }
+}
+
+@keyframes psPrinterFloat {
+    0%,100% { transform: translateX(-50%) translateY(0) rotateY(-5deg); }
+    50% { transform: translateX(-50%) translateY(-13px) rotateY(5deg); }
+}
+
+@keyframes psScannerFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes psFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes psPaperFloat {
+    0%,100% { translate: 0 0; rotate: 12deg; }
+    50% { translate: 0 -18px; rotate: 5deg; }
+}
+
+@keyframes psDocumentFloat {
+    0%,100% { translate: 0 0; rotate: -8deg; }
+    50% { translate: 0 -12px; rotate: -4deg; }
+}
+
+@keyframes psPaperFeed {
+    0%,100% { transform: translateY(12px); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes psScan {
+    0% { top: 0; opacity: 1; }
+    100% { top: 100%; opacity: .3; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px) {
+
+    .ps-hero {
+        padding-top: 93px;
+        /* text-align: center; */
+    }
+
+    .ps-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ps-buttons,
+    .ps-stats {
+        justify-content: center;
+    }
+
+    .ps-showcase {
+        margin-top: 45px;
+    }
+
+    .ps-feature-content {
+        padding-top: 20px;
+    }
+
+    .ps-cta-icon {
+        right: 30px;
+        opacity: .3;
+    }
+}
+
+@media(max-width:767px) {
+
+    .ps-hero h1 {
+        font-size: 43px;
+    }
+
+    .ps-showcase {
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -60px;
+    }
+
+    .ps-trust-bar {
+        justify-content: flex-start;
+        padding: 20px;
+    }
+
+    .ps-trust-bar div {
+        width: calc(50% - 10px);
+        font-size: 9px;
+    }
+
+    .ps-products,
+    .ps-features {
+        padding: 75px 0;
+    }
+
+    .ps-feature-visual {
+        min-height: 370px;
+    }
+
+    .ps-feature-ring {
+        width: 270px;
+        height: 270px;
+    }
+
+    .ps-feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ps-cta-box {
+        padding: 40px 25px;
+    }
+
+    .ps-cta-icon {
+        right: -15px;
+        opacity: .15;
+    }
+}
+
+@media(max-width:480px) {
+
+    .ps-hero h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .ps-tag {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .ps-stats {
+        gap: 20px;
+    }
+
+    .ps-stats h3 {
+        font-size: 19px;
+    }
+
+    .ps-stats span {
+        font-size: 8px;
+    }
+
+    .ps-showcase {
+        transform: scale(.70);
+        margin-bottom: -120px;
+    }
+
+    .ps-heading h2 {
+        font-size: 29px;
+    }
+
+    .ps-cta-content h2 {
+        font-size: 31px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .ps-page *,
+    .ps-page *::before,
+    .ps-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.ps-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ps-reveal.ps-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    
+
+
+
+
+
+    <!-- ================= TEAM US SECTION ================= -->
+
+    <!-- ================= OUR TEAM SECTION ================= -->
+
+ 
+
+<!-- ================= DESKTOP & LAPTOP PAGE ================= -->
+
+<!-- ================= PRINTER & SCANNER PAGE ================= -->
+
+<section class="ps-page">
+
+    <div class="ps-grid-bg"></div>
+    <div class="ps-glow ps-glow-one"></div>
+    <div class="ps-glow ps-glow-two"></div>
+
+    <!-- HERO SECTION -->
+    <section class="ps-hero">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="ps-hero-content">
+
+                        <span class="ps-tag">
+                            <span class="ps-dot"></span>
+                            SMART PRINTING TECHNOLOGY
+                        </span>
+
+                        <h1>
+                            Print Smarter.
+                            <span>Work Faster.</span>
+                            <br>
+                            Scan <strong>Better.</strong>
+                        </h1>
+
+                        <p>
+                            Upgrade your workspace with advanced printer
+                            and scanner solutions. Experience seamless
+                            printing, professional document management
+                            and reliable business performance.
+                        </p>
+
+                        <div class="ps-buttons">
+                            <a href="Contact.html" class="ps-primary-btn">
+                                Explore Solutions
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                            <a href="#ps-products" class="ps-outline-btn">
+                                Discover More
+                                <i class="fas fa-angle-down"></i>
+                            </a>
+                        </div>
+
+                        <div class="ps-stats">
+                            <div>
+                                <h3>Smart</h3>
+                                <span>Printing Solutions</span>
+                            </div>
+                            <div>
+                                <h3>Fast</h3>
+                                <span>Document Processing</span>
+                            </div>
+                            <div>
+                                <h3>Reliable</h3>
+                                <span>Business Support</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 3D PRINTER SHOWCASE -->
+                <div class="col-lg-6">
+
+                    <div class="ps-showcase">
+
+                        <div class="ps-orbit ps-orbit-one"></div>
+                        <div class="ps-orbit ps-orbit-two"></div>
+
+                        <!-- Floating Icons -->
+                        <div class="ps-float-icon ps-icon-wifi">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+
+                        <div class="ps-float-icon ps-icon-print">
+                            <i class="fas fa-print"></i>
+                        </div>
+
+                        <div class="ps-float-icon ps-icon-file">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+
+                        <div class="ps-float-icon ps-icon-cloud">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+
+                        <!-- Printer -->
+                        <div class="ps-printer">
+
+                            <div class="ps-printer-top">
+                                <div class="ps-printer-top-line"></div>
+                                <div class="ps-printer-indicator"></div>
+                            </div>
+
+                            <div class="ps-printer-body">
+
+                                <div class="ps-printer-brand">
+                                    <span class="ps-brand-light"></span>
+                                    IRINE TECHNOLOGY
+                                </div>
+
+                                <div class="ps-printer-display">
+                                    <i class="fas fa-print"></i>
+                                    <span>READY TO PRINT</span>
+                                </div>
+
+                                <div class="ps-printer-paper-slot">
+                                    <div class="ps-printing-paper">
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+                                    </div>
+                                </div>
+
+                                <div class="ps-printer-control">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                            </div>
+
+                            <div class="ps-printer-base"></div>
+
+                            <!-- Animated Paper -->
+                            <div class="ps-paper-sheet">
+                                <div class="ps-paper-content">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Scanner -->
+                        <div class="ps-scanner">
+
+                            <div class="ps-scanner-lid">
+                                <div class="ps-scanner-logo">
+                                    <i class="fas fa-expand"></i>
+                                </div>
+                            </div>
+
+                            <div class="ps-scanner-base">
+                                <div class="ps-scanner-glass">
+                                    <div class="ps-scan-line"></div>
+                                    <i class="fas fa-file-lines"></i>
+                                </div>
+
+                                <div class="ps-scanner-button"></div>
+                            </div>
+
+                        </div>
+
+                        <!-- Floating Info -->
+                        <div class="ps-info-card ps-info-one">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <strong>Fast Printing</strong>
+                                <small>Efficient Workflow</small>
+                            </div>
+                        </div>
+
+                        <div class="ps-info-card ps-info-two">
+                            <i class="fas fa-file-circle-check"></i>
+                            <div>
+                                <strong>Smart Scanning</strong>
+                                <small>Digital Documents</small>
+                            </div>
+                        </div>
+
+                        <div class="ps-showcase-label">
+                            <span></span>
+                            NEXT GENERATION PRINTING
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TRUST BAR -->
+    <div class="container">
+        <div class="ps-trust-bar">
+            <div><i class="fas fa-print"></i> Printing Solutions</div>
+            <div><i class="fas fa-file-pdf"></i> Document Management</div>
+            <div><i class="fas fa-expand"></i> Scanning Technology</div>
+            <div><i class="fas fa-headset"></i> Technical Support</div>
+        </div>
+    </div>
+
+
+    <!-- PRODUCTS SECTION -->
+    <section class="ps-products" id="ps-products">
+
+        <div class="container">
+
+            <div class="ps-heading text-center">
+
+                <span class="ps-tag">OUR PRINTING SOLUTIONS</span>
+
+                <h2>
+                    Complete Printing &
+                    <span>Scanning Solutions.</span>
+                </h2>
+
+                <p>
+                    Smart and dependable printing technology
+                    for modern offices and growing businesses.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Laser Printer -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="ps-product-card">
+
+                        <span class="ps-product-no">01</span>
+
+                        <div class="ps-product-icon ps-blue">
+                            <i class="fas fa-print"></i>
+                        </div>
+
+                        <span class="ps-category">HIGH SPEED PRINTING</span>
+
+                        <h3>Laser Printers</h3>
+
+                        <p>
+                            Efficient printing solutions for offices
+                            requiring fast and consistent document output.
+                        </p>
+
+                        <a href="Contact.html">
+                            Explore Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Inkjet -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="ps-product-card">
+
+                        <span class="ps-product-no">02</span>
+
+                        <div class="ps-product-icon ps-purple">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+
+                        <span class="ps-category">QUALITY PRINTING</span>
+
+                        <h3>Inkjet Printers</h3>
+
+                        <p>
+                            Versatile printing solutions for colourful
+                            documents, images and everyday office needs.
+                        </p>
+
+                        <a href="Contact.html">
+                            Explore Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Scanner -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="ps-product-card">
+
+                        <span class="ps-product-no">03</span>
+
+                        <div class="ps-product-icon ps-green">
+                            <i class="fas fa-expand"></i>
+                        </div>
+
+                        <span class="ps-category">DIGITAL DOCUMENTS</span>
+
+                        <h3>Document Scanners</h3>
+
+                        <p>
+                            Convert physical documents into organized
+                            digital files with efficient scanning.
+                        </p>
+
+                        <a href="Contact.html">
+                            Explore Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Multifunction -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="ps-product-card">
+
+                        <span class="ps-product-no">04</span>
+
+                        <div class="ps-product-icon ps-orange">
+                            <i class="fas fa-copy"></i>
+                        </div>
+
+                        <span class="ps-category">ALL-IN-ONE SOLUTIONS</span>
+
+                        <h3>Multifunction Devices</h3>
+
+                        <p>
+                            Combine printing, scanning and copying
+                            capabilities in one convenient solution.
+                        </p>
+
+                        <a href="Contact.html">
+                            Explore Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="ps-features">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <div class="ps-feature-visual">
+
+                        <div class="ps-feature-ring"></div>
+
+                        <div class="ps-feature-document">
+                            <div class="ps-doc-header">
+                                <i class="fas fa-file-pdf"></i>
+                                DOCUMENT.pdf
+                            </div>
+
+                            <div class="ps-doc-line"></div>
+                            <div class="ps-doc-line short"></div>
+                            <div class="ps-doc-line"></div>
+                            <div class="ps-doc-line medium"></div>
+
+                            <div class="ps-doc-scan">
+                                <i class="fas fa-check-circle"></i>
+                                SCANNED SUCCESSFULLY
+                            </div>
+                        </div>
+
+                        <div class="ps-feature-circle">
+                            <i class="fas fa-file-arrow-up"></i>
+                        </div>
+
+                        <div class="ps-feature-mini mini-one">
+                            <i class="fas fa-print"></i>
+                        </div>
+
+                        <div class="ps-feature-mini mini-two">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="ps-feature-content">
+
+                        <span class="ps-tag">SMART OFFICE TECHNOLOGY</span>
+
+                        <h2>
+                            Simplify Your
+                            <span>Document Workflow.</span>
+                        </h2>
+
+                        <p>
+                            From everyday office printing to digital
+                            document management, we help businesses
+                            improve their workflow with dependable
+                            printing and scanning solutions.
+                        </p>
+
+                        <div class="ps-feature-list">
+
+                            <div class="ps-feature-item">
+                                <div><i class="fas fa-print"></i></div>
+                                <section>
+                                    <h4>Efficient Printing</h4>
+                                    <p>Practical solutions for everyday business printing.</p>
+                                </section>
+                            </div>
+
+                            <div class="ps-feature-item">
+                                <div><i class="fas fa-file-image"></i></div>
+                                <section>
+                                    <h4>Digital Scanning</h4>
+                                    <p>Convert paper documents into digital formats.</p>
+                                </section>
+                            </div>
+
+                            <div class="ps-feature-item">
+                                <div><i class="fas fa-network-wired"></i></div>
+                                <section>
+                                    <h4>Network Connectivity</h4>
+                                    <p>Support for connected office printing environments.</p>
+                                </section>
+                            </div>
+
+                            <div class="ps-feature-item">
+                                <div><i class="fas fa-screwdriver-wrench"></i></div>
+                                <section>
+                                    <h4>Technical Assistance</h4>
+                                    <p>Hardware support and troubleshooting assistance.</p>
+                                </section>
+                            </div>
+
+                        </div>
+
+                        <a href="Contact.html" class="ps-primary-btn">
+                            Contact Our Experts
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="ps-cta">
+        <div class="container">
+
+            <div class="ps-cta-box">
+
+                <div class="ps-cta-glow"></div>
+
+                <div class="ps-cta-content">
+
+                    <span>UPGRADE YOUR OFFICE TECHNOLOGY</span>
+
+                    <h2>
+                        Make Every Print
+                        <br>
+                        <strong>Count.</strong>
+                    </h2>
+
+                    <p>
+                        Looking for reliable printers and scanners
+                        for your business? Let's find the right solution.
+                    </p>
+
+                    <a href="Contact.html" class="ps-primary-btn">
+                        Get In Touch
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="ps-cta-icon">
+                    <i class="fas fa-print"></i>
+                    <span></span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</section>
+
+<!-- ================= END PRINTER & SCANNER PAGE ================= -->
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const elements = document.querySelectorAll(
+        ".ps-product-card, .ps-feature-item, .ps-feature-visual, .ps-cta-box"
+    );
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("ps-visible");
+                obs.unobserve(entry.target);
+            }
+
+        });
+
+    }, { threshold: 0.15 });
+
+    elements.forEach(el => {
+        el.classList.add("ps-reveal");
+        observer.observe(el);
+    });
+
+});
+
+
+    </script>
+
+
+</body>
+
+</html>

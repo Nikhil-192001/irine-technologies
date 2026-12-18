@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security & Protection | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+
+    <style>
+        /* =====================================================
+   SECURITY & PROTECTION - PREMIUM 3D DESIGN
+===================================================== */
+
+        .secx-page {
+            --secx-bg: #070d18;
+            --secx-card: #0e1b2c;
+            --secx-cyan: #00e5ff;
+            --secx-blue: #168cff;
+            --secx-green: #00efa8;
+            --secx-text: #f3f8ff;
+            --secx-muted: #98aabd;
+
+            background: var(--secx-bg);
+            color: var(--secx-text);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .secx-page * {
+            box-sizing: border-box;
+        }
+
+        .secx-page a {
+            text-decoration: none;
+        }
+
+        .secx-page section {
+            position: relative;
+        }
+
+        /* HERO */
+
+        .secx-hero {
+            min-height: 720px;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            background:
+                radial-gradient(ellipse at 78% 50%, rgba(0, 229, 255, .12), transparent 38%),
+                linear-gradient(120deg, #070d18, #0a1728 65%, #07101d);
+        }
+
+        .secx-grid {
+            position: absolute;
+            inset: 0;
+            opacity: .15;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, .12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, .12) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to right, transparent, black);
+        }
+
+        .secx-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .secx-glow-one {
+            top: 5%;
+            right: 10%;
+            background: rgba(0, 229, 255, .15);
+        }
+
+        .secx-glow-two {
+            bottom: -15%;
+            left: 10%;
+            background: rgba(0, 91, 255, .13);
+        }
+
+        .secx-tag,
+        .secx-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secx-cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .secx-tag {
+            display: inline-flex;
+            padding: 11px 16px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            background: rgba(0, 229, 255, .06);
+            border-radius: 50px;
+            margin-bottom: 25px;
+        }
+
+        .secx-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secx-green);
+            box-shadow: 0 0 12px var(--secx-green);
+            animation: secxPulse 1.5s infinite;
+        }
+
+        .secx-content h1 {
+            font-size: clamp(40px, 5vw, 67px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .secx-content h1 span,
+        .secx-heading h2 span,
+        .secx-protection-title span,
+        .secx-cta h2 span {
+            background: linear-gradient(90deg, #00e5ff, #168cff, #887dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .secx-content>p,
+        .secx-protection-desc {
+            color: var(--secx-muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 560px;
+        }
+
+        .secx-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .secx-btn-primary,
+        .secx-btn-outline {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .35s ease;
+        }
+
+        .secx-btn-primary {
+            color: #06111e;
+            background: linear-gradient(110deg, #00e5ff, #168cff);
+            box-shadow: 0 8px 30px rgba(0, 177, 255, .22);
+        }
+
+        .secx-btn-primary:hover {
+            color: #06111e;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 177, 255, .4);
+        }
+
+        .secx-btn-outline {
+            color: white;
+            border: 1px solid rgba(0, 229, 255, .35);
+            background: rgba(255, 255, 255, .025);
+        }
+
+        .secx-btn-outline:hover {
+            color: var(--secx-cyan);
+            border-color: var(--secx-cyan);
+            transform: translateY(-5px);
+        }
+
+        .secx-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .secx-trust div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #aebfd0;
+            font-size: 10px;
+        }
+
+        .secx-trust i {
+            color: var(--secx-cyan);
+            font-size: 15px;
+        }
+
+
+        /* 3D SECURITY VISUAL */
+
+        .secx-visual {
+            height: 540px;
+            max-width: 580px;
+            position: relative;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            perspective: 1000px;
+        }
+
+        .secx-security-grid {
+            position: absolute;
+            inset: 5%;
+            opacity: .2;
+            background-image: radial-gradient(rgba(0, 229, 255, .5) 1px, transparent 1px);
+            background-size: 25px 25px;
+            mask-image: radial-gradient(circle, black, transparent 72%);
+        }
+
+        .secx-scan-circle {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 229, 255, .18);
+            transform: rotateX(65deg);
+            box-shadow: 0 0 25px rgba(0, 229, 255, .04);
+        }
+
+        .scan-one {
+            width: 300px;
+            height: 300px;
+            border-color: rgba(0, 229, 255, .4);
+            animation: secxOrbit 16s linear infinite;
+        }
+
+        .scan-two {
+            width: 420px;
+            height: 420px;
+            border-style: dashed;
+            animation: secxOrbit 22s linear infinite reverse;
+        }
+
+        .scan-three {
+            width: 500px;
+            height: 500px;
+            border-color: rgba(22, 140, 255, .1);
+        }
+
+        .secx-shield-wrap {
+            position: relative;
+            width: 245px;
+            height: 285px;
+            z-index: 3;
+            display: grid;
+            place-items: center;
+            transform-style: preserve-3d;
+            animation: secxShieldFloat 5s ease-in-out infinite;
+        }
+
+        .secx-shield-back {
+            position: absolute;
+            inset: 10px;
+            background: linear-gradient(145deg, #00dfff, #0750ac);
+            clip-path: polygon(50% 0%, 95% 16%, 89% 63%, 75% 83%, 50% 100%, 25% 83%, 11% 63%, 5% 16%);
+            filter: blur(22px);
+            opacity: .45;
+            transform: translateZ(-25px);
+        }
+
+        .secx-shield {
+            width: 210px;
+            height: 250px;
+            padding: 8px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #00edff, #0871df, #093a80);
+            clip-path: polygon(50% 0%, 95% 16%, 89% 63%, 75% 83%, 50% 100%, 25% 83%, 11% 63%, 5% 16%);
+            filter: drop-shadow(0 0 20px rgba(0, 229, 255, .5));
+        }
+
+        .secx-shield-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(145deg, #103e67, #061629 75%);
+            clip-path: polygon(50% 0%, 95% 16%, 89% 63%, 75% 83%, 50% 100%, 25% 83%, 11% 63%, 5% 16%);
+        }
+
+        .secx-shield-inner>i {
+            color: #00e5ff;
+            font-size: 85px;
+            filter: drop-shadow(0 0 18px #00cfff);
+        }
+
+        .secx-shield-check {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            color: #061a25;
+            border-radius: 50%;
+            background: var(--secx-green);
+            box-shadow: 0 0 20px rgba(0, 239, 168, .6);
+            font-size: 16px;
+        }
+
+        .secx-shield-light {
+            position: absolute;
+            width: 230px;
+            height: 35px;
+            bottom: -18px;
+            background: rgba(0, 229, 255, .2);
+            filter: blur(22px);
+            border-radius: 50%;
+        }
+
+        .secx-float-card {
+            position: absolute;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid rgba(0, 229, 255, .23);
+            border-radius: 12px;
+            background: rgba(9, 25, 43, .94);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+            backdrop-filter: blur(12px);
+            animation: secxFloat 5s ease-in-out infinite;
+        }
+
+        .secx-float-card>i,
+        .secx-float-icon {
+            color: var(--secx-cyan);
+            font-size: 20px;
+        }
+
+        .secx-float-card strong,
+        .secx-float-card small {
+            display: block;
+        }
+
+        .secx-float-card strong {
+            font-size: 10px;
+        }
+
+        .secx-float-card small {
+            color: #8da4ba;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .secx-green-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--secx-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--secx-green);
+        }
+
+        .secx-float-top {
+            top: 5%;
+            right: 0;
+        }
+
+        .secx-float-left {
+            left: -2%;
+            top: 42%;
+            animation-delay: .8s;
+        }
+
+        .secx-float-right {
+            right: -2%;
+            bottom: 30%;
+            animation-delay: 1.3s;
+        }
+
+        .secx-float-bottom {
+            left: 0;
+            bottom: 5%;
+            animation-delay: 1.8s;
+        }
+
+        .secx-float-left span,
+        .secx-float-right span {
+            font-size: 9px;
+            font-weight: 600;
+            color: #c9d9e8;
+        }
+
+        .secx-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--secx-cyan);
+            box-shadow: 0 0 15px var(--secx-cyan);
+            animation: secxPulse 2s infinite;
+        }
+
+        .secx-particle-one {
+            top: 15%;
+            left: 20%;
+        }
+
+        .secx-particle-two {
+            top: 70%;
+            right: 15%;
+            animation-delay: .5s;
+        }
+
+        .secx-particle-three {
+            bottom: 14%;
+            left: 28%;
+            animation-delay: 1s;
+        }
+
+        .secx-particle-four {
+            top: 40%;
+            right: 12%;
+            animation-delay: 1.5s;
+        }
+
+
+        /* INTRO */
+
+        .secx-intro {
+            padding: 85px 0;
+            background: #0a1422;
+            border-top: 1px solid rgba(0, 229, 255, .08);
+            border-bottom: 1px solid rgba(0, 229, 255, .08);
+        }
+
+        .secx-label span {
+            width: 27px;
+            height: 2px;
+            background: var(--secx-cyan);
+            box-shadow: 0 0 10px var(--secx-cyan);
+        }
+
+        .secx-intro h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.25;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        .secx-intro h2 span {
+            color: var(--secx-cyan);
+        }
+
+        .secx-intro p {
+            color: var(--secx-muted);
+            font-size: 14px;
+            line-height: 2;
+            margin: 0;
+        }
+
+
+        /* SERVICES */
+
+        .secx-services {
+            padding: 110px 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(0, 129, 255, .09), transparent 45%),
+                #070d18;
+        }
+
+        .secx-heading h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 800;
+            margin: 18px 0 12px;
+        }
+
+        .secx-heading>p {
+            color: var(--secx-muted);
+            font-size: 13px;
+        }
+
+        .secx-card {
+            position: relative;
+            height: 100%;
+            min-height: 285px;
+            overflow: hidden;
+            padding: 32px 27px;
+            border: 1px solid rgba(0, 229, 255, .12);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #101f32, #0a1422);
+            transition: .45s ease;
+            transform-style: preserve-3d;
+        }
+
+        .secx-card::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            top: -80px;
+            right: -70px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, .12);
+            filter: blur(30px);
+            transition: .5s;
+        }
+
+        .secx-card:hover {
+            transform: translateY(-12px) rotateX(3deg);
+            border-color: rgba(0, 229, 255, .55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .35), 0 0 25px rgba(0, 229, 255, .08);
+        }
+
+        .secx-card:hover::before {
+            transform: scale(2);
+        }
+
+        .secx-card-icon {
+            position: relative;
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            color: var(--secx-cyan);
+            font-size: 25px;
+            background: linear-gradient(145deg, rgba(0, 229, 255, .18), rgba(22, 140, 255, .07));
+            border: 1px solid rgba(0, 229, 255, .25);
+            transition: .4s;
+        }
+
+        .secx-card:hover .secx-card-icon {
+            transform: rotateY(180deg) scale(1.08);
+            box-shadow: 0 0 25px rgba(0, 229, 255, .2);
+        }
+
+        .secx-number {
+            position: absolute;
+            top: 29px;
+            right: 27px;
+            color: rgba(0, 229, 255, .18);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .secx-card h4 {
+            position: relative;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .secx-card p {
+            position: relative;
+            color: #92a4ba;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 70px;
+        }
+
+        .secx-card a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--secx-cyan);
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .secx-card a:hover {
+            gap: 15px;
+        }
+
+
+        /* PROTECTION LAYERS */
+
+        .secx-protection {
+            padding: 110px 0;
+            background: linear-gradient(110deg, #0a1422, #0c1c30);
+        }
+
+        .secx-protection-visual {
+            min-height: 440px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .secx-protection-orbit {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(0, 229, 255, .23);
+            border-radius: 50%;
+            transform: rotateX(65deg);
+            animation: secxOrbit 18s linear infinite;
+        }
+
+        .secx-protection-orbit.orbit-two {
+            width: 430px;
+            height: 430px;
+            border-style: dashed;
+            border-color: rgba(22, 140, 255, .2);
+            animation-direction: reverse;
+        }
+
+        .secx-protection-core {
+            position: relative;
+            z-index: 3;
+            width: 165px;
+            height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid rgba(0, 229, 255, .6);
+            border-radius: 50%;
+            background: radial-gradient(circle, #144568, #07182a);
+            box-shadow: 0 0 40px rgba(0, 229, 255, .2), inset 0 0 30px rgba(0, 229, 255, .1);
+            animation: secxCoreFloat 4s ease-in-out infinite;
+        }
+
+        .secx-protection-core i {
+            color: var(--secx-cyan);
+            font-size: 55px;
+            filter: drop-shadow(0 0 12px var(--secx-cyan));
+        }
+
+        .secx-protection-core span {
+            color: var(--secx-green);
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .secx-layer {
+            position: absolute;
+            z-index: 4;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(0, 229, 255, .35);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #163b56, #0a1a2d);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+            animation: secxFloat 4s ease-in-out infinite;
+        }
+
+        .secx-layer i {
+            font-size: 25px;
+            color: var(--secx-cyan);
+        }
+
+        .secx-layer span {
+            font-size: 8px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .layer-one {
+            top: 2%;
+            left: 38%;
+        }
+
+        .layer-two {
+            top: 35%;
+            right: 0;
+            animation-delay: .6s;
+        }
+
+        .layer-three {
+            bottom: 3%;
+            left: 38%;
+            animation-delay: 1.2s;
+        }
+
+        .layer-four {
+            top: 35%;
+            left: 0;
+            animation-delay: 1.8s;
+        }
+
+        .secx-protection-title {
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 800;
+            line-height: 1.25;
+            margin: 20px 0;
+        }
+
+        .secx-feature-list {
+            display: grid;
+            gap: 17px;
+            margin-top: 28px;
+        }
+
+        .secx-feature-list div {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c4d1e0;
+            font-size: 12px;
+        }
+
+        .secx-feature-list i {
+            color: var(--secx-cyan);
+            font-size: 17px;
+        }
+
+
+        /* PROCESS */
+
+        .secx-process {
+            padding: 110px 0;
+            background: #070d18;
+        }
+
+        .secx-process-card {
+            position: relative;
+            height: 100%;
+            padding: 35px 25px;
+            border: 1px solid rgba(0, 229, 255, .13);
+            border-radius: 14px;
+            background: linear-gradient(145deg, #102036, #0a1422);
+            transition: .4s;
+        }
+
+        .secx-process-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--secx-cyan);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+        }
+
+        .secx-process-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: rgba(0, 229, 255, .17);
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .secx-process-card>i {
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            margin-bottom: 25px;
+            border-radius: 13px;
+            color: var(--secx-cyan);
+            background: rgba(0, 229, 255, .1);
+            font-size: 23px;
+        }
+
+        .secx-process-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .secx-process-card p {
+            color: var(--secx-muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+
+        /* CTA */
+
+        .secx-cta {
+            padding: 35px 0 100px;
+            background: #070d18;
+        }
+
+        .secx-cta-box {
+            position: relative;
+            overflow: hidden;
+            padding: 60px;
+            border: 1px solid rgba(0, 229, 255, .25);
+            border-radius: 20px;
+            background: linear-gradient(110deg, #10253c, #0a192b);
+        }
+
+        .secx-cta-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            right: 10%;
+            top: -150px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, .15);
+            filter: blur(75px);
+        }
+
+        .secx-cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin: 18px 0;
+        }
+
+        .secx-cta p {
+            color: var(--secx-muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes secxPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.75);
+            }
+        }
+
+        @keyframes secxOrbit {
+            from {
+                rotate: 0deg;
+            }
+
+            to {
+                rotate: 360deg;
+            }
+        }
+
+        @keyframes secxShieldFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: -2deg;
+            }
+
+            50% {
+                translate: 0 -15px;
+                rotate: 2deg;
+            }
+        }
+
+        @keyframes secxFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -12px;
+            }
+        }
+
+        @keyframes secxCoreFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -10px;
+            }
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+
+            .secx-hero {
+                padding: 80px 0 60px;
+            }
+
+            .secx-content {
+                text-align: center;
+            }
+
+            .secx-content>p {
+                margin: auto;
+            }
+
+            .secx-buttons,
+            .secx-trust {
+                justify-content: center;
+            }
+
+            .secx-visual {
+                max-width: 550px;
+                margin-top: 20px;
+            }
+
+            .secx-intro,
+            .secx-services,
+            .secx-protection,
+            .secx-process {
+                padding: 80px 0;
+            }
+
+            .secx-cta-box {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 575px) {
+
+            .secx-hero {
+                padding: 100px 0 40px;
+            }
+
+            .secx-content h1 {
+                font-size: 40px;
+                letter-spacing: -1.5px;
+            }
+
+            .secx-content>p {
+                font-size: 13px;
+            }
+
+            .secx-tag {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .secx-buttons {
+                flex-direction: column;
+            }
+
+            .secx-buttons a {
+                width: 100%;
+            }
+
+            .secx-trust {
+                gap: 15px;
+            }
+
+            .secx-trust div {
+                font-size: 9px;
+            }
+
+            .secx-visual {
+                height: 390px;
+                width: 125%;
+                left: -12.5%;
+                transform: scale(.8);
+                transform-origin: center;
+                margin: -15px auto;
+            }
+
+            .secx-scan-circle {
+                width: 330px;
+                height: 330px;
+            }
+
+            .scan-two {
+                width: 390px;
+                height: 390px;
+            }
+
+            .scan-three {
+                width: 450px;
+                height: 450px;
+            }
+
+            .secx-float-card {
+                padding: 9px;
+                gap: 7px;
+            }
+
+            .secx-float-card strong {
+                font-size: 8px;
+            }
+
+            .secx-float-card small {
+                font-size: 7px;
+            }
+
+            .secx-float-left {
+                left: 0;
+            }
+
+            .secx-float-right {
+                right: 0;
+            }
+
+            .secx-intro,
+            .secx-services,
+            .secx-protection,
+            .secx-process {
+                padding: 65px 0;
+            }
+
+            .secx-heading h2,
+            .secx-intro h2,
+            .secx-protection-title {
+                font-size: 29px;
+            }
+
+            .secx-card {
+                min-height: auto;
+            }
+
+            .secx-protection-visual {
+                min-height: 350px;
+                transform: scale(.85);
+            }
+
+            .secx-protection-orbit {
+                width: 290px;
+                height: 290px;
+            }
+
+            .secx-protection-orbit.orbit-two {
+                width: 350px;
+                height: 350px;
+            }
+
+            .secx-cta {
+                padding-bottom: 65px;
+            }
+
+            .secx-cta-box {
+                padding: 30px 22px;
+                text-align: center;
+            }
+
+            .secx-cta .secx-label {
+                justify-content: center;
+            }
+
+            .secx-cta h2 {
+                font-size: 29px;
+            }
+
+            .secx-cta-box .secx-btn-primary {
+                width: 100%;
+            }
+        }
+
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .secx-page *,
+            .secx-page *::before,
+            .secx-page *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <!-- ================= SECURITY & PROTECTION PAGE ================= -->
+
+    <section class="secx-page">
+
+        <!-- HERO SECTION -->
+        <section class="secx-hero">
+            <div class="secx-grid"></div>
+            <div class="secx-glow secx-glow-one"></div>
+            <div class="secx-glow secx-glow-two"></div>
+
+            <div class="container position-relative">
+                <div class="row align-items-center gy-5">
+
+                    <div class="col-lg-6">
+                        <div class="secx-content">
+
+                            <div class="secx-tag">
+                                <span class="secx-pulse"></span>
+                                ADVANCED SECURITY SOLUTIONS
+                            </div>
+
+                            <h1>
+                                Protect What
+                                <span>Matters Most.</span>
+                            </h1>
+
+                            <p>
+                                Secure your business, devices and digital
+                                infrastructure with intelligent security
+                                and protection solutions. We help safeguard
+                                your organization against threats, risks
+                                and unauthorized access.
+                            </p>
+
+                            <div class="secx-buttons">
+                                <a href="#secx-services" class="secx-btn-primary">
+                                    Explore Security
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+
+                                <a href="tel:+917410184170" class="secx-btn-outline">
+                                    <i class="fas fa-phone-alt"></i>
+                                    Talk to Security Expert
+                                </a>
+                            </div>
+
+                            <div class="secx-trust">
+                                <div>
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Smart Protection</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-lock"></i>
+                                    <span>Secure Infrastructure</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-user-shield"></i>
+                                    <span>Business Safety</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3D SECURITY SHIELD -->
+                    <div class="col-lg-6">
+                        <div class="secx-visual">
+
+                            <div class="secx-scan-circle scan-one"></div>
+                            <div class="secx-scan-circle scan-two"></div>
+                            <div class="secx-scan-circle scan-three"></div>
+
+                            <div class="secx-security-grid"></div>
+
+                            <div class="secx-shield-wrap">
+                                <div class="secx-shield-back"></div>
+
+                                <div class="secx-shield">
+                                    <div class="secx-shield-inner">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <div class="secx-shield-check">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="secx-shield-light"></div>
+                            </div>
+
+                            <!-- Floating Security Elements -->
+                            <div class="secx-float-card secx-float-top">
+                                <div class="secx-float-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div>
+                                    <strong>Secure Connection</strong>
+                                    <small>Protection Enabled</small>
+                                </div>
+                                <span class="secx-green-dot"></span>
+                            </div>
+
+                            <div class="secx-float-card secx-float-left">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Identity Protection</span>
+                            </div>
+
+                            <div class="secx-float-card secx-float-right">
+                                <i class="fas fa-eye"></i>
+                                <span>24/7 Monitoring</span>
+                            </div>
+
+                            <div class="secx-float-card secx-float-bottom">
+                                <i class="fas fa-database"></i>
+                                <div>
+                                    <strong>Data Protection</strong>
+                                    <small>Secure Infrastructure</small>
+                                </div>
+                            </div>
+
+                            <div class="secx-particle secx-particle-one"></div>
+                            <div class="secx-particle secx-particle-two"></div>
+                            <div class="secx-particle secx-particle-three"></div>
+                            <div class="secx-particle secx-particle-four"></div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTRO SECTION -->
+        <section class="secx-intro">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+
+                    <div class="col-lg-5">
+                        <div class="secx-label">
+                            <span></span> COMPLETE SECURITY ECOSYSTEM
+                        </div>
+
+                        <h2>
+                            Strong Security.
+                            <span>Stronger Confidence.</span>
+                        </h2>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <p>
+                            Security is more than installing software or
+                            surveillance cameras. It requires a complete
+                            approach to protecting your people, devices,
+                            networks and business information. Our solutions
+                            are designed to create a safer and more controlled
+                            working environment.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section class="secx-services" id="secx-services">
+            <div class="container">
+
+                <div class="secx-heading text-center">
+                    <div class="secx-label justify-content-center">
+                        <span></span> OUR SECURITY EXPERTISE
+                    </div>
+
+                    <h2>
+                        Complete <span>Security & Protection</span>
+                    </h2>
+
+                    <p>
+                        Intelligent security solutions to protect your
+                        business from physical and digital threats.
+                    </p>
+                </div>
+
+                <div class="row g-4 mt-4">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <span class="secx-number">01</span>
+                            <h4>CCTV Surveillance</h4>
+                            <p>
+                                Advanced CCTV camera installation,
+                                surveillance monitoring and recording
+                                solutions for offices and commercial spaces.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-shield-virus"></i>
+                            </div>
+                            <span class="secx-number">02</span>
+                            <h4>Antivirus & Endpoint Security</h4>
+                            <p>
+                                Protect computers, laptops and endpoints
+                                from malware, viruses and other digital
+                                security threats.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-fire-alt"></i>
+                            </div>
+                            <span class="secx-number">03</span>
+                            <h4>Firewall Security</h4>
+                            <p>
+                                Firewall installation and configuration
+                                to monitor network traffic and control
+                                unauthorized access.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <span class="secx-number">04</span>
+                            <h4>Biometric & Access Control</h4>
+                            <p>
+                                Smart access management using biometric
+                                devices, attendance systems and
+                                controlled entry solutions.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <span class="secx-number">05</span>
+                            <h4>Cyber Security Solutions</h4>
+                            <p>
+                                Practical security measures to reduce
+                                cyber risks, improve protection and
+                                strengthen business IT environments.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="secx-number">06</span>
+                            <h4>Data Backup & Recovery</h4>
+                            <p>
+                                Secure backup planning and recovery
+                                solutions to help protect important
+                                business information.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <span class="secx-number">07</span>
+                            <h4>Email Security</h4>
+                            <p>
+                                Strengthen email protection against
+                                phishing, spam, suspicious attachments
+                                and unauthorized account access.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <span class="secx-number">08</span>
+                            <h4>Cloud & Data Security</h4>
+                            <p>
+                                Secure cloud environments, access
+                                permissions and business data with
+                                appropriate protection measures.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="secx-card">
+                            <div class="secx-card-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <span class="secx-number">09</span>
+                            <h4>Security Maintenance & Support</h4>
+                            <p>
+                                Ongoing security checks, system updates,
+                                troubleshooting and technical maintenance
+                                for business environments.
+                            </p>
+                            <a href="Contact.html">
+                                Explore Service <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROTECTION LAYERS -->
+        <section class="secx-protection">
+            <div class="container">
+
+                <div class="row align-items-center gy-5">
+
+                    <div class="col-lg-6">
+                        <div class="secx-protection-visual">
+
+                            <div class="secx-protection-orbit orbit-one"></div>
+                            <div class="secx-protection-orbit orbit-two"></div>
+
+                            <div class="secx-protection-core">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>PROTECTED</span>
+                            </div>
+
+                            <div class="secx-layer layer-one">
+                                <i class="fas fa-network-wired"></i>
+                                <span>NETWORK</span>
+                            </div>
+
+                            <div class="secx-layer layer-two">
+                                <i class="fas fa-laptop"></i>
+                                <span>DEVICES</span>
+                            </div>
+
+                            <div class="secx-layer layer-three">
+                                <i class="fas fa-database"></i>
+                                <span>DATA</span>
+                            </div>
+
+                            <div class="secx-layer layer-four">
+                                <i class="fas fa-video"></i>
+                                <span>PHYSICAL</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="secx-label">
+                            <span></span> MULTI-LAYER PROTECTION
+                        </div>
+
+                        <h2 class="secx-protection-title">
+                            One Strategy.
+                            <span>Multiple Layers of Security.</span>
+                        </h2>
+
+                        <p class="secx-protection-desc">
+                            A connected security ecosystem helps protect
+                            your business from multiple directions.
+                            We bring together physical security,
+                            endpoint protection, network controls
+                            and data safety.
+                        </p>
+
+                        <div class="secx-feature-list">
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Physical & Surveillance Protection</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Network & Firewall Security</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Endpoint & Device Protection</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Data Backup & Recovery Planning</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Access Control & Monitoring</span>
+                            </div>
+
+                        </div>
+
+                        <a href="Contact.html" class="secx-btn-primary mt-4">
+                            Secure Your Business
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROCESS SECTION -->
+        <section class="secx-process">
+            <div class="container">
+
+                <div class="secx-heading text-center">
+                    <div class="secx-label justify-content-center">
+                        <span></span> OUR APPROACH
+                    </div>
+
+                    <h2>
+                        How We Build <span>Better Protection</span>
+                    </h2>
+
+                    <p>
+                        A practical process to strengthen your
+                        security infrastructure.
+                    </p>
+                </div>
+
+                <div class="row g-4 mt-4">
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="secx-process-card">
+                            <span class="secx-process-number">01</span>
+                            <i class="fas fa-search"></i>
+                            <h4>Security Assessment</h4>
+                            <p>Understand your infrastructure and identify security requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="secx-process-card">
+                            <span class="secx-process-number">02</span>
+                            <i class="fas fa-clipboard-check"></i>
+                            <h4>Solution Planning</h4>
+                            <p>Plan suitable protection measures for your business environment.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="secx-process-card">
+                            <span class="secx-process-number">03</span>
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Implementation</h4>
+                            <p>Install and configure the required security solutions.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="secx-process-card">
+                            <span class="secx-process-number">04</span>
+                            <i class="fas fa-headset"></i>
+                            <h4>Monitoring & Support</h4>
+                            <p>Provide maintenance and ongoing technical assistance.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA -->
+        <section class="secx-cta">
+            <div class="container">
+
+                <div class="secx-cta-box">
+                    <div class="secx-cta-glow"></div>
+
+                    <div class="row align-items-center gy-4 position-relative">
+
+                        <div class="col-lg-8">
+                            <div class="secx-label">
+                                <span></span> YOUR SECURITY STARTS HERE
+                            </div>
+
+                            <h2>
+                                Make Your Business
+                                <span>Safer & Smarter.</span>
+                            </h2>
+
+                            <p>
+                                Protect your business with reliable
+                                security solutions designed around
+                                your infrastructure and requirements.
+                            </p>
+                        </div>
+
+                        <div class="col-lg-4 text-lg-end">
+                            <a href="tel:+917410184170" class="secx-btn-primary">
+                                <i class="fas fa-phone-alt"></i>
+                                Get In Touch </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </section>
+
+
+
+
+
+
+    <!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+    <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+
+</html>

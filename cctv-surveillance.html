@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCTV Surveillance CCTVs | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+    <style>
+
+/* =============== CCTV SURVEILLANCE =============== */
+
+.cctv-page {
+    --cctv-bg: #080e1b;
+    --cctv-card: #111c30;
+    --cctv-cyan: #00d9ff;
+    --cctv-blue: #367bff;
+    background: var(--cctv-bg);
+    color: #fff;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cctv-page * {
+    box-sizing: border-box;
+}
+
+.cctv-page a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.cctv-hero {
+    padding: 130px 0 75px;
+    background:
+        radial-gradient(ellipse at 80% 45%,rgba(0,217,255,.12),transparent 40%),
+        radial-gradient(ellipse at 5% 5%,rgba(54,123,255,.12),transparent 35%),
+        #080e1b;
+}
+
+.cctv-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    color: var(--cctv-cyan);
+    background: rgba(0,217,255,.06);
+    border: 1px solid rgba(0,217,255,.3);
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.cctv-live-dot,
+.live-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff4141;
+    box-shadow: 0 0 12px #ff4141;
+    animation: cctvBlink 1s infinite alternate;
+}
+
+.cctv-hero h1 {
+    font-size: clamp(42px,5vw,67px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 25px 0;
+}
+
+.cctv-hero h1 span {
+    color: var(--cctv-cyan);
+    text-shadow: 0 0 30px rgba(0,217,255,.25);
+}
+
+.cctv-hero p {
+    max-width: 540px;
+    color: #a5b5ca;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.cctv-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.cctv-btn,
+.cctv-outline-btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .35s;
+}
+
+.cctv-btn {
+    background: var(--cctv-cyan);
+    color: #07121d;
+    box-shadow: 0 0 25px rgba(0,217,255,.2);
+}
+
+.cctv-btn:hover {
+    color: #07121d;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,217,255,.3);
+}
+
+.cctv-btn i {
+    margin-left: 8px;
+}
+
+.cctv-outline-btn {
+    color: white;
+    border: 1px solid #354760;
+}
+
+.cctv-outline-btn:hover {
+    color: var(--cctv-cyan);
+    border-color: var(--cctv-cyan);
+    transform: translateY(-5px);
+}
+
+.cctv-stats {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+}
+
+.cctv-stats h3 {
+    color: var(--cctv-cyan);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.cctv-stats span {
+    color: #91a2b9;
+    font-size: 10px;
+}
+
+/* 3D CAMERA */
+
+.cctv-visual {
+    min-height: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.cctv-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(0,217,255,.18);
+    filter: blur(80px);
+}
+
+.cctv-orbit {
+    position: absolute;
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.cctv-orbit-one {
+    width: 380px;
+    height: 380px;
+    animation: cctvOrbit 18s linear infinite;
+}
+
+.cctv-orbit-two {
+    width: 460px;
+    height: 460px;
+    border-style: dashed;
+    border-color: rgba(54,123,255,.2);
+    animation: cctvOrbit 25s linear infinite reverse;
+}
+
+.cctv-camera {
+    width: 260px;
+    position: relative;
+    z-index: 3;
+    transform-style: preserve-3d;
+    animation: cctvCameraFloat 4s ease-in-out infinite;
+}
+
+.camera-mount {
+    width: 95px;
+    height: 20px;
+    margin: auto;
+    background: linear-gradient(90deg,#344b67,#9bb7d0,#263b55);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,217,255,.2);
+}
+
+.camera-neck {
+    width: 18px;
+    height: 48px;
+    margin: auto;
+    background: linear-gradient(90deg,#263d59,#91a9c0,#253d58);
+}
+
+.camera-body {
+    height: 140px;
+    position: relative;
+    border-radius: 55px 55px 42px 42px;
+    background: linear-gradient(135deg,#f1f6fc 0%,#8ea5bd 30%,#253c59 75%,#101c30);
+    border: 1px solid rgba(0,217,255,.5);
+    box-shadow:
+        0 25px 40px rgba(0,0,0,.5),
+        inset 0 3px 12px rgba(255,255,255,.5),
+        0 0 35px rgba(0,217,255,.16);
+    transform: rotateX(8deg) rotateY(-8deg);
+}
+
+.camera-top {
+    position: absolute;
+    top: -8px;
+    left: 15%;
+    width: 70%;
+    height: 17px;
+    border-radius: 50%;
+    background: linear-gradient(90deg,#dce8f4,#fff,#718ba6);
+}
+
+.camera-side {
+    position: absolute;
+    right: -12px;
+    top: 25px;
+    width: 18px;
+    height: 90px;
+    background: linear-gradient(90deg,#243c59,#0a1729);
+    border-radius: 0 15px 15px 0;
+}
+
+.camera-lens {
+    width: 75px;
+    height: 75px;
+    position: absolute;
+    left: 50%;
+    top: 27px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(145deg,#071321,#274d68,#071321);
+    border: 7px solid #c5d2df;
+    box-shadow: 0 0 20px rgba(0,217,255,.3),inset 0 0 15px #000;
+    display: grid;
+    place-items: center;
+}
+
+.camera-lens-inner {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,#8eefff,#174e75 25%,#061426 65%);
+    border: 2px solid #3a718d;
+    box-shadow: 0 0 15px rgba(0,217,255,.5);
+    display: grid;
+    place-items: center;
+}
+
+.camera-lens-light {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d8ffff;
+    box-shadow: 0 0 15px white;
+}
+
+.camera-ir {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+}
+
+.camera-ir span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ff4949;
+    box-shadow: 0 0 7px #ff4949;
+}
+
+.camera-brand-light {
+    position: absolute;
+    bottom: -3px;
+    left: 15%;
+    width: 70%;
+    height: 3px;
+    background: var(--cctv-cyan);
+    box-shadow: 0 0 10px var(--cctv-cyan);
+}
+
+.camera-bottom {
+    width: 110px;
+    height: 15px;
+    margin: -1px auto;
+    border-radius: 50%;
+    background: linear-gradient(90deg,#13243b,#829bb5,#182a41);
+}
+
+/* FLOATING CARDS */
+
+.cctv-floating-card {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(13,27,46,.95);
+    border: 1px solid rgba(0,217,255,.3);
+    color: #d0dfed;
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+    font-size: 10px;
+    backdrop-filter: blur(12px);
+}
+
+.cctv-card-live {
+    top: 65px;
+    left: 0;
+    animation: cctvFloat 4s infinite ease-in-out;
+}
+
+.cctv-card-live i {
+    color: var(--cctv-cyan);
+    font-size: 17px;
+}
+
+.cctv-card-hd {
+    right: 0;
+    top: 190px;
+    animation: cctvFloat 5s infinite ease-in-out .5s;
+}
+
+.cctv-card-hd > i {
+    color: var(--cctv-cyan);
+    font-size: 23px;
+}
+
+.cctv-card-hd strong,
+.cctv-card-hd small {
+    display: block;
+}
+
+.cctv-card-hd strong {
+    color: var(--cctv-cyan);
+    font-size: 14px;
+}
+
+.cctv-card-hd small {
+    color: #93a6bd;
+    font-size: 9px;
+}
+
+.cctv-card-shield {
+    left: 5px;
+    bottom: 65px;
+    animation: cctvFloat 4.5s infinite ease-in-out 1s;
+}
+
+.cctv-card-shield i {
+    color: var(--cctv-cyan);
+    font-size: 18px;
+}
+
+.cctv-scan-line {
+    position: absolute;
+    z-index: 4;
+    top: 15%;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,var(--cctv-cyan),transparent);
+    opacity: .5;
+    box-shadow: 0 0 15px var(--cctv-cyan);
+    animation: cctvScan 4s ease-in-out infinite;
+}
+
+/* TRUST BAR */
+
+.cctv-trust {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    padding: 23px;
+    border-radius: 14px;
+    background: #101b2c;
+    border: 1px solid rgba(0,217,255,.15);
+}
+
+.cctv-trust div {
+    text-align: center;
+    font-size: 11px;
+    color: #b8c7d9;
+}
+
+.cctv-trust i {
+    color: var(--cctv-cyan);
+    margin-right: 7px;
+}
+
+/* PRODUCT SECTION */
+
+.cctv-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.cctv-heading {
+    margin-bottom: 50px;
+}
+
+.cctv-heading > span,
+.cctv-cta > div > span {
+    color: var(--cctv-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.cctv-heading h2 {
+    font-size: clamp(28px,4vw,43px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.cctv-heading h2 b {
+    color: var(--cctv-cyan);
+}
+
+.cctv-heading p {
+    color: #94a5bc;
+    font-size: 13px;
+}
+
+.cctv-product-card {
+    height: 100%;
+    min-height: 265px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,#14233a,#0d1728);
+    border: 1px solid rgba(120,160,210,.13);
+    border-radius: 16px;
+    transition: .4s ease;
+}
+
+.cctv-product-card::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    right: -70px;
+    bottom: -80px;
+    background: var(--cctv-cyan);
+    opacity: .05;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.cctv-product-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0,217,255,.6);
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+
+.cctv-product-card:hover::after {
+    transform: scale(2);
+    opacity: .13;
+}
+
+.cctv-product-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(0,217,255,.1);
+    border: 1px solid rgba(0,217,255,.2);
+    color: var(--cctv-cyan);
+    font-size: 24px;
+    transition: .4s;
+}
+
+.cctv-product-card:hover .cctv-product-icon {
+    transform: rotateY(180deg);
+    color: #06111c;
+    background: var(--cctv-cyan);
+}
+
+.cctv-product-no {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    color: rgba(255,255,255,.06);
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.cctv-product-card h4 {
+    margin: 23px 0 12px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.cctv-product-card p {
+    color: #93a5bd;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 70px;
+}
+
+.cctv-product-card a {
+    display: inline-block;
+    color: var(--cctv-cyan);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.cctv-product-card a i {
+    margin-left: 6px;
+    transition: .3s;
+}
+
+.cctv-product-card a:hover i {
+    transform: translateX(6px);
+}
+
+/* MONITORING SECTION */
+
+.cctv-monitor-section {
+    padding: 90px 0;
+    background: linear-gradient(110deg,#0d192c,#091322);
+    border-top: 1px solid rgba(0,217,255,.08);
+    border-bottom: 1px solid rgba(0,217,255,.08);
+}
+
+.cctv-monitor-visual {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.monitor-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(0,217,255,.12);
+    filter: blur(90px);
+}
+
+.monitor-screen {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    padding: 13px;
+    border-radius: 14px;
+    background: linear-gradient(145deg,#50637a,#101b2c 20%,#07111e);
+    border: 2px solid #58728c;
+    box-shadow: 0 25px 60px rgba(0,0,0,.5),0 0 35px rgba(0,217,255,.12);
+    transform: rotateY(-8deg) rotateX(4deg);
+    animation: monitorFloat 5s ease-in-out infinite;
+}
+
+.monitor-topbar,
+.monitor-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    color: #a6bed0;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.monitor-topbar i {
+    color: var(--cctv-cyan);
+}
+
+.monitor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.monitor-feed {
+    position: relative;
+    min-height: 105px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.65)),
+        repeating-linear-gradient(0deg,transparent 0 18px,rgba(0,217,255,.06) 19px 20px),
+        linear-gradient(135deg,#23445a,#102033 50%,#31506a);
+    border: 1px solid rgba(0,217,255,.2);
+}
+
+.monitor-feed::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    top: 0;
+    background: var(--cctv-cyan);
+    box-shadow: 0 0 10px var(--cctv-cyan);
+    opacity: .6;
+    animation: cctvFeedScan 3s linear infinite;
+}
+
+.feed-two {
+    background: linear-gradient(135deg,#314d54,#182d35,#13202c);
+}
+
+.feed-three {
+    background: linear-gradient(135deg,#3c4854,#1b2c3a,#18202e);
+}
+
+.feed-four {
+    background: linear-gradient(135deg,#344b45,#172d2b,#101d27);
+}
+
+.feed-camera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(0,217,255,.65);
+    font-size: 22px;
+}
+
+.feed-camera span {
+    font-size: 8px;
+    color: #d3e2ee;
+}
+
+.feed-live {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    color: #ff5757;
+    font-size: 7px;
+    font-weight: 700;
+}
+
+.feed-live::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: red;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.monitor-bottom {
+    padding-bottom: 2px;
+}
+
+.monitor-bottom i {
+    color: #00ffae;
+    font-size: 7px;
+}
+
+.monitor-stand {
+    width: 60px;
+    height: 40px;
+    margin: -2px auto 0;
+    background: linear-gradient(90deg,#1a2b40,#8299b1,#1a2b40);
+    transform: perspective(100px) rotateX(-15deg);
+}
+
+.monitor-base {
+    width: 140px;
+    height: 13px;
+    margin: auto;
+    background: linear-gradient(90deg,#17263a,#849bb3,#17263a);
+    border-radius: 50%;
+}
+
+.cctv-heading-left {
+    margin-bottom: 20px;
+}
+
+.cctv-heading-left h2 {
+    line-height: 1.25;
+}
+
+.cctv-monitor-text {
+    color: #9aabc1;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cctv-feature {
+    display: flex;
+    gap: 14px;
+    margin: 20px 0;
+    align-items: flex-start;
+}
+
+.cctv-feature > i {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--cctv-cyan);
+    background: rgba(0,217,255,.12);
+    font-size: 11px;
+}
+
+.cctv-feature h5 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cctv-feature p {
+    color: #91a3ba;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* CTA */
+
+.cctv-cta {
+    padding: 55px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(0,217,255,.3);
+    background: linear-gradient(115deg,#102b42,#101a30 65%,#122e45);
+}
+
+.cctv-cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 10%;
+    top: -180px;
+    background: var(--cctv-cyan);
+    filter: blur(120px);
+    opacity: .18;
+}
+
+.cctv-cta h2 {
+    font-size: clamp(24px,3.5vw,37px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.cctv-cta p {
+    color: #a5b7ca;
+    font-size: 13px;
+    margin: 0;
+}
+
+.cctv-cta-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    color: #06111c;
+    background: var(--cctv-cyan);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.cctv-cta-btn:hover {
+    color: #06111c;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,217,255,.25);
+}
+
+.cctv-cta-btn i {
+    margin-right: 8px;
+}
+
+/* ANIMATIONS */
+
+@keyframes cctvCameraFloat {
+    0%,100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-16px) rotateY(5deg); }
+}
+
+@keyframes cctvOrbit {
+    to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes cctvFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes cctvBlink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes cctvScan {
+    0%,100% { top: 15%; opacity: 0; }
+    50% { top: 85%; opacity: .7; }
+}
+
+@keyframes cctvFeedScan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes monitorFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px) {
+    .cctv-hero {
+        padding-top: 70px;
+    }
+
+    .cctv-visual {
+        min-height: 430px;
+    }
+
+    .cctv-trust {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:576px) {
+    .cctv-hero {
+        padding: 106px 0 35px;
+    }
+
+    .cctv-hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .cctv-hero p {
+        font-size: 12px;
+    }
+
+    .cctv-stats {
+        gap: 16px;
+    }
+
+    .cctv-stats h3 {
+        font-size: 20px;
+    }
+
+    .cctv-visual {
+        min-height: 350px;
+        transform: scale(.82);
+        margin: -10px -30px;
+    }
+
+    .cctv-floating-card {
+        padding: 10px;
+        font-size: 8px;
+    }
+
+    .cctv-trust {
+        padding: 18px 10px;
+        gap: 18px 7px;
+    }
+
+    .cctv-trust div {
+        font-size: 9px;
+    }
+
+    .cctv-section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .cctv-heading {
+        margin-bottom: 35px;
+    }
+
+    .cctv-product-card {
+        min-height: auto;
+    }
+
+    .cctv-monitor-section {
+        padding: 65px 0;
+    }
+
+    .cctv-monitor-visual {
+        min-height: 300px;
+    }
+
+    .cctv-cta {
+        padding: 30px 22px;
+    }
+
+    .cctv-cta .col-lg-4 {
+        text-align: left !important;
+        margin-top: 25px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cctv-page *,
+    .cctv-page *::before,
+    .cctv-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    
+<!-- =============== CCTV SURVEILLANCE SECTION =============== -->
+<section class="cctv-page">
+
+    <!-- HERO -->
+    <div class="cctv-hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="cctv-tag">
+                        <span class="cctv-live-dot"></span>
+                        SMART SECURITY & SURVEILLANCE
+                    </div>
+
+                    <h1>
+                        Your Security.<br>
+                        <span>Our Priority.</span>
+                    </h1>
+
+                    <p>
+                        Protect what matters most with advanced CCTV
+                        surveillance systems, intelligent monitoring
+                        and reliable security solutions for your
+                        home and business.
+                    </p>
+
+                    <div class="cctv-actions">
+                        <a href="#cctv-products" class="cctv-btn">
+                            Explore CCTV Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="Contact.html" class="cctv-outline-btn">
+                            Contact Us
+                        </a>
+                    </div>
+
+                    <div class="cctv-stats">
+                        <div>
+                            <h3>24/7</h3>
+                            <span>Security Monitoring</span>
+                        </div>
+                        <div>
+                            <h3>HD / 4K</h3>
+                            <span>Video Quality Options</span>
+                        </div>
+                        <div>
+                            <h3>360°</h3>
+                            <span>Coverage Options</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D CAMERA -->
+                <div class="col-lg-6">
+                    <div class="cctv-visual">
+
+                        <div class="cctv-glow"></div>
+                        <div class="cctv-orbit cctv-orbit-one"></div>
+                        <div class="cctv-orbit cctv-orbit-two"></div>
+
+                        <div class="cctv-camera">
+                            <div class="camera-mount"></div>
+                            <div class="camera-neck"></div>
+
+                            <div class="camera-body">
+                                <div class="camera-top"></div>
+                                <div class="camera-side"></div>
+
+                                <div class="camera-lens">
+                                    <div class="camera-lens-inner">
+                                        <div class="camera-lens-light"></div>
+                                    </div>
+                                </div>
+
+                                <div class="camera-ir">
+                                    <span></span><span></span>
+                                    <span></span><span></span>
+                                    <span></span><span></span>
+                                </div>
+
+                                <div class="camera-brand-light"></div>
+                            </div>
+
+                            <div class="camera-bottom"></div>
+                        </div>
+
+                        <div class="cctv-floating-card cctv-card-live">
+                            <span class="live-indicator"></span>
+                            LIVE MONITORING
+                            <i class="fas fa-video"></i>
+                        </div>
+
+                        <div class="cctv-floating-card cctv-card-hd">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <strong>HD / 4K</strong>
+                                <small>Clear Video Quality</small>
+                            </div>
+                        </div>
+
+                        <div class="cctv-floating-card cctv-card-shield">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SMART PROTECTION</span>
+                        </div>
+
+                        <div class="cctv-scan-line"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRUST BAR -->
+    <div class="container">
+        <div class="cctv-trust">
+            <div><i class="fas fa-video"></i> Advanced CCTV Systems</div>
+            <div><i class="fas fa-moon"></i> Night Vision Options</div>
+            <div><i class="fas fa-mobile-alt"></i> Remote Monitoring</div>
+            <div><i class="fas fa-shield-alt"></i> Smart Security</div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="container cctv-section" id="cctv-products">
+
+        <div class="cctv-heading text-center">
+            <span>OUR SURVEILLANCE PRODUCTS</span>
+            <h2>Complete <b>CCTV Security Solutions</b></h2>
+            <p>
+                Smart surveillance products designed to keep your
+                property, people and business protected.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <span class="cctv-product-no">01</span>
+                    <h4>IP CCTV Cameras</h4>
+                    <p>
+                        Network-based surveillance cameras with
+                        high-resolution video and remote monitoring options.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <span class="cctv-product-no">02</span>
+                    <h4>Dome & Bullet Cameras</h4>
+                    <p>
+                        Indoor and outdoor camera options for
+                        effective property surveillance.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <span class="cctv-product-no">03</span>
+                    <h4>DVR & NVR Systems</h4>
+                    <p>
+                        Reliable video recording and centralized
+                        management solutions for CCTV cameras.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <span class="cctv-product-no">04</span>
+                    <h4>Night Vision Cameras</h4>
+                    <p>
+                        Surveillance camera options designed for
+                        visibility in low-light environments.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span class="cctv-product-no">05</span>
+                    <h4>Remote CCTV Monitoring</h4>
+                    <p>
+                        View supported camera feeds remotely through
+                        compatible mobile and desktop applications.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="cctv-product-card">
+                    <div class="cctv-product-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span class="cctv-product-no">06</span>
+                    <h4>CCTV Installation & Accessories</h4>
+                    <p>
+                        Essential cables, connectors, power supplies
+                        and installation support for surveillance systems.
+                    </p>
+                    <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MONITORING SECTION -->
+    <div class="cctv-monitor-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="cctv-monitor-visual">
+
+                        <div class="monitor-glow"></div>
+
+                        <div class="monitor-screen">
+                            <div class="monitor-topbar">
+                                <span><i class="fas fa-circle"></i> SECURITY MONITOR</span>
+                                <span>CAMERA SYSTEM</span>
+                            </div>
+
+                            <div class="monitor-grid">
+
+                                <div class="monitor-feed feed-one">
+                                    <div class="feed-camera">
+                                        <i class="fas fa-video"></i>
+                                        <span>CAM 01</span>
+                                    </div>
+                                    <span class="feed-live">LIVE</span>
+                                </div>
+
+                                <div class="monitor-feed feed-two">
+                                    <div class="feed-camera">
+                                        <i class="fas fa-building"></i>
+                                        <span>CAM 02</span>
+                                    </div>
+                                    <span class="feed-live">LIVE</span>
+                                </div>
+
+                                <div class="monitor-feed feed-three">
+                                    <div class="feed-camera">
+                                        <i class="fas fa-road"></i>
+                                        <span>CAM 03</span>
+                                    </div>
+                                    <span class="feed-live">LIVE</span>
+                                </div>
+
+                                <div class="monitor-feed feed-four">
+                                    <div class="feed-camera">
+                                        <i class="fas fa-warehouse"></i>
+                                        <span>CAM 04</span>
+                                    </div>
+                                    <span class="feed-live">LIVE</span>
+                                </div>
+
+                            </div>
+
+                            <div class="monitor-bottom">
+                                <span><i class="fas fa-shield-alt"></i> SYSTEM PROTECTED</span>
+                                <span><i class="fas fa-circle"></i> ONLINE</span>
+                            </div>
+                        </div>
+
+                        <div class="monitor-stand"></div>
+                        <div class="monitor-base"></div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="cctv-heading cctv-heading-left">
+                        <span>INTELLIGENT VIDEO SURVEILLANCE</span>
+                        <h2>Stay Connected.<br><b>Stay Protected.</b></h2>
+                    </div>
+
+                    <p class="cctv-monitor-text">
+                        Keep an eye on your property with surveillance
+                        systems that offer convenient monitoring,
+                        recording and security management.
+                    </p>
+
+                    <div class="cctv-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Remote Viewing</h5>
+                            <p>Access supported camera feeds from compatible devices.</p>
+                        </div>
+                    </div>
+
+                    <div class="cctv-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Video Recording</h5>
+                            <p>Store and review recorded footage using DVR or NVR systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="cctv-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Flexible Camera Coverage</h5>
+                            <p>Choose camera types and placements for your property.</p>
+                        </div>
+                    </div>
+
+                    <div class="cctv-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Professional Assistance</h5>
+                            <p>Get help selecting suitable surveillance equipment.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container cctv-section" id="cctv-contact">
+        <div class="cctv-cta">
+            <div class="cctv-cta-glow"></div>
+
+            <div class="row align-items-center position-relative">
+                <div class="col-lg-8">
+                    <span>SECURE YOUR WORLD WITH US</span>
+                    <h2>Looking for a Reliable CCTV Security System?</h2>
+                    <p>
+                        Let's find the right surveillance solution
+                        for your home, office or business.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="tel:+917410184170" class="cctv-cta-btn">
+                        <i class="fas fa-phone-alt"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- =============== END CCTV SECTION =============== -->
+
+
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

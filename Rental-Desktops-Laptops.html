@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Desktops & Laptops | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* ==========================================
+   RENTAL DESKTOPS & LAPTOPS
+   IRINE TECHNOLOGIES
+========================================== */
+
+.rental-tech-page {
+    --rt-cyan: #00e5ff;
+    --rt-blue: #2388ff;
+    --rt-bg: #070d18;
+    --rt-card: #101d30;
+    --rt-muted: #a2b1c5;
+    color: #f5f9ff;
+    background: var(--rt-bg);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.rental-tech-page * {
+    box-sizing: border-box;
+}
+
+.rental-tech-page a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.rt-hero {
+    position: relative;
+    min-height: 700px;
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(0, 174, 255, .15), transparent 42%),
+        linear-gradient(130deg, #070d18, #0b192b 65%, #07111f);
+}
+
+.rt-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .14;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, .15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, .15) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+.rt-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.rt-glow-a {
+    top: 10%;
+    right: 10%;
+    background: rgba(0, 229, 255, .17);
+}
+
+.rt-glow-b {
+    bottom: 0;
+    left: 5%;
+    background: rgba(35, 136, 255, .15);
+}
+
+.rt-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    color: var(--rt-cyan);
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 50px;
+    background: rgba(0, 229, 255, .07);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.rt-hero h1 {
+    margin: 27px 0 20px;
+    color: #fff;
+    font-size: clamp(38px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -2px;
+}
+
+.rt-hero h1 span {
+    display: block;
+    color: var(--rt-cyan);
+    text-shadow: 0 0 30px rgba(0, 229, 255, .25);
+}
+
+.rt-hero-text {
+    max-width: 550px;
+    color: var(--rt-muted);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.rt-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.rt-primary-btn,
+.rt-secondary-btn {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 14px 22px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .35s ease;
+}
+
+.rt-primary-btn {
+    color: #06121d;
+    background: linear-gradient(110deg, #00e5ff, #318eff);
+    box-shadow: 0 8px 28px rgba(0, 229, 255, .17);
+}
+
+.rt-primary-btn:hover {
+    color: #06121d;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 229, 255, .3);
+}
+
+.rt-secondary-btn {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .035);
+}
+
+.rt-secondary-btn:hover {
+    color: var(--rt-cyan);
+    border-color: var(--rt-cyan);
+    transform: translateY(-4px);
+}
+
+.rt-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.rt-hero-points span {
+    color: #bdcad9;
+    font-size: 10px;
+}
+
+.rt-hero-points i {
+    margin-right: 5px;
+    color: var(--rt-cyan);
+}
+
+/* 3D DEVICE SCENE */
+
+.rt-device-scene {
+    position: relative;
+    height: 490px;
+    max-width: 570px;
+    margin: auto;
+    perspective: 1000px;
+    animation: rtSceneFloat 6s ease-in-out infinite;
+}
+
+@keyframes rtSceneFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.rt-scene-orbit {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(0, 229, 255, .17);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(68deg);
+}
+
+.rt-orbit-b {
+    width: 330px;
+    height: 330px;
+    border-color: rgba(35, 136, 255, .25);
+    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(60deg);
+}
+
+/* LAPTOP */
+
+.rt-laptop {
+    position: absolute;
+    z-index: 3;
+    top: 95px;
+    left: 2%;
+    width: 315px;
+    transform: perspective(900px) rotateY(12deg) rotateX(3deg);
+    filter: drop-shadow(0 25px 22px rgba(0, 0, 0, .45));
+}
+
+.rt-laptop-screen {
+    position: relative;
+    height: 205px;
+    padding: 9px;
+    border: 5px solid #53677e;
+    border-bottom: 8px solid #283c53;
+    border-radius: 12px 12px 5px 5px;
+    background: #030a14;
+    box-shadow: 0 0 25px rgba(0, 229, 255, .15);
+}
+
+.rt-screen-camera {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8ca4b9;
+}
+
+.rt-screen-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(circle, rgba(0, 229, 255, .17), transparent 65%),
+        linear-gradient(135deg, #0b2035, #07101d);
+}
+
+.rt-screen-logo {
+    color: var(--rt-cyan);
+    font-size: 26px;
+    text-shadow: 0 0 20px var(--rt-cyan);
+    animation: rtLogoPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes rtLogoPulse {
+    to { transform: scale(1.15); }
+}
+
+.rt-screen-inner h3 {
+    margin: 8px 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 2px;
+}
+
+.rt-screen-inner h3 span {
+    color: var(--rt-cyan);
+}
+
+.rt-screen-bar {
+    width: 70px;
+    height: 2px;
+    margin: 5px auto;
+    background: var(--rt-cyan);
+    box-shadow: 0 0 10px var(--rt-cyan);
+}
+
+.rt-screen-inner p {
+    margin: 5px 0 0;
+    color: #91a9bf;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.rt-laptop-base {
+    position: relative;
+    height: 14px;
+    margin: 0 -17px;
+    border-radius: 0 0 45% 45%;
+    background: linear-gradient(180deg, #8b9bae, #26374a 65%, #111c2a);
+    box-shadow: 0 8px 10px rgba(0, 0, 0, .4);
+}
+
+.rt-keyboard {
+    position: absolute;
+    top: 2px;
+    left: 20%;
+    width: 58%;
+    height: 5px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, #24394e 0 4px, #52687c 4px 5px);
+}
+
+.rt-trackpad {
+    position: absolute;
+    top: 2px;
+    left: 43%;
+    width: 14%;
+    height: 7px;
+    border: 1px solid #71849a;
+    border-radius: 2px;
+}
+
+/* DESKTOP MONITOR */
+
+.rt-desktop {
+    position: absolute;
+    z-index: 4;
+    top: 165px;
+    right: 0;
+    width: 210px;
+    animation: rtDesktopFloat 5s ease-in-out infinite;
+}
+
+@keyframes rtDesktopFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.rt-desktop-monitor {
+    padding: 7px;
+    border: 4px solid #50647c;
+    border-radius: 9px;
+    background: #101b2b;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5), 0 0 20px rgba(0, 229, 255, .12);
+}
+
+.rt-desktop-display {
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, rgba(0, 229, 255, .18), transparent 70%),
+        #06101d;
+    text-align: center;
+}
+
+.rt-display-icon {
+    color: var(--rt-cyan);
+    font-size: 25px;
+}
+
+.rt-display-icon i {
+    text-shadow: 0 0 18px var(--rt-cyan);
+}
+
+.rt-display-line {
+    width: 55px;
+    height: 2px;
+    margin-top: 7px;
+    background: var(--rt-cyan);
+}
+
+.rt-desktop-display h4 {
+    margin: 7px 0 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 1px;
+}
+
+.rt-desktop-display h4 span {
+    color: var(--rt-cyan);
+}
+
+.rt-monitor-stand {
+    width: 28px;
+    height: 35px;
+    margin: auto;
+    background: linear-gradient(90deg, #24374c, #657b91, #23364a);
+}
+
+.rt-monitor-foot {
+    width: 85px;
+    height: 8px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(#71869b, #1b2c40);
+}
+
+.rt-desktop-cpu {
+    position: absolute;
+    right: -28px;
+    bottom: -8px;
+    width: 30px;
+    height: 88px;
+    border: 2px solid #53677d;
+    border-radius: 4px;
+    background: linear-gradient(120deg, #25384d, #091321);
+    box-shadow: 5px 10px 20px rgba(0, 0, 0, .4);
+}
+
+.rt-cpu-light {
+    width: 5px;
+    height: 5px;
+    margin: 12px auto;
+    border-radius: 50%;
+    background: var(--rt-cyan);
+    box-shadow: 0 0 10px var(--rt-cyan);
+}
+
+.rt-cpu-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.rt-cpu-slots span {
+    width: 12px;
+    height: 3px;
+    border-radius: 3px;
+    background: #71849b;
+}
+
+.rt-scene-floor {
+    position: absolute;
+    bottom: 55px;
+    left: 3%;
+    width: 95%;
+    height: 3px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, var(--rt-cyan), transparent);
+    box-shadow: 0 0 24px rgba(0, 229, 255, .5);
+}
+
+/* FLOATING LABELS */
+
+.rt-float-label {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 8px;
+    background: rgba(8, 22, 38, .92);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .3);
+    color: #edfaff;
+    font-size: 10px;
+    animation: rtLabelFloat 4s ease-in-out infinite;
+}
+
+.rt-float-label i {
+    color: var(--rt-cyan);
+    font-size: 16px;
+}
+
+.rt-label-laptop { top: 35px; left: 5%; }
+.rt-label-desktop { top: 55px; right: 0; animation-delay: .8s; }
+.rt-label-support { bottom: 70px; right: 9%; animation-delay: 1.4s; }
+
+@keyframes rtLabelFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* PARTICLES */
+
+.rt-scene-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--rt-cyan);
+    box-shadow: 0 0 12px var(--rt-cyan);
+    animation: rtParticle 4s ease-in-out infinite;
+}
+
+.rt-particle-a { top: 18%; left: 30%; }
+.rt-particle-b { top: 35%; right: 10%; animation-delay: 1s; }
+.rt-particle-c { bottom: 25%; left: 15%; animation-delay: 2s; }
+.rt-particle-d { bottom: 18%; right: 35%; animation-delay: .5s; }
+
+@keyframes rtParticle {
+    0%, 100% { opacity: .25; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-25px); }
+}
+
+/* HIGHLIGHTS */
+
+.rt-highlights {
+    padding: 27px 0;
+    border-top: 1px solid rgba(0, 229, 255, .13);
+    border-bottom: 1px solid rgba(0, 229, 255, .13);
+    background: #0c1728;
+}
+
+.rt-highlight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #d8e6f4;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.rt-highlight i {
+    color: var(--rt-cyan);
+    font-size: 21px;
+}
+
+/* SECTION HEADING */
+
+.rt-heading {
+    max-width: 720px;
+    margin: 0 auto 52px;
+    text-align: center;
+}
+
+.rt-heading > span,
+.rt-subtitle {
+    color: var(--rt-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.rt-heading h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(27px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rt-heading h2 strong,
+.rt-usecase-content h2 strong {
+    color: var(--rt-cyan);
+}
+
+.rt-heading p {
+    color: var(--rt-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RENTAL CARDS */
+
+.rt-solutions {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #070d18, #0a1525);
+}
+
+.rt-solution-card {
+    position: relative;
+    height: 100%;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #122238, #0b1626);
+    transition: .4s ease;
+}
+
+.rt-solution-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rt-cyan), transparent);
+    transition: .6s;
+}
+
+.rt-solution-card:hover::before {
+    left: 100%;
+}
+
+.rt-solution-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(0, 229, 255, .55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .32), 0 0 25px rgba(0, 229, 255, .06);
+}
+
+.rt-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.rt-card-top > span {
+    color: rgba(0, 229, 255, .3);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.rt-solution-icon {
+    display: grid;
+    place-items: center;
+    width: 57px;
+    height: 57px;
+    border: 1px solid rgba(0, 229, 255, .25);
+    border-radius: 12px;
+    background: rgba(0, 229, 255, .08);
+    color: var(--rt-cyan);
+    font-size: 23px;
+    transition: .4s;
+}
+
+.rt-solution-card:hover .rt-solution-icon {
+    color: #06121d;
+    background: var(--rt-cyan);
+    transform: rotateY(180deg);
+}
+
+.rt-solution-card h4 {
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.rt-solution-card p {
+    min-height: 67px;
+    color: #9eafc4;
+    font-size: 11px;
+    line-height: 1.85;
+}
+
+.rt-solution-card ul {
+    margin: 17px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rt-solution-card ul li {
+    position: relative;
+    margin: 9px 0;
+    padding-left: 19px;
+    color: #b8c8da;
+    font-size: 10px;
+}
+
+.rt-solution-card ul li::before {
+    content: "\f00c";
+    position: absolute;
+    left: 0;
+    color: var(--rt-cyan);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+.rt-solution-card > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, .09);
+    color: var(--rt-cyan);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rt-solution-card > a i {
+    transition: .3s;
+}
+
+.rt-solution-card > a:hover i {
+    transform: translateX(6px);
+}
+
+/* USE CASES */
+
+.rt-usecases {
+    padding: 100px 0;
+    background: #0c1728;
+    border-top: 1px solid rgba(0, 229, 255, .08);
+    border-bottom: 1px solid rgba(0, 229, 255, .08);
+}
+
+.rt-usecase-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 400px;
+}
+
+.rt-usecase-circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px dashed rgba(0, 229, 255, .35);
+    border-radius: 50%;
+    animation: rtCircleRotate 22s linear infinite;
+}
+
+@keyframes rtCircleRotate {
+    to { transform: rotate(360deg); }
+}
+
+.rt-usecase-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    border: 2px solid var(--rt-cyan);
+    border-radius: 28px;
+    background: linear-gradient(145deg, #12334a, #091323);
+    color: var(--rt-cyan);
+    box-shadow: 0 0 40px rgba(0, 229, 255, .2);
+    transform: rotate(45deg);
+}
+
+.rt-usecase-center i,
+.rt-usecase-center span {
+    transform: rotate(-45deg);
+}
+
+.rt-usecase-center i {
+    font-size: 35px;
+}
+
+.rt-usecase-center span {
+    margin-top: 22px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.rt-usecase-device {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid rgba(0, 229, 255, .45);
+    border-radius: 14px;
+    background: #12263b;
+    color: var(--rt-cyan);
+    font-size: 22px;
+    box-shadow: 0 0 22px rgba(0, 229, 255, .1);
+    animation: rtDevicePulse 3s infinite alternate;
+}
+
+@keyframes rtDevicePulse {
+    to { box-shadow: 0 0 28px rgba(0, 229, 255, .3); }
+}
+
+.rt-device-one { top: 25px; left: 50%; }
+.rt-device-two { right: 5%; top: 48%; }
+.rt-device-three { bottom: 25px; left: 50%; }
+
+.rt-usecase-content h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rt-usecase-content > p {
+    color: var(--rt-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.rt-usecase-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.rt-usecase-list > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .025);
+    transition: .3s;
+}
+
+.rt-usecase-list > div:hover {
+    border-color: rgba(0, 229, 255, .4);
+    transform: translateX(5px);
+}
+
+.rt-usecase-list i {
+    color: var(--rt-cyan);
+    font-size: 21px;
+}
+
+.rt-usecase-list b {
+    display: block;
+    color: #edf7ff;
+    font-size: 11px;
+}
+
+.rt-usecase-list small {
+    display: block;
+    margin-top: 4px;
+    color: #8fa2b9;
+    font-size: 9px;
+}
+
+/* PROCESS */
+
+.rt-process {
+    padding: 100px 0;
+    background: #070d18;
+}
+
+.rt-process-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 12px;
+    background: #0e1b2d;
+    transition: .35s;
+}
+
+.rt-process-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--rt-cyan);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+}
+
+.rt-step {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: rgba(0, 229, 255, .25);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.rt-process-card > i {
+    display: grid;
+    place-items: center;
+    width: 63px;
+    height: 63px;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .07);
+    color: var(--rt-cyan);
+    font-size: 23px;
+}
+
+.rt-process-card h5 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rt-process-card p {
+    margin: 10px 0 0;
+    color: #9eafc4;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.rt-cta-section {
+    padding: 20px 0 100px;
+    background: #070d18;
+}
+
+.rt-cta-box {
+    position: relative;
+    padding: 55px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 18px;
+    background: linear-gradient(120deg, #10283e, #0b1728 70%);
+}
+
+.rt-cta-glow {
+    position: absolute;
+    top: -150px;
+    right: -80px;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .12);
+    filter: blur(75px);
+}
+
+.rt-cta-box > .row > div > span {
+    color: var(--rt-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rt-cta-box h2 {
+    max-width: 650px;
+    margin: 13px 0;
+    color: #fff;
+    font-size: clamp(25px, 3.3vw, 38px);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.rt-cta-box h2 strong {
+    color: var(--rt-cyan);
+}
+
+.rt-cta-box p {
+    color: #a8bad0;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.rt-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 23px;
+    border-radius: 7px;
+    color: #06121d;
+    background: linear-gradient(110deg, #00e5ff, #368bff);
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.rt-cta-btn:hover {
+    color: #06121d;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 229, 255, .25);
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .rt-hero {
+        padding: 80px 0;
+    }
+
+    .rt-device-scene {
+        margin-top: 30px;
+    }
+
+    .rt-usecase-content {
+        text-align: center;
+    }
+
+    .rt-usecase-visual {
+        min-height: 350px;
+    }
+
+    .rt-cta-box {
+        padding: 40px;
+    }
+
+    .rt-cta-box .text-lg-end {
+        margin-top: 20px;
+        text-align: left !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575px) {
+    .rt-hero {
+        padding: 100px 0 45px;
+    }
+
+    .rt-hero h1 {
+        font-size: 38px;
+        letter-spacing: -1.2px;
+    }
+
+    .rt-hero-text {
+        font-size: 11px;
+    }
+
+    .rt-hero-points {
+        gap: 10px;
+    }
+
+    .rt-hero-points span {
+        font-size: 9px;
+    }
+
+    .rt-device-scene {
+        height: 370px;
+        transform: scale(.78);
+        transform-origin: top center;
+        margin-bottom: -65px;
+    }
+
+    .rt-laptop {
+        left: -3%;
+        width: 275px;
+    }
+
+    .rt-laptop-screen {
+        height: 180px;
+    }
+
+    .rt-desktop {
+        right: -5%;
+        top: 175px;
+        transform: scale(.85);
+        transform-origin: top right;
+    }
+
+    .rt-scene-orbit {
+        width: 330px;
+        height: 330px;
+    }
+
+    .rt-orbit-b {
+        width: 270px;
+        height: 270px;
+    }
+
+    .rt-float-label {
+        padding: 8px 10px;
+        font-size: 8px;
+    }
+
+    .rt-label-laptop { left: -3%; }
+    .rt-label-desktop { right: -4%; }
+    .rt-label-support { right: -5%; }
+
+    .rt-highlight {
+        justify-content: flex-start;
+        font-size: 9px;
+    }
+
+    .rt-highlight i {
+        font-size: 18px;
+    }
+
+    .rt-solutions,
+    .rt-usecases,
+    .rt-process {
+        padding: 70px 0;
+    }
+
+    .rt-heading {
+        margin-bottom: 35px;
+    }
+
+    .rt-solution-card {
+        padding: 23px;
+    }
+
+    .rt-solution-card p {
+        min-height: auto;
+    }
+
+    .rt-usecase-visual {
+        min-height: 300px;
+    }
+
+    .rt-usecase-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .rt-usecase-center {
+        width: 120px;
+        height: 120px;
+    }
+
+    .rt-usecase-center i {
+        font-size: 29px;
+    }
+
+    .rt-usecase-list {
+        grid-template-columns: 1fr;
+    }
+
+    .rt-process-card {
+        padding: 25px 12px;
+    }
+
+    .rt-process-card h5 {
+        font-size: 12px;
+    }
+
+    .rt-process-card p {
+        font-size: 9px;
+    }
+
+    .rt-cta-section {
+        padding-bottom: 65px;
+    }
+
+    .rt-cta-box {
+        padding: 30px 22px;
+    }
+
+    .rt-cta-box h2 {
+        font-size: 26px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .rental-tech-page *,
+    .rental-tech-page *::before,
+    .rental-tech-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+<!-- ================= RENTAL DESKTOPS & LAPTOPS START ================= -->
+
+<section class="rental-tech-page">
+
+    <!-- HERO -->
+    <div class="rt-hero">
+        <div class="rt-grid"></div>
+        <div class="rt-glow rt-glow-a"></div>
+        <div class="rt-glow rt-glow-b"></div>
+
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <span class="rt-tag">
+                        <i class="fas fa-laptop"></i>
+                        FLEXIBLE IT RENTAL SOLUTIONS
+                    </span>
+
+                    <h1>
+                        Rent Smart.
+                        <span>Work Better.</span>
+                        Stay Productive.
+                    </h1>
+
+                    <p class="rt-hero-text">
+                        Get desktops and laptops on rent for your business,
+                        office, projects, training sessions and temporary
+                        requirements. Choose flexible rental solutions
+                        without investing in new equipment.
+                    </p>
+
+                    <div class="rt-hero-actions">
+                        <a href="#rt-solutions" class="rt-primary-btn">
+                            Explore Rental Solutions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="tel:+917410184170" class="rt-secondary-btn">
+                            <i class="fas fa-phone-alt"></i>
+                            Contact Us
+                        </a>
+                    </div>
+
+                    <div class="rt-hero-points">
+                        <span><i class="fas fa-check-circle"></i> Flexible Rental Periods</span>
+                        <span><i class="fas fa-check-circle"></i> Business-Ready Devices</span>
+                        <span><i class="fas fa-check-circle"></i> Technical Assistance</span>
+                    </div>
+                </div>
+
+                <!-- 3D DEVICE SHOWCASE -->
+                <div class="col-lg-6">
+                    <div class="rt-device-scene">
+
+                        <div class="rt-scene-orbit rt-orbit-a"></div>
+                        <div class="rt-scene-orbit rt-orbit-b"></div>
+
+                        <!-- Floating labels -->
+                        <div class="rt-float-label rt-label-laptop">
+                            <i class="fas fa-laptop"></i>
+                            <span>Laptop Rental</span>
+                        </div>
+
+                        <div class="rt-float-label rt-label-desktop">
+                            <i class="fas fa-desktop"></i>
+                            <span>Desktop Rental</span>
+                        </div>
+
+                        <div class="rt-float-label rt-label-support">
+                            <i class="fas fa-headset"></i>
+                            <span>IT Support</span>
+                        </div>
+
+                        <!-- Laptop -->
+                        <div class="rt-laptop">
+                            <div class="rt-laptop-screen">
+                                <div class="rt-screen-camera"></div>
+                                <div class="rt-screen-inner">
+                                    <div class="rt-screen-logo">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <h3>POWER YOUR<br><span>WORKSPACE</span></h3>
+                                    <div class="rt-screen-bar"></div>
+                                    <p>RENT • CONNECT • WORK</p>
+                                </div>
+                            </div>
+                            <div class="rt-laptop-base">
+                                <div class="rt-keyboard"></div>
+                                <div class="rt-trackpad"></div>
+                            </div>
+                        </div>
+
+                        <!-- Desktop Monitor -->
+                        <div class="rt-desktop">
+                            <div class="rt-desktop-monitor">
+                                <div class="rt-desktop-display">
+                                    <div class="rt-display-icon">
+                                        <i class="fas fa-desktop"></i>
+                                    </div>
+                                    <h4>READY TO<br><span>PERFORM</span></h4>
+                                    <div class="rt-display-line"></div>
+                                </div>
+                            </div>
+                            <div class="rt-monitor-stand"></div>
+                            <div class="rt-monitor-foot"></div>
+                            <div class="rt-desktop-cpu">
+                                <div class="rt-cpu-light"></div>
+                                <div class="rt-cpu-slots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rt-scene-floor"></div>
+
+                        <div class="rt-scene-particle rt-particle-a"></div>
+                        <div class="rt-scene-particle rt-particle-b"></div>
+                        <div class="rt-scene-particle rt-particle-c"></div>
+                        <div class="rt-scene-particle rt-particle-d"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <div class="rt-highlights">
+        <div class="container">
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-highlight">
+                        <i class="fas fa-laptop"></i>
+                        <span>Laptops on Rent</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-highlight">
+                        <i class="fas fa-desktop"></i>
+                        <span>Desktops on Rent</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-highlight">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Flexible Durations</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-highlight">
+                        <i class="fas fa-tools"></i>
+                        <span>Technical Support</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- RENTAL SOLUTIONS -->
+    <div class="rt-solutions" id="rt-solutions">
+        <div class="container">
+
+            <div class="rt-heading">
+                <span>OUR RENTAL SOLUTIONS</span>
+                <h2>Technology Rentals For <strong>Every Business Need</strong></h2>
+                <p>Choose the right devices and configurations for your work requirements.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <span>01</span>
+                        </div>
+                        <h4>Laptop Rental</h4>
+                        <p>Business and professional laptops for employees, temporary teams, projects and everyday office operations.</p>
+                        <ul>
+                            <li>Business laptops</li>
+                            <li>Professional configurations</li>
+                            <li>Office-ready setup</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <span>02</span>
+                        </div>
+                        <h4>Desktop Rental</h4>
+                        <p>Desktop computer systems for offices, workstations, business operations and temporary infrastructure needs.</p>
+                        <ul>
+                            <li>Desktop computer systems</li>
+                            <li>Monitor and accessories</li>
+                            <li>Workstation configurations</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <span>03</span>
+                        </div>
+                        <h4>Bulk Device Rental</h4>
+                        <p>Multiple desktop and laptop devices for corporate teams, institutions, training centres and business projects.</p>
+                        <ul>
+                            <li>Multiple device requirements</li>
+                            <li>Centralized coordination</li>
+                            <li>Deployment planning</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <span>04</span>
+                        </div>
+                        <h4>Short-Term Rentals</h4>
+                        <p>Device rental options for temporary assignments, events, workshops, examinations and short-duration projects.</p>
+                        <ul>
+                            <li>Temporary requirements</li>
+                            <li>Project-based usage</li>
+                            <li>Flexible rental period</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <span>05</span>
+                        </div>
+                        <h4>Corporate IT Rentals</h4>
+                        <p>Scalable IT equipment rental support for offices, growing businesses and corporate infrastructure requirements.</p>
+                        <ul>
+                            <li>Office device deployment</li>
+                            <li>Team-wise requirements</li>
+                            <li>Business IT coordination</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="rt-solution-card">
+                        <div class="rt-card-top">
+                            <div class="rt-solution-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <span>06</span>
+                        </div>
+                        <h4>Rental IT Support</h4>
+                        <p>Technical assistance for device setup, configuration and troubleshooting during the agreed rental period.</p>
+                        <ul>
+                            <li>Initial device configuration</li>
+                            <li>Technical assistance</li>
+                            <li>Device coordination</li>
+                        </ul>
+                        <a href="Contact.html">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- USE CASES -->
+    <div class="rt-usecases">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-5">
+                    <div class="rt-usecase-visual">
+                        <div class="rt-usecase-circle"></div>
+
+                        <div class="rt-usecase-device rt-device-one">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+
+                        <div class="rt-usecase-device rt-device-two">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+
+                        <div class="rt-usecase-device rt-device-three">
+                            <i class="fas fa-server"></i>
+                        </div>
+
+                        <div class="rt-usecase-center">
+                            <i class="fas fa-network-wired"></i>
+                            <span>BUSINESS<br>READY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="rt-usecase-content">
+                        <span class="rt-subtitle">FLEXIBLE FOR DIFFERENT INDUSTRIES</span>
+                        <h2>One Rental Partner.<br><strong>Multiple Possibilities.</strong></h2>
+
+                        <p>
+                            Whether you are expanding your team, setting up
+                            a temporary workspace or managing a project,
+                            rental devices can help meet your IT requirements.
+                        </p>
+
+                        <div class="rt-usecase-list">
+
+                            <div>
+                                <i class="fas fa-building"></i>
+                                <span>
+                                    <b>Corporate Offices</b>
+                                    <small>Devices for employees and office teams</small>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>
+                                    <b>Training Institutes</b>
+                                    <small>Computer systems for training and learning</small>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-calendar-check"></i>
+                                <span>
+                                    <b>Events & Projects</b>
+                                    <small>Temporary devices for planned activities</small>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-chart-line"></i>
+                                <span>
+                                    <b>Growing Businesses</b>
+                                    <small>Additional devices as teams expand</small>
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- RENTAL PROCESS -->
+    <div class="rt-process">
+        <div class="container">
+
+            <div class="rt-heading">
+                <span>HOW IT WORKS</span>
+                <h2>Get Your Devices In <strong>Four Simple Steps</strong></h2>
+                <p>From requirement discussion to device deployment.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-process-card">
+                        <div class="rt-step">01</div>
+                        <i class="fas fa-clipboard-list"></i>
+                        <h5>Share Requirements</h5>
+                        <p>Tell us your device quantity, specifications and rental duration.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-process-card">
+                        <div class="rt-step">02</div>
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h5>Get A Proposal</h5>
+                        <p>Discuss suitable devices, availability and rental terms.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-process-card">
+                        <div class="rt-step">03</div>
+                        <i class="fas fa-laptop-house"></i>
+                        <h5>Device Setup</h5>
+                        <p>Devices are prepared and configured as agreed.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="rt-process-card">
+                        <div class="rt-step">04</div>
+                        <i class="fas fa-handshake"></i>
+                        <h5>Deployment</h5>
+                        <p>Device handover and rental coordination.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="rt-cta-section">
+        <div class="container">
+            <div class="rt-cta-box">
+                <div class="rt-cta-glow"></div>
+
+                <div class="row align-items-center position-relative">
+                    <div class="col-lg-8">
+                        <span>NEED COMPUTERS ON RENT?</span>
+                        <h2>Get The Right Devices.<br><strong>Without The Heavy Investment.</strong></h2>
+                        <p>
+                            Contact IRINE TECHNOLOGIES to discuss your
+                            desktop and laptop rental requirements.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="tel:+917410184170" class="rt-cta-btn">
+                            <i class="fas fa-phone-alt"></i>
+                            Talk To Our Team
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- ================= RENTAL DESKTOPS & LAPTOPS END ================= -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+
+    <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

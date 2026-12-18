@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Development | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* =====================================================
+   APP DEVELOPMENT - IRINE TECHNOLOGIES
+===================================================== */
+
+.ad-page {
+    --ad-bg: #070d19;
+    --ad-card: #122139;
+    --ad-cyan: #00e5ff;
+    --ad-blue: #4977ff;
+    --ad-white: #f4f8ff;
+    --ad-muted: #a6b5ca;
+
+    background: var(--ad-bg);
+    color: var(--ad-white);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.ad-page * {
+    box-sizing: border-box;
+}
+
+.ad-page a {
+    text-decoration: none;
+}
+
+
+/* HERO */
+
+.ad-hero {
+    position: relative;
+    min-height: 700px;
+    padding: 100px 0 80px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(0, 135, 255, .16), transparent 43%),
+        linear-gradient(130deg, #070d19, #0a1425);
+}
+
+.ad-grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .15;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, .12) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to right, transparent, black);
+    pointer-events: none;
+}
+
+.ad-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.ad-glow-one {
+    top: -160px;
+    right: 15%;
+    background: rgba(0, 229, 255, .1);
+}
+
+.ad-glow-two {
+    bottom: -190px;
+    left: 10%;
+    background: rgba(80, 90, 255, .12);
+}
+
+.ad-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ad-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 50px;
+    background: rgba(0, 229, 255, .07);
+    color: var(--ad-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ad-hero h1 {
+    font-size: clamp(37px, 5vw, 61px);
+    line-height: 1.17;
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    margin: 27px 0 20px;
+}
+
+.ad-hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #00e5ff, #5681ff, #a16eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ad-hero-content > p {
+    max-width: 540px;
+    color: var(--ad-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.ad-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.ad-btn-primary,
+.ad-btn-outline {
+    min-height: 53px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.ad-btn-primary {
+    color: #06111f;
+    background: linear-gradient(110deg, #00e5ff, #6b85ff);
+    box-shadow: 0 8px 28px rgba(0, 229, 255, .2);
+}
+
+.ad-btn-primary:hover {
+    color: #06111f;
+    transform: translateY(-5px);
+    box-shadow: 0 13px 35px rgba(0, 229, 255, .35);
+}
+
+.ad-btn-outline {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .04);
+}
+
+.ad-btn-outline:hover {
+    color: var(--ad-cyan);
+    border-color: var(--ad-cyan);
+    transform: translateY(-4px);
+}
+
+.ad-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 30px;
+    color: #b1bfd2;
+    font-size: 11px;
+}
+
+.ad-trust i {
+    color: var(--ad-cyan);
+    margin-right: 5px;
+}
+
+
+/* 3D PHONE */
+
+.ad-visual {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+}
+
+.ad-orbit {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border: 1px solid rgba(0, 229, 255, .16);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.ad-orbit-one {
+    animation: adOrbit 18s linear infinite;
+}
+
+.ad-orbit-two {
+    width: 350px;
+    height: 350px;
+    border-color: rgba(90, 115, 255, .25);
+    animation: adOrbit 14s linear infinite reverse;
+}
+
+.ad-phone-scene {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.ad-phone {
+    width: 245px;
+    height: 465px;
+    position: relative;
+    transform: rotateY(-15deg) rotateX(5deg);
+    animation: adPhoneFloat 5s ease-in-out infinite;
+    filter: drop-shadow(0 30px 35px rgba(0, 0, 0, .4));
+}
+
+.ad-phone-frame {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 7px;
+    border: 3px solid #52647d;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #253a54, #101d31);
+    box-shadow:
+        inset 0 0 15px rgba(255, 255, 255, .1),
+        0 0 40px rgba(0, 229, 255, .15);
+}
+
+.ad-phone-notch {
+    position: absolute;
+    z-index: 5;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 17px;
+    border-radius: 0 0 12px 12px;
+    background: #07101d;
+}
+
+.ad-phone-notch span {
+    position: absolute;
+    width: 28px;
+    height: 3px;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    background: #33435a;
+}
+
+.ad-phone-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 27px 12px 12px;
+    border-radius: 25px;
+    background: linear-gradient(180deg, #f2f7ff, #dce9fa);
+    color: #13213a;
+}
+
+.ad-phone-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.ad-phone-status div {
+    display: flex;
+    gap: 5px;
+}
+
+.ad-app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.ad-app-header small {
+    color: #71839d;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ad-app-header h3 {
+    color: #152844;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 4px 0 0;
+}
+
+.ad-profile {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d9f5, #557bff);
+    color: white;
+    font-size: 12px;
+}
+
+.ad-app-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 135px;
+    padding: 16px 13px;
+    margin-top: 19px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(125deg, #087eae, #465cf1);
+    box-shadow: 0 9px 20px rgba(54, 103, 221, .22);
+}
+
+.ad-app-banner small {
+    font-size: 7px;
+    letter-spacing: 1px;
+    opacity: .85;
+}
+
+.ad-app-banner h4 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.ad-app-banner > span {
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.ad-banner-rocket {
+    position: absolute;
+    right: 12px;
+    bottom: 15px;
+    font-size: 48px;
+    color: rgba(255, 255, 255, .25);
+    transform: rotate(-25deg);
+}
+
+.ad-app-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 12px;
+}
+
+.ad-app-title strong {
+    font-size: 10px;
+    color: #152844;
+}
+
+.ad-app-title span {
+    color: #4771e8;
+    font-size: 8px;
+}
+
+.ad-app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.ad-app-grid > div {
+    min-height: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(28, 57, 99, .07);
+}
+
+.ad-app-grid i {
+    color: #4777ef;
+    font-size: 17px;
+}
+
+.ad-app-grid small {
+    color: #566981;
+    font-size: 6px;
+    font-weight: 600;
+}
+
+.ad-app-bottom {
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 0 5px;
+    margin-top: 15px;
+    border-top: 1px solid #d1deef;
+    color: #6e8099;
+    font-size: 12px;
+}
+
+.ad-app-bottom i:first-child {
+    color: #3975ec;
+}
+
+.ad-phone-side {
+    position: absolute;
+    top: 80px;
+    right: -5px;
+    width: 5px;
+    height: 65px;
+    border-radius: 0 4px 4px 0;
+    background: #7186a0;
+}
+
+
+/* FLOATING ICONS */
+
+.ad-float-icon {
+    position: absolute;
+    z-index: 5;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1b304b, #0b1729);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+    font-size: 25px;
+    animation: adFloat 4s ease-in-out infinite;
+}
+
+.ad-icon-android {
+    top: 30px;
+    left: 5%;
+    color: #73dc70;
+}
+
+.ad-icon-apple {
+    top: 60px;
+    right: 4%;
+    color: white;
+    animation-delay: .8s;
+}
+
+.ad-icon-flutter {
+    bottom: 40px;
+    left: 4%;
+    color: #55d4ff;
+    animation-delay: 1.3s;
+}
+
+.ad-icon-code {
+    bottom: 45px;
+    right: 5%;
+    color: var(--ad-cyan);
+    animation-delay: 1.8s;
+}
+
+.ad-float-card {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 229, 255, .25);
+    border-radius: 10px;
+    background: rgba(13, 28, 47, .96);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    animation: adFloat 5s ease-in-out infinite;
+}
+
+.ad-float-card > i {
+    color: var(--ad-cyan);
+    font-size: 19px;
+}
+
+.ad-float-card small,
+.ad-float-card strong {
+    display: block;
+}
+
+.ad-float-card small {
+    color: #95a8c1;
+    font-size: 8px;
+}
+
+.ad-float-card strong {
+    color: white;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.ad-card-left {
+    left: -2%;
+    top: 43%;
+}
+
+.ad-card-right {
+    right: -2%;
+    bottom: 23%;
+    animation-delay: 1s;
+}
+
+
+/* HIGHLIGHTS */
+
+.ad-highlights {
+    position: relative;
+    z-index: 4;
+    padding: 0 0 55px;
+}
+
+.ad-highlight {
+    min-height: 90px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(0, 229, 255, .14);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #142239, #0c1628);
+    transition: .35s;
+}
+
+.ad-highlight:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0, 229, 255, .6);
+    box-shadow: 0 12px 30px rgba(0, 229, 255, .08);
+}
+
+.ad-highlight > i {
+    width: 43px;
+    min-width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(0, 229, 255, .1);
+    color: var(--ad-cyan);
+    font-size: 19px;
+}
+
+.ad-highlight h5 {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.ad-highlight p {
+    color: var(--ad-muted);
+    font-size: 9px;
+    margin: 0;
+}
+
+
+/* COMMON HEADING */
+
+.ad-heading {
+    max-width: 720px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.ad-heading > span,
+.ad-small-tag {
+    color: var(--ad-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ad-heading h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 14px 0;
+}
+
+.ad-heading h2 b {
+    color: var(--ad-cyan);
+}
+
+.ad-heading p {
+    color: var(--ad-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* SERVICES */
+
+.ad-services {
+    padding: 95px 0;
+    background:
+        radial-gradient(ellipse at 90% 10%, rgba(0, 119, 255, .08), transparent 35%),
+        #080f1d;
+}
+
+.ad-service-card {
+    position: relative;
+    height: 100%;
+    min-height: 280px;
+    overflow: hidden;
+    padding: 28px 25px;
+    border: 1px solid rgba(135, 175, 230, .13);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #14233a, #0b1527);
+    transition: .4s ease;
+}
+
+.ad-service-card::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .1);
+    filter: blur(25px);
+    transition: .4s;
+}
+
+.ad-service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 229, 255, .55);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .35), 0 0 25px rgba(0, 229, 255, .07);
+}
+
+.ad-service-card:hover::before {
+    transform: scale(1.7);
+}
+
+.ad-service-icon {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(0, 229, 255, .25);
+    border-radius: 14px;
+    background: rgba(0, 229, 255, .1);
+    color: var(--ad-cyan);
+    font-size: 23px;
+    transition: .4s;
+}
+
+.ad-service-card:hover .ad-service-icon {
+    transform: rotateY(180deg);
+    box-shadow: 0 0 25px rgba(0, 229, 255, .2);
+}
+
+.ad-number {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: rgba(255, 255, 255, .1);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.ad-service-card h4 {
+    position: relative;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 23px 0 12px;
+}
+
+.ad-service-card p {
+    position: relative;
+    color: var(--ad-muted);
+    font-size: 11px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.ad-service-card a {
+    position: relative;
+    color: var(--ad-cyan);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ad-service-card a i {
+    margin-left: 7px;
+    transition: .3s;
+}
+
+.ad-service-card a:hover i {
+    transform: translateX(5px);
+}
+
+
+/* TECHNOLOGY STACK */
+
+.ad-tech-section {
+    padding: 95px 0;
+    background: linear-gradient(140deg, #0b1526, #0a1120);
+}
+
+.ad-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.ad-tech-item {
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14233a, #0c1729);
+    transition: .4s;
+}
+
+.ad-tech-item:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: var(--ad-cyan);
+    box-shadow: 0 15px 30px rgba(0, 229, 255, .1);
+}
+
+.ad-tech-item i {
+    font-size: 36px;
+    transition: .35s;
+}
+
+.ad-tech-item:hover i {
+    transform: scale(1.2) rotateY(180deg);
+}
+
+.ad-tech-item span {
+    color: #dce8f8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ad-android {
+    color: #73dc70;
+}
+
+.ad-apple {
+    color: #fff;
+}
+
+.ad-flutter {
+    color: #55d4ff;
+}
+
+.ad-react {
+    color: #61dafb;
+}
+
+.ad-java {
+    color: #f59b57;
+}
+
+.ad-kotlin {
+    color: #a88aff;
+}
+
+.ad-database {
+    color: #49b9e9;
+}
+
+.ad-cloud {
+    color: #69b9ff;
+}
+
+
+/* WHY CHOOSE US */
+
+.ad-why-section {
+    padding: 100px 0;
+    background: #080f1d;
+}
+
+.ad-why-visual {
+    min-height: 430px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.ad-why-glow {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: rgba(0, 180, 255, .15);
+    filter: blur(75px);
+}
+
+.ad-why-phone {
+    position: relative;
+    z-index: 2;
+    width: 230px;
+    height: 365px;
+    padding: 7px;
+    border: 3px solid #586c88;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #253a54, #101d31);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+    transform: rotateY(-12deg) rotateX(5deg);
+    animation: adPhoneFloat 5s ease-in-out infinite;
+}
+
+.ad-why-notch {
+    position: absolute;
+    z-index: 4;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75px;
+    height: 15px;
+    border-radius: 0 0 10px 10px;
+    background: #07101d;
+}
+
+.ad-why-screen {
+    height: 100%;
+    padding: 38px 15px 15px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(160deg, #e9f6ff, #dce5ff);
+    color: #152844;
+}
+
+.ad-why-logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: white;
+    font-size: 25px;
+    background: linear-gradient(135deg, #00c9e9, #5266ef);
+    box-shadow: 0 10px 22px rgba(64, 109, 226, .25);
+}
+
+.ad-why-screen h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.ad-why-screen p {
+    color: #71839d;
+    font-size: 9px;
+}
+
+.ad-why-line {
+    width: 85%;
+    height: 7px;
+    margin: 15px auto 8px;
+    border-radius: 10px;
+    background: #bdcce2;
+}
+
+.ad-why-line.short {
+    width: 55%;
+    margin-top: 0;
+}
+
+.ad-why-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.ad-why-boxes div {
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: white;
+    color: #4878ed;
+    box-shadow: 0 5px 12px rgba(28, 57, 99, .08);
+}
+
+.ad-why-button {
+    margin-top: 19px;
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #08c7e8, #5868ee);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ad-why-badge {
+    position: absolute;
+    right: 4%;
+    bottom: 35px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 10px;
+    background: #14253d;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .3);
+}
+
+.ad-why-badge i {
+    color: var(--ad-cyan);
+    font-size: 18px;
+}
+
+.ad-why-content h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 16px 0;
+}
+
+.ad-why-content h2 span {
+    display: block;
+    color: var(--ad-cyan);
+}
+
+.ad-why-content > p {
+    color: var(--ad-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.ad-why-list {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.ad-why-list div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dce8f8;
+    font-size: 11px;
+}
+
+.ad-why-list i {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .12);
+    color: var(--ad-cyan);
+    font-size: 10px;
+}
+
+
+/* PROCESS */
+
+.ad-process-section {
+    padding: 95px 0;
+    background: linear-gradient(145deg, #0b1526, #080f1d);
+}
+
+.ad-process-card {
+    height: 100%;
+    min-height: 230px;
+    position: relative;
+    text-align: center;
+    padding: 30px 18px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14233a, #0c1628);
+    transition: .35s;
+}
+
+.ad-process-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ad-cyan);
+    box-shadow: 0 15px 35px rgba(0, 229, 255, .08);
+}
+
+.ad-process-no {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: rgba(255, 255, 255, .13);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.ad-process-card > i {
+    color: var(--ad-cyan);
+    font-size: 31px;
+    margin: 18px 0;
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, .3));
+}
+
+.ad-process-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ad-process-card p {
+    color: var(--ad-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+
+/* CTA */
+
+.ad-cta-section {
+    padding: 40px 0 100px;
+    background: #080f1d;
+}
+
+.ad-cta-box {
+    min-height: 315px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    border: 1px solid rgba(0, 229, 255, .27);
+    border-radius: 20px;
+    background: linear-gradient(110deg, #102a47, #111c37 60%, #18224a);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
+}
+
+.ad-cta-ring {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 6%;
+    top: -140px;
+    border: 1px solid rgba(0, 229, 255, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(0, 229, 255, .025),
+                0 0 0 70px rgba(0, 229, 255, .02);
+}
+
+.ad-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.ad-cta-content > span {
+    color: var(--ad-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ad-cta-content h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 14px 0;
+}
+
+.ad-cta-content p {
+    color: #b1c2d9;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+.ad-cta-icon {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    font-size: 145px;
+    color: rgba(0, 229, 255, .15);
+    filter: drop-shadow(0 0 25px rgba(0, 229, 255, .2));
+    animation: adFloat 5s ease-in-out infinite;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes adFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -15px;
+    }
+}
+
+@keyframes adPhoneFloat {
+    0%, 100% {
+        transform: rotateY(-15deg) rotateX(5deg) translateY(0);
+    }
+    50% {
+        transform: rotateY(-7deg) rotateX(2deg) translateY(-13px);
+    }
+}
+
+@keyframes adOrbit {
+    from {
+        transform: rotateX(65deg) rotate(0);
+    }
+    to {
+        transform: rotateX(65deg) rotate(360deg);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .ad-hero {
+        padding: 75px 0 60px;
+    }
+
+    .ad-hero-content {
+        text-align: center;
+    }
+
+    .ad-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ad-hero-buttons,
+    .ad-trust {
+        justify-content: center;
+    }
+
+    .ad-visual {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .ad-why-content {
+        text-align: center;
+    }
+
+    .ad-why-content > p {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .ad-why-list {
+        max-width: 380px;
+        margin: 25px auto 30px;
+        text-align: left;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .ad-hero {
+        padding: 60px 0 45px;
+    }
+
+    .ad-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .ad-hero-content > p {
+        font-size: 12px;
+    }
+
+    .ad-visual {
+        min-height: 510px;
+    }
+
+    .ad-orbit {
+        width: 350px;
+        height: 350px;
+    }
+
+    .ad-orbit-two {
+        width: 285px;
+        height: 285px;
+    }
+
+    .ad-float-card {
+        padding: 9px;
+    }
+
+    .ad-card-left {
+        left: 0;
+    }
+
+    .ad-card-right {
+        right: 0;
+    }
+
+    .ad-services,
+    .ad-tech-section,
+    .ad-why-section,
+    .ad-process-section {
+        padding: 70px 0;
+    }
+
+    .ad-heading {
+        margin-bottom: 35px;
+    }
+
+    .ad-service-card {
+        padding: 23px 20px;
+        min-height: 275px;
+    }
+
+    .ad-why-visual {
+        min-height: 380px;
+    }
+
+    .ad-cta-box {
+        padding: 40px 25px;
+    }
+
+    .ad-cta-icon {
+        right: -5%;
+        opacity: .45;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ad-hero h1 {
+        font-size: 33px;
+    }
+
+    .ad-tag {
+        font-size: 8px;
+    }
+
+    .ad-btn-primary,
+    .ad-btn-outline {
+        min-height: 46px;
+        padding: 0 14px;
+        font-size: 10px;
+    }
+
+    .ad-trust {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .ad-visual {
+        min-height: 450px;
+    }
+
+    .ad-phone {
+        width: 215px;
+        height: 420px;
+    }
+
+    .ad-app-banner {
+        min-height: 120px;
+    }
+
+    .ad-app-grid > div {
+        min-height: 55px;
+    }
+
+    .ad-orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .ad-orbit-two {
+        width: 240px;
+        height: 240px;
+    }
+
+    .ad-float-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+        font-size: 17px;
+    }
+
+    .ad-float-card {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .ad-float-card > i {
+        font-size: 14px;
+    }
+
+    .ad-float-card small {
+        font-size: 7px;
+    }
+
+    .ad-float-card strong {
+        font-size: 8px;
+    }
+
+    .ad-highlight {
+        min-height: 75px;
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .ad-highlight > i {
+        width: 33px;
+        min-width: 33px;
+        height: 33px;
+        font-size: 14px;
+    }
+
+    .ad-highlight h5 {
+        font-size: 9px;
+    }
+
+    .ad-highlight p {
+        font-size: 7px;
+    }
+
+    .ad-heading h2 {
+        font-size: 25px;
+    }
+
+    .ad-service-card {
+        min-height: 265px;
+        padding: 21px 17px;
+    }
+
+    .ad-service-card h4 {
+        font-size: 14px;
+    }
+
+    .ad-service-card p {
+        font-size: 10px;
+    }
+
+    .ad-tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .ad-tech-item {
+        min-height: 105px;
+    }
+
+    .ad-tech-item i {
+        font-size: 30px;
+    }
+
+    .ad-why-phone {
+        width: 210px;
+        height: 345px;
+    }
+
+    .ad-why-badge {
+        right: -3px;
+        bottom: 15px;
+        font-size: 8px;
+    }
+
+    .ad-process-card {
+        min-height: 205px;
+        padding: 20px 10px;
+    }
+
+    .ad-process-card h4 {
+        font-size: 13px;
+    }
+
+    .ad-process-card p {
+        font-size: 9px;
+    }
+
+    .ad-cta-content h2 {
+        font-size: 26px;
+    }
+
+    .ad-cta-content p {
+        font-size: 10px;
+    }
+
+    .ad-cta-icon {
+        font-size: 90px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .ad-page *,
+    .ad-page *::before,
+    .ad-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+
+<!-- ================= APP DEVELOPMENT PAGE START ================= -->
+
+
+<section class="ad-page">
+
+    <!-- HERO SECTION -->
+    <section class="ad-hero">
+        <div class="ad-grid-bg"></div>
+        <div class="ad-glow ad-glow-one"></div>
+        <div class="ad-glow ad-glow-two"></div>
+
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="ad-hero-content">
+
+                        <span class="ad-tag">
+                            <i class="fas fa-mobile-alt"></i>
+                            MOBILE APP DEVELOPMENT
+                        </span>
+
+                        <h1>
+                            Ideas Into Apps.
+                            <span>Experiences Into Impact.</span>
+                        </h1>
+
+                        <p>
+                            Turn your business vision into powerful mobile
+                            applications. We build modern, user-friendly and
+                            scalable Android and iOS apps designed to connect
+                            your business with customers.
+                        </p>
+
+                        <div class="ad-hero-buttons">
+                            <a href="#ad-services" class="ad-btn-primary">
+                                Explore Services
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                            <a href="tel:+917410184170" class="ad-btn-outline">
+                                <i class="fas fa-phone-alt"></i>
+                                Let's Talk
+                            </a>
+                        </div>
+
+                        <div class="ad-trust">
+                            <span><i class="fas fa-check-circle"></i> Android & iOS</span>
+                            <span><i class="fas fa-check-circle"></i> Custom App Solutions</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 3D PHONE VISUAL -->
+                <div class="col-lg-6">
+                    <div class="ad-visual">
+
+                        <div class="ad-orbit ad-orbit-one"></div>
+                        <div class="ad-orbit ad-orbit-two"></div>
+
+                        <!-- 3D SMARTPHONE -->
+                        <div class="ad-phone-scene">
+
+                            <div class="ad-phone">
+
+                                <div class="ad-phone-frame">
+
+                                    <div class="ad-phone-notch">
+                                        <span></span>
+                                    </div>
+
+                                    <div class="ad-phone-screen">
+
+                                        <div class="ad-phone-status">
+                                            <span>9:41</span>
+                                            <div>
+                                                <i class="fas fa-signal"></i>
+                                                <i class="fas fa-wifi"></i>
+                                                <i class="fas fa-battery-full"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="ad-app-header">
+                                            <div>
+                                                <small>WELCOME BACK</small>
+                                                <h3>Hello, User!</h3>
+                                            </div>
+                                            <div class="ad-profile">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="ad-app-banner">
+                                            <small>YOUR DIGITAL WORLD</small>
+                                            <h4>Everything<br>In One Place.</h4>
+                                            <span>Explore More <i class="fas fa-arrow-right"></i></span>
+                                            <i class="fas fa-rocket ad-banner-rocket"></i>
+                                        </div>
+
+                                        <div class="ad-app-title">
+                                            <strong>Quick Services</strong>
+                                            <span>View All</span>
+                                        </div>
+
+                                        <div class="ad-app-grid">
+                                            <div>
+                                                <i class="fas fa-shopping-bag"></i>
+                                                <small>Shopping</small>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-wallet"></i>
+                                                <small>Payments</small>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-headset"></i>
+                                                <small>Support</small>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-line"></i>
+                                                <small>Analytics</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="ad-app-bottom">
+                                            <i class="fas fa-home"></i>
+                                            <i class="fas fa-search"></i>
+                                            <i class="fas fa-heart"></i>
+                                            <i class="fas fa-user"></i>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ad-phone-side"></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FLOATING ICONS -->
+                        <div class="ad-float-icon ad-icon-android">
+                            <i class="fab fa-android"></i>
+                        </div>
+
+                        <div class="ad-float-icon ad-icon-apple">
+                            <i class="fab fa-apple"></i>
+                        </div>
+
+                        <div class="ad-float-icon ad-icon-flutter">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+
+                        <div class="ad-float-icon ad-icon-code">
+                            <i class="fas fa-code"></i>
+                        </div>
+
+                        <!-- FLOATING CARDS -->
+                        <div class="ad-float-card ad-card-left">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <small>App Experience</small>
+                                <strong>Mobile First</strong>
+                            </div>
+                        </div>
+
+                        <div class="ad-float-card ad-card-right">
+                            <i class="fas fa-cloud"></i>
+                            <div>
+                                <small>Connected Systems</small>
+                                <strong>Smart Integration</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- HIGHLIGHTS -->
+    <section class="ad-highlights">
+        <div class="container">
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-highlight">
+                        <i class="fab fa-android"></i>
+                        <div>
+                            <h5>Android Apps</h5>
+                            <p>Android application solutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-highlight">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <h5>iOS Apps</h5>
+                            <p>Apple device experiences</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-highlight">
+                        <i class="fas fa-paint-brush"></i>
+                        <div>
+                            <h5>Modern UI/UX</h5>
+                            <p>Intuitive app interfaces</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-highlight">
+                        <i class="fas fa-plug"></i>
+                        <div>
+                            <h5>API Integration</h5>
+                            <p>Connected applications</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="ad-services" id="ad-services">
+        <div class="container">
+
+            <div class="ad-heading">
+                <span>WHAT WE DEVELOP</span>
+                <h2>Complete Mobile App <b>Development Solutions</b></h2>
+                <p>
+                    From concept and design to development and deployment,
+                    we build applications tailored to your business requirements.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">01</span>
+                        <div class="ad-service-icon">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <h4>Android App Development</h4>
+                        <p>
+                            Develop feature-rich Android applications with
+                            user-friendly interfaces and reliable functionality.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">02</span>
+                        <div class="ad-service-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h4>iOS App Development</h4>
+                        <p>
+                            Create modern iPhone and iPad applications with
+                            smooth navigation and intuitive user experiences.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">03</span>
+                        <div class="ad-service-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h4>Cross-Platform App Development</h4>
+                        <p>
+                            Build applications for multiple platforms with
+                            shared development approaches and consistent UI.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">04</span>
+                        <div class="ad-service-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h4>E-Commerce App Development</h4>
+                        <p>
+                            Create shopping applications with product catalogs,
+                            cart management and payment gateway integration.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">05</span>
+                        <div class="ad-service-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h4>API & Backend Integration</h4>
+                        <p>
+                            Connect mobile applications with databases,
+                            backend systems, APIs and third-party services.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ad-service-card">
+                        <span class="ad-number">06</span>
+                        <div class="ad-service-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4>App Maintenance & Support</h4>
+                        <p>
+                            Maintain, update and improve existing applications
+                            with bug fixes and feature enhancements.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="ad-tech-section">
+        <div class="container">
+
+            <div class="ad-heading">
+                <span>OUR TECHNOLOGY STACK</span>
+                <h2>Powerful Technologies For <b>Mobile Apps</b></h2>
+                <p>
+                    We select development technologies based on your
+                    application requirements and target platforms.
+                </p>
+            </div>
+
+            <div class="ad-tech-grid">
+
+                <div class="ad-tech-item">
+                    <i class="fab fa-android ad-android"></i>
+                    <span>Android</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fab fa-apple ad-apple"></i>
+                    <span>iOS</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fas fa-mobile-screen-button ad-flutter"></i>
+                    <span>Flutter</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fab fa-react ad-react"></i>
+                    <span>React Native</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fab fa-java ad-java"></i>
+                    <span>Java</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fas fa-code ad-kotlin"></i>
+                    <span>Kotlin</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fas fa-database ad-database"></i>
+                    <span>Database</span>
+                </div>
+
+                <div class="ad-tech-item">
+                    <i class="fas fa-cloud ad-cloud"></i>
+                    <span>Cloud & APIs</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="ad-why-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="ad-why-visual">
+
+                        <div class="ad-why-glow"></div>
+
+                        <div class="ad-why-phone">
+                            <div class="ad-why-notch"></div>
+
+                            <div class="ad-why-screen">
+                                <div class="ad-why-logo">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+
+                                <h3>Smart App.</h3>
+                                <p>Better Digital Experience</p>
+
+                                <div class="ad-why-line"></div>
+                                <div class="ad-why-line short"></div>
+
+                                <div class="ad-why-boxes">
+                                    <div><i class="fas fa-chart-line"></i></div>
+                                    <div><i class="fas fa-shopping-bag"></i></div>
+                                    <div><i class="fas fa-user"></i></div>
+                                </div>
+
+                                <div class="ad-why-button">Explore App</div>
+                            </div>
+                        </div>
+
+                        <div class="ad-why-badge">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Designed For Users</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="ad-why-content">
+
+                        <span class="ad-small-tag">WHY CHOOSE IRINE TECHNOLOGIES?</span>
+
+                        <h2>
+                            Your Idea.
+                            <span>Our App Development Expertise.</span>
+                        </h2>
+
+                        <p>
+                            We focus on building mobile experiences that
+                            combine attractive design, useful functionality
+                            and dependable technology.
+                        </p>
+
+                        <div class="ad-why-list">
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Custom-built mobile applications</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>User-friendly interface and navigation</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>API and database connectivity</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Scalable application architecture</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Testing, updates and maintenance</span>
+                            </div>
+
+                        </div>
+
+                        <a href="Contact.html" class="ad-btn-primary">
+                            Start Your App Project
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DEVELOPMENT PROCESS -->
+    <section class="ad-process-section">
+        <div class="container">
+
+            <div class="ad-heading">
+                <span>HOW WE WORK</span>
+                <h2>Our App Development <b>Journey</b></h2>
+                <p>
+                    A structured approach to transform your app idea
+                    into a working digital product.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-process-card">
+                        <span class="ad-process-no">01</span>
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Idea & Planning</h4>
+                        <p>Understand your vision, users and application requirements.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-process-card">
+                        <span class="ad-process-no">02</span>
+                        <i class="fas fa-pencil-ruler"></i>
+                        <h4>UI/UX Design</h4>
+                        <p>Design intuitive screens and seamless user journeys.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-process-card">
+                        <span class="ad-process-no">03</span>
+                        <i class="fas fa-code"></i>
+                        <h4>Development</h4>
+                        <p>Build features, integrate APIs and develop app functionality.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="ad-process-card">
+                        <span class="ad-process-no">04</span>
+                        <i class="fas fa-rocket"></i>
+                        <h4>Testing & Launch</h4>
+                        <p>Test the app and prepare it for deployment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="ad-cta-section">
+        <div class="container">
+            <div class="ad-cta-box">
+
+                <div class="ad-cta-ring"></div>
+
+                <div class="ad-cta-content">
+                    <span>HAVE AN APP IDEA?</span>
+
+                    <h2>Let's Turn Your Idea Into A Powerful App.</h2>
+
+                    <p>
+                        Let's discuss your requirements and create
+                        a mobile application that moves your business forward.
+                    </p>
+
+                    <a href="tel:+917410184170" class="ad-btn-primary">
+                        <i class="fas fa-phone-alt"></i>
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="ad-cta-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</section>
+
+<!-- ================= APP DEVELOPMENT PAGE END ================= -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

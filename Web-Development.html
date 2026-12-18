@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* =====================================================
+   WEB DEVELOPMENT - IRINE TECHNOLOGIES
+===================================================== */
+
+.wd-page {
+    --wd-bg: #070d19;
+    --wd-card: #111e32;
+    --wd-cyan: #00e5ff;
+    --wd-blue: #4977ff;
+    --wd-white: #f4f8ff;
+    --wd-muted: #a6b5ca;
+
+    position: relative;
+    overflow: hidden;
+    background: var(--wd-bg);
+    color: var(--wd-white);
+    font-family: 'Poppins', sans-serif;
+}
+
+.wd-page * {
+    box-sizing: border-box;
+}
+
+.wd-page a {
+    text-decoration: none;
+}
+
+
+/* HERO */
+
+.wd-hero {
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    padding: 100px 0 80px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 45%, rgba(0, 140, 255, .16), transparent 43%),
+        linear-gradient(130deg, #070d19, #0a1425);
+}
+
+.wd-grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, .12) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to right, transparent, black);
+    pointer-events: none;
+}
+
+.wd-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.wd-glow-one {
+    top: -170px;
+    right: 15%;
+    background: rgba(0, 229, 255, .1);
+}
+
+.wd-glow-two {
+    bottom: -200px;
+    left: 10%;
+    background: rgba(68, 89, 255, .1);
+}
+
+.wd-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.wd-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 50px;
+    background: rgba(0, 229, 255, .07);
+    color: var(--wd-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.wd-hero h1 {
+    font-size: clamp(37px, 5vw, 61px);
+    line-height: 1.17;
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    margin: 27px 0 20px;
+}
+
+.wd-hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #00e5ff, #5282ff, #a16eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.wd-hero-content > p {
+    max-width: 540px;
+    color: var(--wd-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.wd-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.wd-btn-primary,
+.wd-btn-outline {
+    min-height: 53px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.wd-btn-primary {
+    color: #06111f;
+    background: linear-gradient(110deg, #00e5ff, #6b85ff);
+    box-shadow: 0 8px 28px rgba(0, 229, 255, .2);
+}
+
+.wd-btn-primary:hover {
+    color: #06111f;
+    transform: translateY(-5px);
+    box-shadow: 0 13px 35px rgba(0, 229, 255, .36);
+}
+
+.wd-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .04);
+}
+
+.wd-btn-outline:hover {
+    color: var(--wd-cyan);
+    border-color: var(--wd-cyan);
+    transform: translateY(-4px);
+}
+
+.wd-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-top: 30px;
+    font-size: 11px;
+    color: #b1bfd2;
+}
+
+.wd-trust i {
+    color: var(--wd-cyan);
+    margin-right: 5px;
+}
+
+
+/* 3D VISUAL */
+
+.wd-visual {
+    min-height: 520px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+}
+
+.wd-orbit {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border: 1px solid rgba(0, 229, 255, .16);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.wd-orbit-one {
+    animation: wdOrbit 18s linear infinite;
+}
+
+.wd-orbit-two {
+    width: 350px;
+    height: 350px;
+    border-color: rgba(88, 112, 255, .25);
+    animation: wdOrbit 14s linear infinite reverse;
+}
+
+.wd-laptop-scene {
+    width: 100%;
+    max-width: 455px;
+    position: relative;
+    z-index: 3;
+    transform: rotateY(-10deg) rotateX(5deg);
+    animation: wdLaptopFloat 5s ease-in-out infinite;
+}
+
+.wd-laptop-screen {
+    position: relative;
+    overflow: hidden;
+    min-height: 335px;
+    border: 8px solid #283d58;
+    border-bottom-width: 12px;
+    border-radius: 13px 13px 5px 5px;
+    background: #091323;
+    box-shadow:
+        0 0 45px rgba(0, 229, 255, .13),
+        0 25px 60px rgba(0, 0, 0, .5),
+        inset 0 0 20px rgba(0, 229, 255, .04);
+}
+
+.wd-screen-top {
+    height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+    background: #13233a;
+    color: #93a7c1;
+    font-size: 9px;
+}
+
+.wd-screen-top > i {
+    margin-left: auto;
+    color: var(--wd-cyan);
+}
+
+.wd-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.wd-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff667d;
+}
+
+.wd-dots span:nth-child(2) {
+    background: #ffc45d;
+}
+
+.wd-dots span:nth-child(3) {
+    background: #00dda1;
+}
+
+.wd-code-area {
+    position: relative;
+    padding: 22px 15px;
+    min-height: 260px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+    background-size: 32px 100%;
+}
+
+.wd-code-line {
+    display: flex;
+    gap: 10px;
+    min-height: 20px;
+    color: #d1d9ec;
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    white-space: pre;
+}
+
+.wd-code-line > span {
+    width: 16px;
+    color: #546985;
+}
+
+.wd-code-line b {
+    color: #59cfff;
+    font-weight: 500;
+}
+
+.wd-code-line em {
+    color: #f6c779;
+    font-style: normal;
+}
+
+.wd-code-line i {
+    color: #b28bff;
+    font-style: normal;
+}
+
+.wd-cursor {
+    position: absolute;
+    left: 85px;
+    bottom: 35px;
+    height: 15px;
+    width: 2px;
+    background: var(--wd-cyan);
+    box-shadow: 0 0 10px var(--wd-cyan);
+    animation: wdCursor 1s steps(2) infinite;
+}
+
+.wd-screen-bottom {
+    height: 27px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #13233a;
+    color: #9eb1c8;
+    font-size: 8px;
+}
+
+.wd-screen-bottom i {
+    color: #00e6a1;
+    font-size: 6px;
+    margin-right: 4px;
+}
+
+.wd-laptop-base {
+    height: 15px;
+    width: 112%;
+    margin-left: -6%;
+    position: relative;
+    border-radius: 2px 2px 15px 15px;
+    background: linear-gradient(180deg, #9eacc1, #34465e 45%, #192b43);
+    box-shadow: 0 17px 25px rgba(0, 0, 0, .45);
+}
+
+.wd-laptop-notch {
+    width: 90px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 0 0 7px 7px;
+    background: #182b43;
+}
+
+
+/* FLOATING ICONS */
+
+.wd-float-icon {
+    position: absolute;
+    z-index: 5;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1b304b, #0b1729);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+    font-size: 26px;
+    animation: wdFloat 4s ease-in-out infinite;
+}
+
+.wd-icon-html {
+    top: 30px;
+    left: 5%;
+    color: #ff714d;
+}
+
+.wd-icon-css {
+    top: 65px;
+    right: 3%;
+    color: #559bff;
+    animation-delay: .8s;
+}
+
+.wd-icon-js {
+    bottom: 35px;
+    left: 4%;
+    color: #ffdc60;
+    animation-delay: 1.3s;
+}
+
+.wd-icon-code {
+    bottom: 50px;
+    right: 5%;
+    color: var(--wd-cyan);
+    animation-delay: 1.8s;
+}
+
+.wd-float-card {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 229, 255, .25);
+    border-radius: 10px;
+    background: rgba(13, 28, 47, .95);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    animation: wdFloat 5s ease-in-out infinite;
+}
+
+.wd-float-card > i {
+    color: var(--wd-cyan);
+    font-size: 19px;
+}
+
+.wd-float-card small,
+.wd-float-card strong {
+    display: block;
+}
+
+.wd-float-card small {
+    color: #95a8c1;
+    font-size: 8px;
+}
+
+.wd-float-card strong {
+    color: white;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.wd-card-left {
+    left: -2%;
+    top: 43%;
+}
+
+.wd-card-right {
+    right: -2%;
+    bottom: 23%;
+    animation-delay: 1s;
+}
+
+
+/* HIGHLIGHTS */
+
+.wd-highlights {
+    position: relative;
+    z-index: 4;
+    padding: 0 0 55px;
+}
+
+.wd-highlight {
+    min-height: 90px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(0, 229, 255, .14);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #142239, #0c1628);
+    transition: .35s;
+}
+
+.wd-highlight:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0, 229, 255, .6);
+    box-shadow: 0 12px 30px rgba(0, 229, 255, .08);
+}
+
+.wd-highlight > i {
+    width: 43px;
+    min-width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(0, 229, 255, .1);
+    color: var(--wd-cyan);
+    font-size: 17px;
+}
+
+.wd-highlight h5 {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.wd-highlight p {
+    color: var(--wd-muted);
+    font-size: 9px;
+    margin: 0;
+}
+
+
+/* SECTION HEADING */
+
+.wd-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.wd-heading > span,
+.wd-small-tag {
+    color: var(--wd-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wd-heading h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 14px 0;
+}
+
+.wd-heading h2 b {
+    color: var(--wd-cyan);
+}
+
+.wd-heading p {
+    color: var(--wd-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* SERVICES */
+
+.wd-services {
+    padding: 95px 0;
+    background:
+        radial-gradient(ellipse at 90% 10%, rgba(0, 119, 255, .08), transparent 35%),
+        #080f1d;
+}
+
+.wd-service-card {
+    position: relative;
+    height: 100%;
+    min-height: 285px;
+    overflow: hidden;
+    padding: 28px 25px;
+    border: 1px solid rgba(135, 175, 230, .13);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #14233a, #0b1527);
+    transition: .4s ease;
+}
+
+.wd-service-card::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .1);
+    filter: blur(25px);
+    transition: .4s;
+}
+
+.wd-service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 229, 255, .55);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .35), 0 0 25px rgba(0, 229, 255, .07);
+}
+
+.wd-service-card:hover::before {
+    transform: scale(1.7);
+}
+
+.wd-service-icon {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(0, 229, 255, .25);
+    border-radius: 14px;
+    background: rgba(0, 229, 255, .1);
+    color: var(--wd-cyan);
+    font-size: 22px;
+    transition: .4s;
+}
+
+.wd-service-card:hover .wd-service-icon {
+    transform: rotateY(180deg);
+    box-shadow: 0 0 25px rgba(0, 229, 255, .2);
+}
+
+.wd-number {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: rgba(255, 255, 255, .1);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.wd-service-card h4 {
+    position: relative;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 23px 0 12px;
+}
+
+.wd-service-card p {
+    position: relative;
+    color: var(--wd-muted);
+    font-size: 11px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.wd-service-card a {
+    position: relative;
+    color: var(--wd-cyan);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.wd-service-card a i {
+    margin-left: 7px;
+    transition: .3s;
+}
+
+.wd-service-card a:hover i {
+    transform: translateX(5px);
+}
+
+
+/* TECHNOLOGY STACK */
+
+.wd-tech-section {
+    padding: 95px 0;
+    background: linear-gradient(140deg, #0b1526, #0a1120);
+}
+
+.wd-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.wd-tech-item {
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14233a, #0c1729);
+    transition: .4s;
+}
+
+.wd-tech-item:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: var(--wd-cyan);
+    box-shadow: 0 15px 30px rgba(0, 229, 255, .1);
+}
+
+.wd-tech-item i {
+    font-size: 36px;
+    transition: .35s;
+}
+
+.wd-tech-item:hover i {
+    transform: scale(1.2) rotateY(180deg);
+}
+
+.wd-tech-item span {
+    color: #dce8f8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wd-html {
+    color: #ff704d;
+}
+
+.wd-css {
+    color: #4c9aff;
+}
+
+.wd-js {
+    color: #f7dc61;
+}
+
+.wd-bootstrap {
+    color: #a78bfa;
+}
+
+.wd-php {
+    color: #9da9e8;
+}
+
+.wd-dotnet {
+    color: #a58bff;
+}
+
+.wd-sql {
+    color: #42b6ed;
+}
+
+.wd-wordpress {
+    color: #66bde8;
+}
+
+
+/* WHY CHOOSE US */
+
+.wd-why-section {
+    padding: 100px 0;
+    background: #080f1d;
+}
+
+.wd-why-visual {
+    min-height: 410px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.wd-why-glow {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: rgba(0, 180, 255, .15);
+    filter: blur(75px);
+}
+
+.wd-why-main {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    max-width: 410px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #101e33;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+    transform: rotateY(-10deg) rotateX(4deg);
+    animation: wdLaptopFloat 5s ease-in-out infinite;
+}
+
+.wd-why-top {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    background: #1a2b43;
+}
+
+.wd-why-top span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff667d;
+}
+
+.wd-why-top span:nth-child(2) {
+    background: #ffc45d;
+}
+
+.wd-why-top span:nth-child(3) {
+    background: #00dda1;
+}
+
+.wd-why-screen {
+    min-height: 270px;
+    display: flex;
+}
+
+.wd-why-sidebar {
+    width: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    border-right: 1px solid rgba(255, 255, 255, .07);
+    color: var(--wd-cyan);
+}
+
+.wd-why-content {
+    flex: 1;
+    padding: 25px 18px;
+}
+
+.wd-skeleton {
+    border-radius: 5px;
+    background: linear-gradient(90deg, #1d4261, #24638b, #1d4261);
+    background-size: 200% 100%;
+    animation: wdShimmer 2.5s linear infinite;
+}
+
+.wd-skeleton-title {
+    width: 65%;
+    height: 16px;
+    margin-bottom: 13px;
+}
+
+.wd-skeleton-small {
+    width: 42%;
+    height: 8px;
+    margin-bottom: 25px;
+}
+
+.wd-why-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.wd-why-boxes div {
+    height: 60px;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #1b4161, #142b48);
+    border: 1px solid rgba(0, 229, 255, .13);
+}
+
+.wd-skeleton-chart {
+    width: 100%;
+    height: 80px;
+    margin-top: 17px;
+}
+
+.wd-why-badge {
+    position: absolute;
+    right: 0;
+    bottom: 35px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    border: 1px solid rgba(0, 229, 255, .3);
+    border-radius: 10px;
+    background: #14253d;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .3);
+}
+
+.wd-why-badge i {
+    color: var(--wd-cyan);
+    font-size: 18px;
+}
+
+.wd-why-content-text h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 16px 0;
+}
+
+.wd-why-content-text h2 span {
+    display: block;
+    color: var(--wd-cyan);
+}
+
+.wd-why-content-text > p {
+    color: var(--wd-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.wd-why-list {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.wd-why-list div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dce8f8;
+    font-size: 11px;
+}
+
+.wd-why-list i {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, .12);
+    color: var(--wd-cyan);
+    font-size: 10px;
+}
+
+
+/* PROCESS */
+
+.wd-process-section {
+    padding: 95px 0;
+    background: linear-gradient(145deg, #0b1526, #080f1d);
+}
+
+.wd-process-card {
+    height: 100%;
+    min-height: 230px;
+    position: relative;
+    text-align: center;
+    padding: 30px 18px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14233a, #0c1628);
+    transition: .35s;
+}
+
+.wd-process-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--wd-cyan);
+    box-shadow: 0 15px 35px rgba(0, 229, 255, .08);
+}
+
+.wd-process-no {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: rgba(255, 255, 255, .13);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.wd-process-card > i {
+    color: var(--wd-cyan);
+    font-size: 31px;
+    margin: 18px 0;
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, .3));
+}
+
+.wd-process-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.wd-process-card p {
+    color: var(--wd-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+
+/* CTA */
+
+.wd-cta-section {
+    padding: 40px 0 100px;
+    background: #080f1d;
+}
+
+.wd-cta-box {
+    min-height: 315px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    border: 1px solid rgba(0, 229, 255, .27);
+    border-radius: 20px;
+    background: linear-gradient(110deg, #102a47, #111c37 60%, #18224a);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
+}
+
+.wd-cta-ring {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 6%;
+    top: -140px;
+    border: 1px solid rgba(0, 229, 255, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(0, 229, 255, .025),
+                0 0 0 70px rgba(0, 229, 255, .02);
+}
+
+.wd-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.wd-cta-content > span {
+    color: var(--wd-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wd-cta-content h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 14px 0;
+}
+
+.wd-cta-content p {
+    color: #b1c2d9;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+.wd-cta-icon {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    font-size: 140px;
+    color: rgba(0, 229, 255, .15);
+    filter: drop-shadow(0 0 25px rgba(0, 229, 255, .2));
+    animation: wdFloat 5s ease-in-out infinite;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes wdFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -15px;
+    }
+}
+
+@keyframes wdLaptopFloat {
+    0%, 100% {
+        transform: rotateY(-10deg) rotateX(5deg) translateY(0);
+    }
+    50% {
+        transform: rotateY(-5deg) rotateX(3deg) translateY(-12px);
+    }
+}
+
+@keyframes wdOrbit {
+    from {
+        transform: rotateX(65deg) rotate(0);
+    }
+    to {
+        transform: rotateX(65deg) rotate(360deg);
+    }
+}
+
+@keyframes wdCursor {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes wdShimmer {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: -100% 0;
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .wd-hero {
+        padding: 75px 0 60px;
+    }
+
+    .wd-hero-content {
+        text-align: center;
+    }
+
+    .wd-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .wd-hero-buttons,
+    .wd-trust {
+        justify-content: center;
+    }
+
+    .wd-visual {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .wd-why-content-text {
+        text-align: center;
+    }
+
+    .wd-why-content-text > p {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .wd-why-list {
+        max-width: 380px;
+        margin: 25px auto 30px;
+        text-align: left;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .wd-hero {
+        padding: 100px 0 45px;
+    }
+
+    .wd-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .wd-hero-content > p {
+        font-size: 12px;
+    }
+
+    .wd-visual {
+        min-height: 440px;
+    }
+
+    .wd-laptop-scene {
+        max-width: 390px;
+    }
+
+    .wd-orbit {
+        width: 350px;
+        height: 350px;
+    }
+
+    .wd-orbit-two {
+        width: 285px;
+        height: 285px;
+    }
+
+    .wd-float-card {
+        padding: 9px;
+    }
+
+    .wd-card-left {
+        left: 0;
+    }
+
+    .wd-card-right {
+        right: 0;
+    }
+
+    .wd-services,
+    .wd-tech-section,
+    .wd-why-section,
+    .wd-process-section {
+        padding: 70px 0;
+    }
+
+    .wd-heading {
+        margin-bottom: 35px;
+    }
+
+    .wd-service-card {
+        padding: 23px 20px;
+        min-height: 280px;
+    }
+
+    .wd-why-visual {
+        min-height: 350px;
+    }
+
+    .wd-cta-box {
+        padding: 40px 25px;
+    }
+
+    .wd-cta-icon {
+        right: -5%;
+        opacity: .45;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .wd-hero h1 {
+        font-size: 33px;
+    }
+
+    .wd-tag {
+        font-size: 8px;
+    }
+
+    .wd-btn-primary,
+    .wd-btn-outline {
+        min-height: 46px;
+        padding: 0 14px;
+        font-size: 10px;
+    }
+
+    .wd-trust {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .wd-visual {
+        min-height: 365px;
+    }
+
+    .wd-laptop-scene {
+        max-width: 300px;
+    }
+
+    .wd-laptop-screen {
+        min-height: 290px;
+        border-width: 6px;
+    }
+
+    .wd-code-area {
+        min-height: 220px;
+        padding: 18px 8px;
+    }
+
+    .wd-code-line {
+        font-size: 8px;
+        min-height: 18px;
+        gap: 6px;
+    }
+
+    .wd-screen-top {
+        font-size: 8px;
+    }
+
+    .wd-orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .wd-orbit-two {
+        width: 240px;
+        height: 240px;
+    }
+
+    .wd-float-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+        font-size: 17px;
+    }
+
+    .wd-float-card {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .wd-float-card > i {
+        font-size: 14px;
+    }
+
+    .wd-float-card small {
+        font-size: 7px;
+    }
+
+    .wd-float-card strong {
+        font-size: 8px;
+    }
+
+    .wd-highlight {
+        min-height: 75px;
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .wd-highlight > i {
+        width: 33px;
+        min-width: 33px;
+        height: 33px;
+        font-size: 13px;
+    }
+
+    .wd-highlight h5 {
+        font-size: 9px;
+    }
+
+    .wd-highlight p {
+        font-size: 7px;
+    }
+
+    .wd-heading h2 {
+        font-size: 25px;
+    }
+
+    .wd-service-card {
+        min-height: 265px;
+        padding: 21px 17px;
+    }
+
+    .wd-service-card h4 {
+        font-size: 14px;
+    }
+
+    .wd-service-card p {
+        font-size: 10px;
+    }
+
+    .wd-tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .wd-tech-item {
+        min-height: 105px;
+    }
+
+    .wd-tech-item i {
+        font-size: 30px;
+    }
+
+    .wd-why-main {
+        width: 88%;
+    }
+
+    .wd-why-content {
+        padding: 20px 10px;
+    }
+
+    .wd-why-badge {
+        right: -3px;
+        bottom: 15px;
+        font-size: 8px;
+    }
+
+    .wd-process-card {
+        min-height: 205px;
+        padding: 20px 10px;
+    }
+
+    .wd-process-card h4 {
+        font-size: 13px;
+    }
+
+    .wd-process-card p {
+        font-size: 9px;
+    }
+
+    .wd-cta-content h2 {
+        font-size: 26px;
+    }
+
+    .wd-cta-content p {
+        font-size: 10px;
+    }
+
+    .wd-cta-icon {
+        font-size: 90px;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .wd-page *,
+    .wd-page *::before,
+    .wd-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+<!-- ================= WEB DEVELOPMENT PAGE START ================= -->
+
+
+<section class="wd-page">
+
+    <!-- HERO SECTION -->
+    <section class="wd-hero">
+        <div class="wd-grid-bg"></div>
+        <div class="wd-glow wd-glow-one"></div>
+        <div class="wd-glow wd-glow-two"></div>
+
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="wd-hero-content">
+
+                        <span class="wd-tag">
+                            <i class="fas fa-code"></i>
+                            WEB DEVELOPMENT SOLUTIONS
+                        </span>
+
+                        <h1>
+                            We Build Websites
+                            <span>That Build Your Business</span>
+                        </h1>
+
+                        <p>
+                            Transform your ideas into powerful digital experiences.
+                            We create modern, responsive and high-performance websites
+                            designed to strengthen your online presence.
+                        </p>
+
+                        <div class="wd-hero-buttons">
+                            <a href="#wd-services" class="wd-btn-primary">
+                                Explore Services
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                            <a href="tel:+917410184170" class="wd-btn-outline">
+                                <i class="fas fa-phone-alt"></i>
+                                Let's Discuss
+                            </a>
+                        </div>
+
+                        <div class="wd-trust">
+                            <span><i class="fas fa-check-circle"></i> Responsive Design</span>
+                            <span><i class="fas fa-check-circle"></i> Modern Technology</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 3D CODING VISUAL -->
+                <div class="col-lg-6">
+                    <div class="wd-visual">
+
+                        <div class="wd-orbit wd-orbit-one"></div>
+                        <div class="wd-orbit wd-orbit-two"></div>
+
+                        <!-- LAPTOP -->
+                        <div class="wd-laptop-scene">
+
+                            <div class="wd-laptop-screen">
+                                <div class="wd-screen-top">
+                                    <div class="wd-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <span>irine-website.html</span>
+                                    <i class="fas fa-code"></i>
+                                </div>
+
+                                <div class="wd-code-area">
+                                    <div class="wd-code-line"><span>01</span> <b>&lt;!DOCTYPE html&gt;</b></div>
+                                    <div class="wd-code-line"><span>02</span> <b>&lt;html</b> lang=<em>"en"</em><b>&gt;</b></div>
+                                    <div class="wd-code-line"><span>03</span> &nbsp;&nbsp;<b>&lt;head&gt;</b></div>
+                                    <div class="wd-code-line"><span>04</span> &nbsp;&nbsp;&nbsp;&nbsp;<i>&lt;title&gt;</i>My Website<i>&lt;/title&gt;</i></div>
+                                    <div class="wd-code-line"><span>05</span> &nbsp;&nbsp;<b>&lt;/head&gt;</b></div>
+                                    <div class="wd-code-line"><span>06</span> &nbsp;&nbsp;<b>&lt;body&gt;</b></div>
+                                    <div class="wd-code-line"><span>07</span> &nbsp;&nbsp;&nbsp;&nbsp;<b>&lt;section</b> class=<em>"hero"</em><b>&gt;</b></div>
+                                    <div class="wd-code-line"><span>08</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>&lt;h1&gt;</i>Build Something Great<i>&lt;/h1&gt;</i></div>
+                                    <div class="wd-code-line"><span>09</span> &nbsp;&nbsp;&nbsp;&nbsp;<b>&lt;/section&gt;</b></div>
+                                    <div class="wd-code-line"><span>10</span> &nbsp;&nbsp;<b>&lt;/body&gt;</b></div>
+                                    <div class="wd-code-line"><span>11</span> <b>&lt;/html&gt;</b></div>
+                                    <div class="wd-cursor"></div>
+                                </div>
+
+                                <div class="wd-screen-bottom">
+                                    <span><i class="fas fa-circle"></i> Live Preview</span>
+                                    <span>HTML • CSS • JS</span>
+                                </div>
+                            </div>
+
+                            <div class="wd-laptop-base">
+                                <div class="wd-laptop-notch"></div>
+                            </div>
+
+                        </div>
+
+                        <!-- FLOATING TECH ICONS -->
+                        <div class="wd-float-icon wd-icon-html">
+                            <i class="fab fa-html5"></i>
+                        </div>
+
+                        <div class="wd-float-icon wd-icon-css">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+
+                        <div class="wd-float-icon wd-icon-js">
+                            <i class="fab fa-js"></i>
+                        </div>
+
+                        <div class="wd-float-icon wd-icon-code">
+                            <i class="fas fa-code"></i>
+                        </div>
+
+                        <!-- FLOATING CARDS -->
+                        <div class="wd-float-card wd-card-left">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <small>Responsive Design</small>
+                                <strong>All Devices</strong>
+                            </div>
+                        </div>
+
+                        <div class="wd-float-card wd-card-right">
+                            <i class="fas fa-rocket"></i>
+                            <div>
+                                <small>Website Experience</small>
+                                <strong>Modern & Fast</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- HIGHLIGHTS -->
+    <section class="wd-highlights">
+        <div class="container">
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-highlight">
+                        <i class="fas fa-desktop"></i>
+                        <div>
+                            <h5>Modern UI/UX</h5>
+                            <p>Clean user experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-highlight">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h5>Responsive</h5>
+                            <p>Every screen size</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-highlight">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h5>Secure Development</h5>
+                            <p>Security-conscious code</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-highlight">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div>
+                            <h5>Performance</h5>
+                            <p>Optimized experience</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="wd-services" id="wd-services">
+        <div class="container">
+
+            <div class="wd-heading">
+                <span>OUR DEVELOPMENT SERVICES</span>
+                <h2>Complete Web Development <b>Solutions</b></h2>
+                <p>
+                    From business websites to advanced web applications,
+                    we develop digital solutions around your business needs.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">01</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>Business Website Development</h4>
+                        <p>
+                            Professional business websites that showcase your
+                            services, strengthen credibility and connect with customers.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">02</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h4>E-Commerce Website Development</h4>
+                        <p>
+                            Online shopping platforms with product catalogs,
+                            shopping carts and integrated checkout experiences.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">03</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Custom Web Application</h4>
+                        <p>
+                            Tailor-made web applications designed around your
+                            workflows, business requirements and operations.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">04</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h4>Frontend Development</h4>
+                        <p>
+                            Interactive and responsive user interfaces using
+                            modern frontend technologies and design principles.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">05</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h4>Backend Development</h4>
+                        <p>
+                            Secure server-side functionality, APIs, database
+                            integration and business logic development.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="wd-service-card">
+                        <span class="wd-number">06</span>
+                        <div class="wd-service-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4>Website Redesign & Maintenance</h4>
+                        <p>
+                            Refresh outdated websites, improve usability and
+                            maintain your website with ongoing updates.
+                        </p>
+                        <a href="Contact.html">Discuss Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="wd-tech-section">
+        <div class="container">
+
+            <div class="wd-heading">
+                <span>OUR TECHNOLOGY STACK</span>
+                <h2>Technologies We <b>Work With</b></h2>
+                <p>
+                    We use modern and reliable technologies to build
+                    scalable digital experiences.
+                </p>
+            </div>
+
+            <div class="wd-tech-grid">
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-html5 wd-html"></i>
+                    <span>HTML5</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-css3-alt wd-css"></i>
+                    <span>CSS3</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-js wd-js"></i>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-bootstrap wd-bootstrap"></i>
+                    <span>Bootstrap</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-php wd-php"></i>
+                    <span>PHP</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fas fa-code wd-dotnet"></i>
+                    <span>ASP.NET</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fas fa-database wd-sql"></i>
+                    <span>SQL Server</span>
+                </div>
+
+                <div class="wd-tech-item">
+                    <i class="fab fa-wordpress wd-wordpress"></i>
+                    <span>WordPress</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="wd-why-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="wd-why-visual">
+
+                        <div class="wd-why-glow"></div>
+
+                        <div class="wd-why-main">
+                            <div class="wd-why-top">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="wd-why-screen">
+                                <div class="wd-why-sidebar">
+                                    <i class="fas fa-th-large"></i>
+                                    <i class="fas fa-chart-line"></i>
+                                    <i class="fas fa-folder"></i>
+                                    <i class="fas fa-cog"></i>
+                                </div>
+
+                                <div class="wd-why-content">
+                                    <div class="wd-skeleton wd-skeleton-title"></div>
+                                    <div class="wd-skeleton wd-skeleton-small"></div>
+
+                                    <div class="wd-why-boxes">
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+                                    </div>
+
+                                    <div class="wd-skeleton wd-skeleton-chart"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wd-why-badge">
+                            <i class="fas fa-code"></i>
+                            <span>Built With Purpose</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="wd-why-content-text">
+
+                        <span class="wd-small-tag">WHY CHOOSE IRINE TECHNOLOGIES?</span>
+
+                        <h2>
+                            Your Vision.
+                            <span>Our Development Expertise.</span>
+                        </h2>
+
+                        <p>
+                            We combine thoughtful design, modern development
+                            practices and technical expertise to create websites
+                            that support your business goals.
+                        </p>
+
+                        <div class="wd-why-list">
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Customized solutions for your business</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Mobile-first responsive development</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Clean and maintainable code structure</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Database and API integration</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                <span>Website maintenance and technical support</span>
+                            </div>
+
+                        </div>
+
+                        <a href="Contact.html" class="wd-btn-primary">
+                            Start Your Project
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DEVELOPMENT PROCESS -->
+    <section class="wd-process-section">
+        <div class="container">
+
+            <div class="wd-heading">
+                <span>OUR WORKFLOW</span>
+                <h2>From Idea To <b>Launch</b></h2>
+                <p>
+                    A clear and collaborative development process
+                    from initial planning to final deployment.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-process-card">
+                        <div class="wd-process-no">01</div>
+                        <i class="fas fa-comments"></i>
+                        <h4>Discovery</h4>
+                        <p>Understand your goals, audience and project requirements.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-process-card">
+                        <div class="wd-process-no">02</div>
+                        <i class="fas fa-pencil-ruler"></i>
+                        <h4>Design</h4>
+                        <p>Plan the website structure, layout and user experience.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-process-card">
+                        <div class="wd-process-no">03</div>
+                        <i class="fas fa-code"></i>
+                        <h4>Development</h4>
+                        <p>Build frontend, backend and required integrations.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="wd-process-card">
+                        <div class="wd-process-no">04</div>
+                        <i class="fas fa-rocket"></i>
+                        <h4>Launch</h4>
+                        <p>Test, deploy and prepare your website for users.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="wd-cta-section">
+        <div class="container">
+            <div class="wd-cta-box">
+
+                <div class="wd-cta-ring"></div>
+
+                <div class="wd-cta-content">
+                    <span>HAVE A WEBSITE IDEA?</span>
+
+                    <h2>Let's Build Something Amazing Together.</h2>
+
+                    <p>
+                        Tell us about your project and let's turn your
+                        business vision into a digital experience.
+                    </p>
+
+                    <a href="tel:+917410184170" class="wd-btn-primary">
+                        <i class="fas fa-phone-alt"></i>
+                         Get In Touch
+                    </a>
+                </div>
+
+                <div class="wd-cta-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</section>
+
+<!-- ================= WEB DEVELOPMENT PAGE END ================= -->
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

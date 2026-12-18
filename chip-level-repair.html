@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chip-level Repair | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* =========================================
+   CHIP LEVEL REPAIR - IRINE TECHNOLOGIES
+========================================= */
+
+.chip-repair-page {
+    --chip-bg: #080e1b;
+    --chip-card: #101d30;
+    --chip-cyan: #00dcff;
+    --chip-blue: #397bff;
+    --chip-white: #f4f8ff;
+    --chip-muted: #9baec5;
+
+    background: var(--chip-bg);
+    color: var(--chip-white);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.chip-repair-page * {
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.chip-hero {
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    padding: 85px 0;
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(0, 220, 255, .13), transparent 42%),
+        linear-gradient(135deg, #080e1b, #101d31 60%, #080e1b);
+}
+
+.chip-circuit-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .14;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 220, 255, .16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 220, 255, .16) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(90deg, transparent, black, transparent);
+}
+
+.chip-hero-content {
+    position: relative;
+    z-index: 3;
+    animation: chipSlideIn 1s ease both;
+}
+
+.chip-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--chip-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px 17px;
+    border: 1px solid rgba(0, 220, 255, .3);
+    border-radius: 30px;
+    background: rgba(0, 220, 255, .07);
+    margin-bottom: 25px;
+}
+
+.chip-hero-content h1 {
+    color: #fff;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.chip-hero-content h1 span {
+    display: block;
+    background: linear-gradient(90deg, #00dcff, #4488ff, #00dcff);
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: chipGradient 5s linear infinite;
+}
+
+.chip-hero-content > p {
+    color: var(--chip-muted);
+    max-width: 540px;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.chip-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chip-btn,
+.chip-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 24px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .35s ease;
+}
+
+.chip-btn {
+    color: #06111e;
+    background: linear-gradient(110deg, #00dcff, #4d89ff);
+    box-shadow: 0 10px 30px rgba(0, 220, 255, .2);
+}
+
+.chip-btn:hover {
+    color: #06111e;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 220, 255, .4);
+}
+
+.chip-btn i {
+    transition: .3s ease;
+}
+
+.chip-btn:hover i {
+    transform: translateX(5px);
+}
+
+.chip-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .03);
+}
+
+.chip-btn-outline:hover {
+    color: var(--chip-cyan);
+    border-color: var(--chip-cyan);
+    transform: translateY(-4px);
+}
+
+.chip-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.chip-hero-features div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #c2d2e4;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.chip-hero-features i {
+    color: var(--chip-cyan);
+    font-size: 16px;
+}
+
+/* 3D MOTHERBOARD VISUAL */
+
+.chip-visual {
+    position: relative;
+    height: 550px;
+    max-width: 570px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    animation: chipVisualIn 1.2s ease both;
+}
+
+.chip-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(0, 220, 255, .17);
+    filter: blur(75px);
+    animation: chipGlow 4s ease-in-out infinite;
+}
+
+.chip-board {
+    position: relative;
+    z-index: 2;
+    width: 370px;
+    height: 370px;
+    border-radius: 28px;
+    border: 2px solid rgba(0, 220, 255, .45);
+    background:
+        radial-gradient(circle at center, rgba(0, 220, 255, .12), transparent 55%),
+        linear-gradient(145deg, #163b3b, #0a2029 55%, #101d2d);
+    box-shadow:
+        0 0 30px rgba(0, 220, 255, .15),
+        0 30px 70px rgba(0, 0, 0, .5),
+        inset 0 0 40px rgba(0, 220, 255, .1);
+    transform: rotateX(55deg) rotateZ(-35deg);
+    transform-style: preserve-3d;
+    animation: chipBoardFloat 6s ease-in-out infinite;
+}
+
+.chip-board::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(0, 220, 255, .2);
+    border-radius: 18px;
+}
+
+.chip-board::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 23px,
+        rgba(0, 220, 255, .035) 24px
+    );
+    pointer-events: none;
+}
+
+.main-chip {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    width: 145px;
+    height: 145px;
+    transform: translate(-50%, -50%) translateZ(35px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 7px solid #4c6570;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #152d3a, #06121f);
+    box-shadow:
+        0 0 20px rgba(0, 220, 255, .5),
+        0 12px 30px rgba(0, 0, 0, .5),
+        inset 0 0 20px rgba(0, 220, 255, .15);
+}
+
+.chip-inner {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(0, 220, 255, .5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: radial-gradient(circle, rgba(0, 220, 255, .14), transparent);
+}
+
+.chip-inner i {
+    color: var(--chip-cyan);
+    font-size: 38px;
+    filter: drop-shadow(0 0 8px var(--chip-cyan));
+}
+
+.chip-brand {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.chip-inner small {
+    color: #8cb7cb;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.chip-pins {
+    position: absolute;
+    background: repeating-linear-gradient(
+        90deg,
+        #c0a45c 0,
+        #c0a45c 4px,
+        transparent 4px,
+        transparent 10px
+    );
+    filter: drop-shadow(0 0 4px rgba(255, 208, 90, .5));
+}
+
+.pins-top,
+.pins-bottom {
+    width: 170px;
+    height: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pins-top { top: -12px; }
+.pins-bottom { bottom: -12px; }
+
+.pins-left,
+.pins-right {
+    width: 10px;
+    height: 170px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.pins-left { left: -12px; }
+.pins-right { right: -12px; }
+
+.board-line {
+    position: absolute;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00dcff, transparent);
+    box-shadow: 0 0 7px rgba(0, 220, 255, .8);
+    transform: translateZ(8px);
+    animation: chipCircuitFlow 3s linear infinite;
+}
+
+.line-1 { width: 105px; top: 25%; left: 5%; transform: rotate(30deg) translateZ(8px); }
+.line-2 { width: 100px; top: 75%; right: 4%; transform: rotate(-30deg) translateZ(8px); }
+.line-3 { width: 85px; top: 15%; right: 12%; transform: rotate(-45deg) translateZ(8px); }
+.line-4 { width: 90px; bottom: 15%; left: 12%; transform: rotate(45deg) translateZ(8px); }
+.line-5 { width: 100px; top: 50%; left: 3%; }
+.line-6 { width: 100px; top: 50%; right: 3%; }
+
+.board-component {
+    position: absolute;
+    width: 35px;
+    height: 48px;
+    border: 2px solid #527b80;
+    background: linear-gradient(145deg, #193f46, #07151f);
+    box-shadow: inset 0 0 8px rgba(0, 220, 255, .2);
+    transform: translateZ(18px);
+}
+
+.component-1 { top: 12%; left: 15%; }
+.component-2 { top: 13%; right: 15%; }
+.component-3 { bottom: 12%; left: 15%; }
+.component-4 { bottom: 12%; right: 15%; }
+
+.chip-orbit {
+    position: absolute;
+    width: 440px;
+    height: 185px;
+    border: 1px solid rgba(0, 220, 255, .3);
+    border-radius: 50%;
+    transform: rotate(-35deg);
+}
+
+.chip-orbit-one {
+    animation: chipOrbit 14s linear infinite;
+}
+
+.chip-orbit-two {
+    width: 490px;
+    height: 260px;
+    border-color: rgba(65, 130, 255, .3);
+    transform: rotate(55deg);
+    animation: chipOrbitReverse 18s linear infinite;
+}
+
+.chip-orbit-three {
+    width: 380px;
+    height: 380px;
+    border-style: dashed;
+    border-color: rgba(0, 220, 255, .15);
+    animation: chipSpin 25s linear infinite;
+}
+
+.chip-float-label {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(0, 220, 255, .3);
+    background: rgba(13, 29, 46, .95);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+    backdrop-filter: blur(12px);
+    color: #d9f6ff;
+    font-size: 10px;
+    font-weight: 600;
+    animation: chipLabelFloat 4s ease-in-out infinite;
+}
+
+.chip-float-label i {
+    color: var(--chip-cyan);
+    font-size: 17px;
+}
+
+.label-diagnostic { top: 5%; left: 2%; }
+.label-repair { right: 0; top: 43%; animation-delay: 1s; }
+.label-testing { bottom: 5%; left: 22%; animation-delay: 2s; }
+
+.chip-spark {
+    position: absolute;
+    z-index: 6;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-cyan);
+    box-shadow: 0 0 15px var(--chip-cyan);
+    animation: chipSpark 3s ease-in-out infinite;
+}
+
+.spark-1 { top: 10%; right: 15%; }
+.spark-2 { bottom: 20%; right: 12%; animation-delay: .7s; }
+.spark-3 { top: 45%; left: 2%; animation-delay: 1.4s; }
+.spark-4 { bottom: 10%; left: 12%; animation-delay: 2s; }
+
+/* TRUST STRIP */
+
+.chip-trust-strip {
+    padding: 25px 0;
+    background: #0e1b2d;
+    border-top: 1px solid rgba(0, 220, 255, .12);
+    border-bottom: 1px solid rgba(0, 220, 255, .12);
+}
+
+.chip-trust-strip .row > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+}
+
+.chip-trust-strip i {
+    color: var(--chip-cyan);
+    font-size: 21px;
+}
+
+.chip-trust-strip span {
+    color: #dceaff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* SECTION HEADING */
+
+.chip-section-heading {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto 55px;
+}
+
+.chip-section-heading > span,
+.chip-subtitle {
+    color: var(--chip-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.chip-section-heading h2 {
+    color: #fff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.chip-section-heading h2 strong,
+.chip-tech-content h2 strong {
+    color: var(--chip-cyan);
+}
+
+.chip-section-heading p {
+    color: var(--chip-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* SERVICE CARDS */
+
+.chip-services-section {
+    padding: 110px 0;
+    background:
+        radial-gradient(circle at 90% 30%, rgba(0, 220, 255, .05), transparent 30%),
+        #080e1b;
+}
+
+.chip-service-card {
+    position: relative;
+    min-height: 260px;
+    height: 100%;
+    padding: 32px 27px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 220, 255, .14);
+    background: linear-gradient(145deg, #14243a, #0d1728);
+    transition: .4s ease;
+    transform-style: preserve-3d;
+}
+
+.chip-service-card::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: -90px;
+    bottom: -90px;
+    border-radius: 50%;
+    background: rgba(0, 220, 255, .09);
+    transition: .5s ease;
+}
+
+.chip-service-card:hover {
+    transform: translateY(-12px) rotateX(3deg);
+    border-color: var(--chip-cyan);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .4), 0 0 20px rgba(0, 220, 255, .08);
+}
+
+.chip-service-card:hover::after {
+    transform: scale(2);
+}
+
+.chip-service-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 23px;
+    border-radius: 14px;
+    color: var(--chip-cyan);
+    font-size: 26px;
+    border: 1px solid rgba(0, 220, 255, .3);
+    background: rgba(0, 220, 255, .09);
+    transition: .4s ease;
+}
+
+.chip-service-card:hover .chip-service-icon {
+    color: #06111e;
+    background: var(--chip-cyan);
+    transform: rotateY(180deg);
+}
+
+.chip-service-card h4 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.chip-service-card p {
+    color: var(--chip-muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.chip-service-number {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    color: rgba(0, 220, 255, .1);
+    font-size: 31px;
+    font-weight: 800;
+}
+
+/* TECHNOLOGY SECTION */
+
+.chip-technology-section {
+    padding: 100px 0;
+    background: #0e1b2d;
+}
+
+.chip-tech-visual {
+    height: 450px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-core {
+    position: relative;
+    z-index: 3;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #163e5c, #0a1b2c);
+    border: 2px solid var(--chip-cyan);
+    box-shadow: 0 0 40px rgba(0, 220, 255, .2), inset 0 0 25px rgba(0, 220, 255, .1);
+    animation: chipFloat 5s ease-in-out infinite;
+}
+
+.tech-core i {
+    font-size: 55px;
+    color: var(--chip-cyan);
+    margin-bottom: 12px;
+}
+
+.tech-core span {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tech-core small {
+    color: #8bbbd0;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.tech-radar {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px dashed rgba(0, 220, 255, .4);
+    border-radius: 50%;
+    animation: chipSpin 20s linear infinite;
+}
+
+.radar-two {
+    width: 410px;
+    height: 410px;
+    border-color: rgba(65, 130, 255, .2);
+    animation-direction: reverse;
+}
+
+.tech-point {
+    position: absolute;
+    z-index: 4;
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--chip-cyan);
+    background: #132c43;
+    border: 1px solid rgba(0, 220, 255, .5);
+    border-radius: 14px;
+    font-size: 21px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+    animation: chipPointFloat 4s ease-in-out infinite;
+}
+
+.tech-point-one { top: 20px; left: 50%; }
+.tech-point-two { right: 15px; top: 43%; animation-delay: .8s; }
+.tech-point-three { bottom: 20px; left: 50%; animation-delay: 1.6s; }
+.tech-point-four { left: 15px; top: 43%; animation-delay: 2.4s; }
+
+.chip-tech-content h2 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 16px 0 20px;
+}
+
+.chip-tech-content > p {
+    color: var(--chip-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.chip-tech-list {
+    display: grid;
+    gap: 22px;
+}
+
+.chip-tech-list > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.chip-tech-list > div > i {
+    color: var(--chip-cyan);
+    font-size: 19px;
+    margin-top: 3px;
+}
+
+.chip-tech-list strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.chip-tech-list small {
+    display: block;
+    color: var(--chip-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* PROCESS */
+
+.chip-process-section {
+    padding: 105px 0;
+    background: #080e1b;
+}
+
+.chip-process-card {
+    position: relative;
+    height: 100%;
+    min-height: 245px;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 220, 255, .14);
+    background: linear-gradient(145deg, #14243a, #0d1728);
+    transition: .4s ease;
+}
+
+.chip-process-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--chip-cyan);
+    box-shadow: 0 15px 35px rgba(0, 220, 255, .1);
+}
+
+.chip-process-card > span {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: rgba(0, 220, 255, .13);
+    font-size: 31px;
+    font-weight: 800;
+}
+
+.chip-process-card > i {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    color: var(--chip-cyan);
+    background: rgba(0, 220, 255, .1);
+    font-size: 25px;
+    transition: .4s ease;
+}
+
+.chip-process-card:hover > i {
+    color: #06111e;
+    background: var(--chip-cyan);
+    transform: rotateY(180deg);
+}
+
+.chip-process-card h4 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.chip-process-card p {
+    color: var(--chip-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.chip-cta-section {
+    padding: 30px 0 100px;
+    background: #080e1b;
+}
+
+.chip-cta-box {
+    position: relative;
+    min-height: 310px;
+    padding: 55px 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 220, 255, .35);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 90% 50%, rgba(0, 220, 255, .2), transparent 35%),
+        linear-gradient(115deg, #11243d, #102e4e);
+}
+
+.chip-cta-box::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: -160px;
+    right: -100px;
+    border: 1px solid rgba(0, 220, 255, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(0, 220, 255, .025), 0 0 0 70px rgba(0, 220, 255, .02);
+    animation: chipSpin 30s linear infinite;
+}
+
+.chip-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.chip-cta-content > span {
+    color: var(--chip-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.chip-cta-content h2 {
+    color: #fff;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.chip-cta-content h2 strong {
+    color: var(--chip-cyan);
+}
+
+.chip-cta-content p {
+    color: #b6c8db;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.chip-cta-visual {
+    position: relative;
+    z-index: 2;
+    width: 155px;
+    height: 155px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--chip-cyan);
+    font-size: 70px;
+    border: 1px solid rgba(0, 220, 255, .5);
+    border-radius: 50%;
+    background: rgba(0, 220, 255, .08);
+    box-shadow: 0 0 40px rgba(0, 220, 255, .15);
+    animation: chipFloat 4s ease-in-out infinite;
+}
+
+.cta-circuit {
+    position: absolute;
+    inset: -13px;
+    border: 1px dashed rgba(0, 220, 255, .5);
+    border-radius: 50%;
+    animation: chipSpin 12s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes chipSlideIn {
+    from { opacity: 0; transform: translateX(-45px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes chipVisualIn {
+    from { opacity: 0; transform: scale(.8) rotateY(20deg); }
+    to { opacity: 1; transform: scale(1) rotateY(0); }
+}
+
+@keyframes chipBoardFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -15px; }
+}
+
+@keyframes chipFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+}
+
+@keyframes chipLabelFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes chipPointFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+@keyframes chipSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+@keyframes chipOrbit {
+    from { transform: rotate(-35deg); }
+    to { transform: rotate(325deg); }
+}
+
+@keyframes chipOrbitReverse {
+    from { transform: rotate(55deg); }
+    to { transform: rotate(-305deg); }
+}
+
+@keyframes chipGradient {
+    from { background-position: 0%; }
+    to { background-position: 200%; }
+}
+
+@keyframes chipGlow {
+    0%, 100% { opacity: .5; scale: .9; }
+    50% { opacity: 1; scale: 1.2; }
+}
+
+@keyframes chipSpark {
+    0%, 100% { opacity: .3; scale: .7; }
+    50% { opacity: 1; scale: 1.6; }
+}
+
+@keyframes chipCircuitFlow {
+    0%, 100% { opacity: .35; }
+    50% { opacity: 1; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .chip-hero {
+        padding: 75px 0 35px;
+    }
+
+    .chip-hero-content {
+        text-align: center;
+    }
+
+    .chip-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .chip-hero-actions,
+    .chip-hero-features {
+        justify-content: center;
+    }
+
+    .chip-visual {
+        height: 490px;
+        margin-top: 20px;
+    }
+
+    .chip-technology-section {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .chip-hero {
+        padding: 100px 0 25px;
+    }
+
+    .chip-hero-content h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .chip-hero-content > p {
+        font-size: 12px;
+    }
+
+    .chip-hero-features {
+        gap: 13px;
+    }
+
+    .chip-hero-features div {
+        font-size: 9px;
+    }
+
+    .chip-visual {
+        height: 390px;
+        transform: scale(.9);
+        margin: 0 -15px;
+    }
+
+    .chip-board {
+        width: 290px;
+        height: 290px;
+    }
+
+    .main-chip {
+        width: 120px;
+        height: 120px;
+    }
+
+    .chip-inner i {
+        font-size: 30px;
+    }
+
+    .chip-orbit {
+        width: 330px;
+        height: 150px;
+    }
+
+    .chip-orbit-two {
+        width: 360px;
+        height: 210px;
+    }
+
+    .chip-orbit-three {
+        width: 300px;
+        height: 300px;
+    }
+
+    .chip-float-label {
+        padding: 9px 11px;
+        font-size: 8px;
+        gap: 7px;
+    }
+
+    .chip-float-label i {
+        font-size: 13px;
+    }
+
+    .label-diagnostic { top: 0; left: 0; }
+    .label-repair { right: 0; top: 45%; }
+    .label-testing { bottom: 0; left: 20%; }
+
+    .chip-trust-strip span {
+        font-size: 9px;
+    }
+
+    .chip-trust-strip i {
+        font-size: 17px;
+    }
+
+    .chip-services-section,
+    .chip-process-section {
+        padding: 75px 0;
+    }
+
+    .chip-section-heading {
+        margin-bottom: 35px;
+    }
+
+    .chip-tech-visual {
+        height: 370px;
+    }
+
+    .tech-core {
+        width: 155px;
+        height: 155px;
+    }
+
+    .tech-core i {
+        font-size: 42px;
+    }
+
+    .tech-radar {
+        width: 270px;
+        height: 270px;
+    }
+
+    .radar-two {
+        width: 330px;
+        height: 330px;
+    }
+
+    .tech-point {
+        width: 49px;
+        height: 49px;
+        font-size: 18px;
+    }
+
+    .chip-cta-box {
+        padding: 40px 25px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .chip-cta-visual {
+        display: none;
+    }
+
+    .chip-cta-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .chip-tag {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .chip-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .chip-hero-actions {
+        flex-direction: column;
+    }
+
+    .chip-btn,
+    .chip-btn-outline {
+        width: 100%;
+    }
+
+    .chip-hero-features {
+        gap: 12px 16px;
+    }
+
+    .chip-visual {
+        height: 340px;
+        transform: scale(.8);
+        margin: -5px -35px;
+    }
+
+    .chip-board {
+        width: 270px;
+        height: 270px;
+    }
+
+    .chip-float-label {
+        font-size: 7px;
+    }
+
+    .chip-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .chip-service-card {
+        min-height: 230px;
+    }
+
+    .chip-tech-content h2 {
+        font-size: 29px;
+    }
+
+    .chip-cta-content h2 {
+        font-size: 27px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .chip-repair-page *,
+    .chip-repair-page *::before,
+    .chip-repair-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    
+
+
+
+
+<section class="chip-repair-page">
+
+    <!-- HERO SECTION -->
+    <div class="chip-hero">
+        <div class="chip-circuit-bg"></div>
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="chip-hero-content">
+
+                        <span class="chip-tag">
+                            <i class="fas fa-microchip"></i>
+                            ADVANCED CHIP-LEVEL TECHNOLOGY
+                        </span>
+
+                        <h1>
+                            Precision Repair.
+                            <span>Powerful Recovery.</span>
+                        </h1>
+
+                        <p>
+                            Restore your computer's performance with advanced
+                            chip-level repair solutions. From motherboard
+                            diagnostics to component-level troubleshooting,
+                            we help bring faulty hardware back to life.
+                        </p>
+
+                        <div class="chip-hero-actions">
+                            <a href="tel:+917410184170" class="chip-btn">
+                                Get Repair Support
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                            <a href="#chip-services" class="chip-btn-outline">
+                                Explore Services
+                            </a>
+                        </div>
+
+                        <div class="chip-hero-features">
+                            <div>
+                                <i class="fas fa-microscope"></i>
+                                <span>Advanced Diagnostics</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-tools"></i>
+                                <span>Component-Level Repair</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Quality Testing</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 3D CHIP VISUAL -->
+                <div class="col-lg-6">
+                    <div class="chip-visual">
+
+                        <div class="chip-glow"></div>
+
+                        <div class="chip-orbit chip-orbit-one"></div>
+                        <div class="chip-orbit chip-orbit-two"></div>
+                        <div class="chip-orbit chip-orbit-three"></div>
+
+                        <div class="chip-board">
+
+                            <div class="board-line line-1"></div>
+                            <div class="board-line line-2"></div>
+                            <div class="board-line line-3"></div>
+                            <div class="board-line line-4"></div>
+                            <div class="board-line line-5"></div>
+                            <div class="board-line line-6"></div>
+
+                            <div class="board-component component-1"></div>
+                            <div class="board-component component-2"></div>
+                            <div class="board-component component-3"></div>
+                            <div class="board-component component-4"></div>
+
+                            <div class="main-chip">
+                                <div class="chip-inner">
+                                    <span class="chip-brand">IRINE</span>
+                                    <i class="fas fa-microchip"></i>
+                                    <small>TECH CORE</small>
+                                </div>
+                            </div>
+
+                            <div class="chip-pins pins-top"></div>
+                            <div class="chip-pins pins-bottom"></div>
+                            <div class="chip-pins pins-left"></div>
+                            <div class="chip-pins pins-right"></div>
+
+                        </div>
+
+                        <div class="chip-float-label label-diagnostic">
+                            <i class="fas fa-search"></i>
+                            <span>Precision Diagnosis</span>
+                        </div>
+
+                        <div class="chip-float-label label-repair">
+                            <i class="fas fa-bolt"></i>
+                            <span>Micro Component Repair</span>
+                        </div>
+
+                        <div class="chip-float-label label-testing">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Quality Testing</span>
+                        </div>
+
+                        <span class="chip-spark spark-1"></span>
+                        <span class="chip-spark spark-2"></span>
+                        <span class="chip-spark spark-3"></span>
+                        <span class="chip-spark spark-4"></span>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRUST STRIP -->
+    <div class="chip-trust-strip">
+        <div class="container">
+            <div class="row g-3">
+
+                <div class="col-6 col-md-3">
+                    <i class="fas fa-microchip"></i>
+                    <span>Micro-Level Expertise</span>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Accurate Diagnostics</span>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <i class="fas fa-tools"></i>
+                    <span>Precision Repairs</span>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <i class="fas fa-check-double"></i>
+                    <span>Post-Repair Testing</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div class="chip-services-section" id="chip-services">
+        <div class="container">
+
+            <div class="chip-section-heading">
+                <span>OUR REPAIR EXPERTISE</span>
+                <h2>Advanced <strong>Chip-Level Repair</strong></h2>
+                <p>
+                    Specialized hardware repair solutions for complex
+                    motherboard and electronic component issues.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4>Motherboard Chip Repair</h4>
+                        <p>
+                            Component-level motherboard diagnostics and
+                            repair for supported desktop and laptop boards.
+                        </p>
+                        <span class="chip-service-number">01</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Power IC Repair</h4>
+                        <p>
+                            Troubleshooting and repair of power management
+                            circuits and related electronic components.
+                        </p>
+                        <span class="chip-service-number">02</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-memory"></i>
+                        </div>
+                        <h4>BIOS & IC Programming</h4>
+                        <p>
+                            BIOS diagnostics, supported firmware recovery
+                            and compatible IC programming services.
+                        </p>
+                        <span class="chip-service-number">03</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h4>Reballing & BGA Repair</h4>
+                        <p>
+                            Specialized BGA component inspection and
+                            rework where technically suitable.
+                        </p>
+                        <span class="chip-service-number">04</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h4>Charging Circuit Repair</h4>
+                        <p>
+                            Diagnosis of charging ports, charging ICs
+                            and related motherboard circuits.
+                        </p>
+                        <span class="chip-service-number">05</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="chip-service-card">
+                        <div class="chip-service-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h4>Motherboard Diagnostics</h4>
+                        <p>
+                            Detailed testing to identify short circuits,
+                            faulty components and hardware-level failures.
+                        </p>
+                        <span class="chip-service-number">06</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- REPAIR TECHNOLOGY -->
+    <div class="chip-technology-section">
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <div class="chip-tech-visual">
+
+                        <div class="tech-radar"></div>
+                        <div class="tech-radar radar-two"></div>
+
+                        <div class="tech-core">
+                            <i class="fas fa-microchip"></i>
+                            <span>CHIP LEVEL</span>
+                            <small>PRECISION REPAIR</small>
+                        </div>
+
+                        <div class="tech-point tech-point-one">
+                            <i class="fas fa-search"></i>
+                        </div>
+
+                        <div class="tech-point tech-point-two">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+
+                        <div class="tech-point tech-point-three">
+                            <i class="fas fa-tools"></i>
+                        </div>
+
+                        <div class="tech-point tech-point-four">
+                            <i class="fas fa-check"></i>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="chip-tech-content">
+
+                        <span class="chip-subtitle">BEYOND BASIC HARDWARE REPAIR</span>
+
+                        <h2>
+                            Small Components.
+                            <strong>Big Solutions.</strong>
+                        </h2>
+
+                        <p>
+                            Not every motherboard issue requires complete
+                            board replacement. Our chip-level approach
+                            focuses on identifying faulty components and
+                            evaluating whether a targeted repair is possible.
+                        </p>
+
+                        <div class="chip-tech-list">
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>
+                                    <strong>Detailed Fault Detection</strong>
+                                    <small>Inspect circuits and identify the source of hardware faults.</small>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>
+                                    <strong>Component-Level Solutions</strong>
+                                    <small>Repair or replace compatible faulty electronic components.</small>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check-circle"></i>
+                                <span>
+                                    <strong>Functional Testing</strong>
+                                    <small>Verify repaired components and system functionality.</small>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- REPAIR PROCESS -->
+    <div class="chip-process-section">
+        <div class="container">
+
+            <div class="chip-section-heading">
+                <span>OUR WORKFLOW</span>
+                <h2>How We <strong>Repair Your Device</strong></h2>
+                <p>
+                    A systematic repair process focused on accurate
+                    diagnosis, suitable repair and functional verification.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="chip-process-card">
+                        <span>01</span>
+                        <i class="fas fa-clipboard-check"></i>
+                        <h4>Device Inspection</h4>
+                        <p>Understand the symptoms and inspect the hardware condition.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="chip-process-card">
+                        <span>02</span>
+                        <i class="fas fa-search"></i>
+                        <h4>Fault Diagnosis</h4>
+                        <p>Identify the affected circuit or faulty electronic component.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="chip-process-card">
+                        <span>03</span>
+                        <i class="fas fa-screwdriver-wrench"></i>
+                        <h4>Precision Repair</h4>
+                        <p>Carry out the appropriate component-level repair after approval.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="chip-process-card">
+                        <span>04</span>
+                        <i class="fas fa-check-double"></i>
+                        <h4>Final Testing</h4>
+                        <p>Verify device operation and check the repaired hardware.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="chip-cta-section">
+        <div class="container">
+
+            <div class="chip-cta-box">
+
+                <div class="chip-cta-content">
+                    <span>EXPERT HARDWARE REPAIR SOLUTIONS</span>
+
+                    <h2>
+                        Don't Replace It.
+                        <strong>Explore Repair Options.</strong>
+                    </h2>
+
+                    <p>
+                        Get your motherboard and electronic components
+                        professionally inspected by IRINE TECHNOLOGIES.
+                    </p>
+
+                    <a href="tel:+917410184170" class="chip-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Us: +91 74101 84170
+                    </a>
+                </div>
+
+                <div class="chip-cta-visual">
+                    <i class="fas fa-microchip"></i>
+                    <span class="cta-circuit"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+    <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

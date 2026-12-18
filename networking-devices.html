@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Devices Solutions | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+   <style>
+
+/* =============== NETWORKING SOLUTIONS =============== */
+
+.network-page {
+    --net-bg: #080e1b;
+    --net-card: #101a2c;
+    --net-cyan: #00d9ff;
+    --net-blue: #3478ff;
+    background: var(--net-bg);
+    color: #fff;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.network-page * {
+    box-sizing: border-box;
+}
+
+.network-page a {
+    text-decoration: none;
+}
+
+.network-hero {
+    padding: 130px 0 75px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 80% 45%, rgba(0, 217, 255, .12), transparent 40%),
+        radial-gradient(ellipse at 10% 10%, rgba(52, 120, 255, .12), transparent 35%),
+        #080e1b;
+}
+
+.network-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--net-cyan);
+    border: 1px solid rgba(0,217,255,.3);
+    background: rgba(0,217,255,.06);
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.network-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--net-cyan);
+    box-shadow: 0 0 12px var(--net-cyan);
+    animation: networkBlink 1.5s infinite;
+}
+
+.network-hero h1 {
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 800;
+    line-height: 1.13;
+    margin: 25px 0;
+    letter-spacing: -2px;
+}
+
+.network-hero h1 span {
+    color: var(--net-cyan);
+    text-shadow: 0 0 30px rgba(0,217,255,.25);
+}
+
+.network-hero p {
+    max-width: 550px;
+    color: #a9b7cc;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.network-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.network-btn-primary,
+.network-btn-outline {
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .35s;
+}
+
+.network-btn-primary {
+    color: #06111c;
+    background: var(--net-cyan);
+    box-shadow: 0 0 25px rgba(0,217,255,.22);
+}
+
+.network-btn-primary:hover {
+    color: #06111c;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,217,255,.35);
+}
+
+.network-btn-primary i {
+    margin-left: 10px;
+}
+
+.network-btn-outline {
+    border: 1px solid #31445e;
+    color: #fff;
+}
+
+.network-btn-outline:hover {
+    color: var(--net-cyan);
+    border-color: var(--net-cyan);
+    transform: translateY(-5px);
+}
+
+.network-stats {
+    display: flex;
+    gap: 38px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.network-stats h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--net-cyan);
+    margin-bottom: 5px;
+}
+
+.network-stats span {
+    color: #8d9cb2;
+    font-size: 11px;
+}
+
+/* 3D ROUTER VISUAL */
+
+.network-visual {
+    min-height: 470px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.network-center-glow {
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    background: rgba(0,217,255,.15);
+    filter: blur(75px);
+    border-radius: 50%;
+}
+
+.network-orbit {
+    position: absolute;
+    border: 1px solid rgba(0,217,255,.22);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.orbit-one {
+    width: 390px;
+    height: 390px;
+    animation: networkOrbit 15s linear infinite;
+}
+
+.orbit-two {
+    width: 310px;
+    height: 310px;
+    border-style: dashed;
+    animation: networkOrbit 22s linear infinite reverse;
+}
+
+.orbit-three {
+    width: 450px;
+    height: 450px;
+    border-color: rgba(52,120,255,.2);
+    animation: networkOrbit 28s linear infinite;
+}
+
+.network-router {
+    width: 270px;
+    position: relative;
+    z-index: 3;
+    transform-style: preserve-3d;
+    animation: routerFloat 4s ease-in-out infinite;
+}
+
+.router-antennas {
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: relative;
+    z-index: 0;
+}
+
+.router-antennas span {
+    width: 9px;
+    height: 105px;
+    background: linear-gradient(90deg,#253c5c,#a7d9e8,#213b59);
+    border-radius: 10px;
+    transform: rotate(9deg);
+    transform-origin: bottom;
+    box-shadow: 0 0 15px rgba(0,217,255,.25);
+}
+
+.router-antennas span:last-child {
+    transform: rotate(-9deg);
+}
+
+.router-body {
+    height: 110px;
+    position: relative;
+    border-radius: 18px 18px 25px 25px;
+    background: linear-gradient(145deg,#344f70,#13233a 48%,#071321);
+    border: 1px solid rgba(0,217,255,.55);
+    box-shadow:
+        0 25px 45px rgba(0,0,0,.5),
+        inset 0 2px 12px rgba(255,255,255,.2),
+        0 0 35px rgba(0,217,255,.18);
+    transform: rotateX(12deg);
+}
+
+.router-logo {
+    position: absolute;
+    top: 27px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--net-cyan);
+    font-size: 32px;
+    text-shadow: 0 0 20px var(--net-cyan);
+}
+
+.router-lights {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.router-lights span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ffae;
+    box-shadow: 0 0 10px #00ffae;
+    animation: networkBlink 1s infinite alternate;
+}
+
+.router-lights span:nth-child(2),
+.router-lights span:nth-child(4) {
+    animation-delay: .5s;
+}
+
+.router-front-line {
+    position: absolute;
+    bottom: -7px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: var(--net-cyan);
+    filter: blur(3px);
+}
+
+.router-base {
+    width: 290px;
+    height: 22px;
+    margin: -2px auto 0;
+    background: linear-gradient(90deg,#101b2d,#4d6887,#101b2d);
+    border-radius: 50%;
+    box-shadow: 0 12px 20px rgba(0,0,0,.6);
+}
+
+.network-float {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    border: 1px solid rgba(0,217,255,.3);
+    border-radius: 12px;
+    background: rgba(13,28,48,.92);
+    box-shadow: 0 10px 35px rgba(0,0,0,.3);
+    color: #c8d7e8;
+    font-size: 11px;
+    backdrop-filter: blur(12px);
+}
+
+.network-float i {
+    font-size: 19px;
+    color: var(--net-cyan);
+}
+
+.network-float-one {
+    top: 65px;
+    left: 0;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.network-float-two {
+    right: 0;
+    top: 175px;
+    animation: floatCard 5s ease-in-out infinite .5s;
+}
+
+.network-float-three {
+    left: 10px;
+    bottom: 55px;
+    animation: floatCard 4.5s ease-in-out infinite 1s;
+}
+
+.network-signal {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--net-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--net-cyan);
+    animation: signalPulse 2s infinite;
+}
+
+.signal-one { top: 20%; right: 23%; }
+.signal-two { bottom: 20%; right: 18%; animation-delay: .7s; }
+.signal-three { top: 48%; left: 5%; animation-delay: 1.2s; }
+
+/* TRUST STRIP */
+
+.network-trust {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    padding: 23px;
+    margin-top: 5px;
+    background: #101b2c;
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 14px;
+}
+
+.network-trust div {
+    text-align: center;
+    color: #b8c7d9;
+    font-size: 12px;
+}
+
+.network-trust i {
+    color: var(--net-cyan);
+    margin-right: 7px;
+}
+
+/* COMMON SECTION */
+
+.section-space {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.network-heading {
+    margin-bottom: 50px;
+}
+
+.network-heading > span,
+.network-cta > div > span {
+    color: var(--net-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.network-heading h2 {
+    font-size: clamp(29px,4vw,43px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.network-heading h2 b {
+    color: var(--net-cyan);
+}
+
+.network-heading p {
+    color: #91a2b9;
+    font-size: 14px;
+}
+
+/* PRODUCT CARDS */
+
+.network-card {
+    height: 100%;
+    min-height: 260px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(145deg,#14233a,#0d1728);
+    border: 1px solid rgba(120,160,210,.12);
+    transition: .4s ease;
+}
+
+.network-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -70px;
+    bottom: -80px;
+    background: var(--net-cyan);
+    opacity: .05;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.network-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0,217,255,.65);
+    box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 0 25px rgba(0,217,255,.08);
+}
+
+.network-card:hover::before {
+    transform: scale(2);
+    opacity: .12;
+}
+
+.network-card-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(0,217,255,.1);
+    border: 1px solid rgba(0,217,255,.2);
+    color: var(--net-cyan);
+    font-size: 24px;
+    transition: .4s;
+}
+
+.network-card:hover .network-card-icon {
+    transform: rotateY(180deg);
+    background: var(--net-cyan);
+    color: #06111c;
+}
+
+.network-card-number {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-size: 38px;
+    font-weight: 800;
+    color: rgba(255,255,255,.06);
+}
+
+.network-card h4 {
+    font-size: 18px;
+    margin: 24px 0 12px;
+    font-weight: 600;
+}
+
+.network-card p {
+    color: #93a5bd;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 70px;
+}
+
+.network-card a {
+    display: inline-block;
+    color: var(--net-cyan);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.network-card a i {
+    margin-left: 6px;
+    transition: .3s;
+}
+
+.network-card a:hover i {
+    transform: translateX(6px);
+}
+
+/* WHY CHOOSE US */
+
+.network-why {
+    padding: 90px 0;
+    background: linear-gradient(110deg,#0d192c,#0a1220);
+    border-top: 1px solid rgba(0,217,255,.08);
+    border-bottom: 1px solid rgba(0,217,255,.08);
+}
+
+.network-heading-left {
+    margin-bottom: 20px;
+}
+
+.network-why-text {
+    color: #98a9bf;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.network-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.network-feature > i {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0,217,255,.12);
+    color: var(--net-cyan);
+    font-size: 12px;
+}
+
+.network-feature h5 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.network-feature p {
+    color: #8ea0b7;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* NETWORK CONNECTION DIAGRAM */
+
+.network-why-visual {
+    height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.network-why-circle {
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    border: 1px dashed rgba(0,217,255,.4);
+    border-radius: 50%;
+    animation: networkOrbit 25s linear infinite;
+}
+
+.network-why-circle::before,
+.network-why-circle::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(52,120,255,.3);
+    border-radius: 50%;
+}
+
+.network-why-circle::after {
+    inset: -25px;
+    border-style: dashed;
+    border-color: rgba(0,217,255,.12);
+}
+
+.network-hub {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 30px;
+    background: linear-gradient(145deg,#123e58,#101c34);
+    border: 1px solid var(--net-cyan);
+    box-shadow: 0 0 45px rgba(0,217,255,.25);
+    z-index: 2;
+    color: var(--net-cyan);
+}
+
+.network-hub i {
+    font-size: 35px;
+}
+
+.network-hub span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.network-connection {
+    width: 62px;
+    height: 62px;
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: var(--net-cyan);
+    background: #142b43;
+    border: 1px solid rgba(0,217,255,.5);
+    box-shadow: 0 0 25px rgba(0,217,255,.12);
+    font-size: 23px;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.connection-a { top: 25px; left: 50%; transform: translateX(-50%); }
+.connection-b { right: 35px; top: 50%; }
+.connection-c { bottom: 25px; left: 50%; transform: translateX(-50%); }
+.connection-d { left: 35px; top: 50%; }
+
+/* CTA */
+
+.network-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 55px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,217,255,.3);
+    background: linear-gradient(115deg,#102b42,#101a30 65%,#122e45);
+}
+
+.network-cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 10%;
+    top: -180px;
+    background: var(--net-cyan);
+    filter: blur(120px);
+    opacity: .18;
+}
+
+.network-cta h2 {
+    font-size: clamp(25px,3.5vw,38px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.network-cta p {
+    color: #a5b7ca;
+    font-size: 13px;
+    margin: 0;
+}
+
+.network-cta-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    color: #06111c;
+    background: var(--net-cyan);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.network-cta-btn:hover {
+    color: #06111c;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,217,255,.25);
+}
+
+.network-cta-btn i {
+    margin-right: 8px;
+}
+
+/* ANIMATIONS */
+
+@keyframes routerFloat {
+    0%,100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-18px) rotateY(5deg); }
+}
+
+@keyframes networkOrbit {
+    to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes floatCard {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes networkBlink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@keyframes signalPulse {
+    0% { transform: scale(.6); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .network-hero {
+        padding-top: 70px;
+    }
+
+    .network-visual {
+        min-height: 430px;
+    }
+
+    .network-stats {
+        gap: 25px;
+    }
+
+    .network-trust {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .network-why-visual {
+        height: 340px;
+    }
+}
+
+@media (max-width: 576px) {
+    .network-hero {
+        padding: 102px 0 40px;
+    }
+
+    .network-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .network-hero p {
+        font-size: 13px;
+    }
+
+    .network-stats {
+        gap: 18px;
+    }
+
+    .network-stats h3 {
+        font-size: 21px;
+    }
+
+    .network-visual {
+        min-height: 350px;
+        transform: scale(.82);
+        margin: -10px -30px;
+    }
+
+    .network-float {
+        padding: 10px;
+        font-size: 9px;
+    }
+
+    .network-float-one { left: -5px; }
+    .network-float-two { right: -5px; }
+    .network-float-three { left: -5px; }
+
+    .network-trust {
+        padding: 18px 10px;
+        gap: 20px 8px;
+    }
+
+    .network-trust div {
+        font-size: 10px;
+    }
+
+    .section-space {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .network-heading {
+        margin-bottom: 35px;
+    }
+
+    .network-card {
+        min-height: auto;
+    }
+
+    .network-why {
+        padding: 65px 0;
+    }
+
+    .network-why-visual {
+        height: 300px;
+    }
+
+    .network-cta {
+        padding: 30px 22px;
+    }
+
+    .network-cta .col-lg-4 {
+        text-align: left !important;
+        margin-top: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-page *,
+    .network-page *::before,
+    .network-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+   </style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    
+<!-- ================= NETWORKING DEVICES SOLUTIONS ================= -->
+<section class="network-page">
+
+    <!-- HERO SECTION -->
+    <div class="network-hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="network-tag">
+                        <span class="network-pulse"></span>
+                        SMART NETWORKING SOLUTIONS
+                    </div>
+
+                    <h1>
+                        Build a Faster<br>
+                        <span>Stronger Network</span>
+                    </h1>
+
+                    <p>
+                        Power your business with reliable networking devices,
+                        secure infrastructure and high-performance connectivity
+                        solutions designed for modern businesses.
+                    </p>
+
+                    <div class="network-buttons">
+                        <a href="#network-products" class="network-btn-primary">
+                            Explore Solutions <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="Contact.html" class="network-btn-outline">
+                            Contact Us
+                        </a>
+                    </div>
+
+                    <div class="network-stats">
+                        <div>
+                            <h3>99.9%</h3>
+                            <span>Network Reliability</span>
+                        </div>
+                        <div>
+                            <h3>24/7</h3>
+                            <span>Connectivity</span>
+                        </div>
+                        <div>
+                            <h3>100%</h3>
+                            <span>Smart Solutions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="network-visual">
+
+                        <div class="network-orbit orbit-one"></div>
+                        <div class="network-orbit orbit-two"></div>
+                        <div class="network-orbit orbit-three"></div>
+
+                        <div class="network-center-glow"></div>
+
+                        <!-- Router -->
+                        <div class="network-router">
+                            <div class="router-antennas">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="router-body">
+                                <div class="router-logo">
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                                <div class="router-lights">
+                                    <span></span><span></span>
+                                    <span></span><span></span>
+                                    <span></span>
+                                </div>
+                                <div class="router-front-line"></div>
+                            </div>
+                            <div class="router-base"></div>
+                        </div>
+
+                        <!-- Floating Icons -->
+                        <div class="network-float network-float-one">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Network</span>
+                        </div>
+
+                        <div class="network-float network-float-two">
+                            <i class="fas fa-server"></i>
+                            <span>High Performance</span>
+                        </div>
+
+                        <div class="network-float network-float-three">
+                            <i class="fas fa-network-wired"></i>
+                            <span>Smart Connectivity</span>
+                        </div>
+
+                        <div class="network-signal signal-one"></div>
+                        <div class="network-signal signal-two"></div>
+                        <div class="network-signal signal-three"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRUST STRIP -->
+    <div class="container">
+        <div class="network-trust">
+            <div><i class="fas fa-wifi"></i> High-Speed Connectivity</div>
+            <div><i class="fas fa-shield-alt"></i> Advanced Security</div>
+            <div><i class="fas fa-network-wired"></i> Reliable Infrastructure</div>
+            <div><i class="fas fa-headset"></i> Expert Support</div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="network-products section-space" id="network-products">
+        <div class="container">
+
+            <div class="network-heading text-center">
+                <span>OUR NETWORKING PRODUCTS</span>
+                <h2>Complete <b>Networking Solutions</b></h2>
+                <p>
+                    Everything you need to create a secure, stable and
+                    high-speed network infrastructure.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="network-card-number">01</div>
+                        <h4>Wi-Fi Routers</h4>
+                        <p>
+                            High-speed wireless routers for seamless internet
+                            connectivity at home and in the office.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="network-card-number">02</div>
+                        <h4>Network Switches</h4>
+                        <p>
+                            Efficient managed and unmanaged switches for
+                            stable wired network communication.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="network-card-number">03</div>
+                        <h4>Firewall Solutions</h4>
+                        <p>
+                            Protect your business network with advanced
+                            firewall and network security devices.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <div class="network-card-number">04</div>
+                        <h4>Wi-Fi Access Points</h4>
+                        <p>
+                            Expand wireless coverage with reliable access
+                            points for offices and enterprise environments.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="network-card-number">05</div>
+                        <h4>Server & Rack Solutions</h4>
+                        <p>
+                            Organized server racks and networking cabinets
+                            for professional IT infrastructure.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="network-card">
+                        <div class="network-card-icon">
+                            <i class="fas fa-ethernet"></i>
+                        </div>
+                        <div class="network-card-number">06</div>
+                        <h4>Network Cables & Accessories</h4>
+                        <p>
+                            Quality Ethernet cables, connectors and
+                            accessories for dependable network connections.
+                        </p>
+                        <a href="Contact.html">Explore Solution <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="network-why">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="network-why-visual">
+                        <div class="network-why-circle"></div>
+
+                        <div class="network-connection connection-a">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="network-connection connection-b">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="network-connection connection-c">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="network-connection connection-d">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+
+                        <div class="network-hub">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>NETWORK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="network-heading network-heading-left">
+                        <span>WHY CHOOSE IRINE TECHNOLOGIES</span>
+                        <h2>Connecting Your Business to a <b>Smarter Future</b></h2>
+                    </div>
+
+                    <p class="network-why-text">
+                        We provide dependable networking products and
+                        infrastructure solutions that help businesses stay
+                        connected, protected and productive.
+                    </p>
+
+                    <div class="network-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Reliable Network Infrastructure</h5>
+                            <p>Build a stable network for your business operations.</p>
+                        </div>
+                    </div>
+
+                    <div class="network-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Advanced Network Security</h5>
+                            <p>Strengthen your network with security-focused solutions.</p>
+                        </div>
+                    </div>
+
+                    <div class="network-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Scalable Connectivity</h5>
+                            <p>Choose solutions that grow with your business.</p>
+                        </div>
+                    </div>
+
+                    <div class="network-feature">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h5>Professional Assistance</h5>
+                            <p>Get support in selecting suitable networking products.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container section-space" id="network-contact">
+        <div class="network-cta">
+            <div class="network-cta-glow"></div>
+            <div class="row align-items-center position-relative">
+                <div class="col-lg-8">
+                    <span>LET'S BUILD YOUR NETWORK</span>
+                    <h2>Ready to Upgrade Your Network Infrastructure?</h2>
+                    <p>
+                        Find the right networking products and connectivity
+                        solutions for your business.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="tel:+917410184170" class="network-cta-btn">
+                        <i class="fas fa-phone-alt"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- ================= END NETWORKING SOLUTIONS ================= -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+
+  <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

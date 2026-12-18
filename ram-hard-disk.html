@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAM & Hard Disk Upgrade | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+    
+/* =============== RAM & HARD DISK UPGRADE =============== */
+
+.upgrade-page {
+    --up-bg: #080e1b;
+    --up-cyan: #00d9ff;
+    --up-blue: #397cff;
+    background: var(--up-bg);
+    color: #fff;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.upgrade-page * {
+    box-sizing: border-box;
+}
+
+.upgrade-page a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.upgrade-hero {
+    padding: 130px 0 75px;
+    background:
+        radial-gradient(ellipse at 80% 45%,rgba(0,217,255,.13),transparent 40%),
+        radial-gradient(ellipse at 5% 5%,rgba(57,124,255,.13),transparent 35%),
+        #080e1b;
+}
+
+.upgrade-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    color: var(--up-cyan);
+    border: 1px solid rgba(0,217,255,.3);
+    background: rgba(0,217,255,.06);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.upgrade-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--up-cyan);
+    box-shadow: 0 0 12px var(--up-cyan);
+    animation: upgradeBlink 1.2s infinite alternate;
+}
+
+.upgrade-hero h1 {
+    font-size: clamp(40px,5vw,65px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 25px 0;
+}
+
+.upgrade-hero h1 span {
+    color: var(--up-cyan);
+    text-shadow: 0 0 30px rgba(0,217,255,.25);
+}
+
+.upgrade-hero p {
+    max-width: 540px;
+    color: #a5b5ca;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.upgrade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.upgrade-btn,
+.upgrade-outline {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .35s;
+}
+
+.upgrade-btn {
+    color: #06111c;
+    background: var(--up-cyan);
+    box-shadow: 0 0 25px rgba(0,217,255,.2);
+}
+
+.upgrade-btn:hover {
+    color: #06111c;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,217,255,.3);
+}
+
+.upgrade-btn i {
+    margin-left: 8px;
+}
+
+.upgrade-outline {
+    color: white;
+    border: 1px solid #354760;
+}
+
+.upgrade-outline:hover {
+    color: var(--up-cyan);
+    border-color: var(--up-cyan);
+    transform: translateY(-5px);
+}
+
+.upgrade-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 48px;
+}
+
+.upgrade-stats h3 {
+    color: var(--up-cyan);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.upgrade-stats span {
+    color: #91a2b9;
+    font-size: 10px;
+}
+
+/* 3D HARDWARE VISUAL */
+
+.upgrade-visual {
+    min-height: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.upgrade-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(0,217,255,.15);
+    filter: blur(85px);
+}
+
+.upgrade-orbit {
+    position: absolute;
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+}
+
+.upgrade-orbit-one {
+    width: 380px;
+    height: 380px;
+    animation: upgradeOrbit 18s linear infinite;
+}
+
+.upgrade-orbit-two {
+    width: 460px;
+    height: 460px;
+    border-style: dashed;
+    border-color: rgba(57,124,255,.2);
+    animation: upgradeOrbit 25s linear infinite reverse;
+}
+
+/* RAM MODULE */
+
+.ram-module {
+    width: 280px;
+    height: 85px;
+    position: absolute;
+    z-index: 3;
+    top: 105px;
+    left: 50%;
+    margin-left: -140px;
+    border-radius: 8px;
+    border: 1px solid #26c9a0;
+    background: linear-gradient(135deg,#164c43,#09251f 55%,#17483c);
+    box-shadow: 0 18px 35px rgba(0,0,0,.4),0 0 25px rgba(0,255,174,.15);
+    transform: rotate(-12deg) rotateY(-12deg);
+    animation: ramFloat 4s ease-in-out infinite;
+}
+
+.ram-chip {
+    position: absolute;
+    top: 15px;
+    width: 25px;
+    height: 34px;
+    border: 1px solid rgba(0,255,174,.5);
+    border-radius: 4px;
+    background: linear-gradient(145deg,#213d3b,#081a17);
+    box-shadow: inset 0 0 10px rgba(0,255,174,.12);
+}
+
+.ram-chip-one { left: 16px; }
+.ram-chip-two { left: 53px; }
+.ram-chip-three { left: 90px; }
+.ram-chip-four { left: 127px; }
+.ram-chip-five { left: 164px; }
+.ram-chip-six { left: 201px; }
+
+.ram-label {
+    position: absolute;
+    right: 12px;
+    top: 5px;
+    color: #8fffe0;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ram-connectors {
+    position: absolute;
+    bottom: -7px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.ram-connectors span {
+    width: 13px;
+    height: 7px;
+    background: #d8bb61;
+    border-radius: 0 0 3px 3px;
+}
+
+/* SSD MODULE */
+
+.ssd-module {
+    width: 245px;
+    height: 95px;
+    position: absolute;
+    z-index: 4;
+    top: 245px;
+    left: 50%;
+    margin-left: -120px;
+    padding: 10px;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#253b58,#0c1728 65%,#1a2b43);
+    border: 1px solid rgba(0,217,255,.7);
+    box-shadow: 0 22px 40px rgba(0,0,0,.5),0 0 30px rgba(0,217,255,.16);
+    transform: rotate(10deg) rotateY(12deg);
+    animation: ssdFloat 4.5s ease-in-out infinite;
+}
+
+.ssd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--up-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ssd-top i {
+    font-size: 20px;
+}
+
+.ssd-board {
+    height: 48px;
+    position: relative;
+    margin-top: 5px;
+}
+
+.ssd-chip {
+    width: 45px;
+    height: 32px;
+    position: absolute;
+    left: 20px;
+    top: 5px;
+    background: linear-gradient(145deg,#132b43,#07121f);
+    border: 1px solid rgba(0,217,255,.5);
+    border-radius: 4px;
+}
+
+.ssd-chip.small {
+    left: 100px;
+    width: 27px;
+    height: 25px;
+}
+
+.ssd-line {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    width: 75px;
+    height: 2px;
+    background: var(--up-cyan);
+    opacity: .7;
+    box-shadow: 0 0 8px var(--up-cyan);
+}
+
+.ssd-connector {
+    position: absolute;
+    right: -2px;
+    top: 32px;
+    display: flex;
+    gap: 5px;
+}
+
+.ssd-connector span {
+    width: 5px;
+    height: 15px;
+    background: #d9bb6b;
+}
+
+.upgrade-float {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: rgba(13,27,46,.95);
+    border: 1px solid rgba(0,217,255,.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+    backdrop-filter: blur(12px);
+    font-size: 10px;
+    color: #d0dfed;
+}
+
+.upgrade-float i {
+    font-size: 20px;
+    color: var(--up-cyan);
+}
+
+.upgrade-float strong,
+.upgrade-float small {
+    display: block;
+}
+
+.upgrade-float strong {
+    font-size: 11px;
+    color: white;
+}
+
+.upgrade-float small {
+    color: #91a5bd;
+    font-size: 9px;
+}
+
+.upgrade-float-one {
+    top: 45px;
+    left: 0;
+    animation: upgradeFloat 4s ease-in-out infinite;
+}
+
+.upgrade-float-two {
+    top: 210px;
+    right: 0;
+    animation: upgradeFloat 5s ease-in-out infinite .5s;
+}
+
+.upgrade-float-three {
+    bottom: 45px;
+    left: 10px;
+    animation: upgradeFloat 4.5s ease-in-out infinite 1s;
+}
+
+.upgrade-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--up-cyan);
+    box-shadow: 0 0 15px var(--up-cyan);
+    animation: upgradeParticle 2s infinite;
+}
+
+.particle-one { top: 20%; right: 18%; }
+.particle-two { bottom: 20%; right: 15%; animation-delay: .7s; }
+.particle-three { top: 50%; left: 8%; animation-delay: 1s; }
+
+/* TRUST BAR */
+
+.upgrade-trust {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    padding: 23px;
+    border-radius: 14px;
+    background: #101b2c;
+    border: 1px solid rgba(0,217,255,.15);
+}
+
+.upgrade-trust div {
+    text-align: center;
+    color: #b8c7d9;
+    font-size: 11px;
+}
+
+.upgrade-trust i {
+    color: var(--up-cyan);
+    margin-right: 7px;
+}
+
+/* COMMON SECTION */
+
+.upgrade-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.upgrade-heading {
+    margin-bottom: 50px;
+}
+
+.upgrade-heading > span,
+.upgrade-cta > div > span {
+    color: var(--up-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.upgrade-heading h2 {
+    font-size: clamp(28px,4vw,43px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.upgrade-heading h2 b {
+    color: var(--up-cyan);
+}
+
+.upgrade-heading p {
+    color: #94a5bc;
+    font-size: 13px;
+}
+
+/* UPGRADE CARDS */
+
+.upgrade-card {
+    height: 100%;
+    min-height: 265px;
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 16px;
+    background: linear-gradient(145deg,#14233a,#0d1728);
+    border: 1px solid rgba(120,160,210,.13);
+    transition: .4s ease;
+}
+
+.upgrade-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -75px;
+    bottom: -80px;
+    background: var(--up-cyan);
+    opacity: .05;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0,217,255,.65);
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+}
+
+.upgrade-card:hover::after {
+    transform: scale(2);
+    opacity: .12;
+}
+
+.upgrade-card-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(0,217,255,.1);
+    border: 1px solid rgba(0,217,255,.2);
+    color: var(--up-cyan);
+    font-size: 24px;
+    transition: .4s;
+}
+
+.upgrade-card:hover .upgrade-card-icon {
+    transform: rotateY(180deg);
+    color: #06111c;
+    background: var(--up-cyan);
+}
+
+.upgrade-number {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    color: rgba(255,255,255,.06);
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.upgrade-card h4 {
+    margin: 23px 0 12px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.upgrade-card p {
+    color: #93a5bd;
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 70px;
+}
+
+.upgrade-card a {
+    display: inline-block;
+    color: var(--up-cyan);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.upgrade-card a i {
+    margin-left: 6px;
+    transition: .3s;
+}
+
+.upgrade-card a:hover i {
+    transform: translateX(6px);
+}
+
+/* PERFORMANCE SECTION */
+
+.upgrade-performance {
+    padding: 90px 0;
+    background: linear-gradient(110deg,#0d192c,#091322);
+    border-top: 1px solid rgba(0,217,255,.08);
+    border-bottom: 1px solid rgba(0,217,255,.08);
+}
+
+.upgrade-heading-left {
+    margin-bottom: 20px;
+}
+
+.upgrade-description {
+    color: #9aabc1;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.upgrade-benefit {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin: 20px 0;
+}
+
+.benefit-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: var(--up-cyan);
+    background: rgba(0,217,255,.1);
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 11px;
+}
+
+.upgrade-benefit h5 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.upgrade-benefit p {
+    color: #91a3ba;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* PERFORMANCE GRAPH */
+
+.upgrade-speed-visual {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speed-card {
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#172940,#0b1729);
+    border: 1px solid rgba(0,217,255,.3);
+    box-shadow: 0 25px 50px rgba(0,0,0,.4),0 0 30px rgba(0,217,255,.08);
+    animation: speedFloat 5s ease-in-out infinite;
+}
+
+.speed-card-top {
+    display: flex;
+    justify-content: space-between;
+    color: #d8e6f4;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.speed-card-top i {
+    color: var(--up-cyan);
+    font-size: 20px;
+}
+
+.speed-item {
+    margin-bottom: 27px;
+}
+
+.speed-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+}
+
+.speed-label small {
+    color: #8397b0;
+    font-size: 9px;
+}
+
+.speed-track {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #25364c;
+}
+
+.speed-progress {
+    height: 100%;
+    border-radius: 20px;
+    transform-origin: left;
+    animation: speedGrow 2s ease-out both;
+}
+
+.hdd-progress {
+    width: 28%;
+    background: linear-gradient(90deg,#52657b,#899db3);
+}
+
+.ssd-progress {
+    width: 88%;
+    background: linear-gradient(90deg,#087eae,#00e4ff);
+    box-shadow: 0 0 12px rgba(0,217,255,.5);
+}
+
+.ram-progress {
+    width: 72%;
+    background: linear-gradient(90deg,#167e6c,#00e7aa);
+    box-shadow: 0 0 12px rgba(0,255,174,.3);
+}
+
+.speed-note {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #91a3ba;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.speed-note i {
+    color: var(--up-cyan);
+    margin-right: 5px;
+}
+
+.speed-decoration {
+    position: absolute;
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 50%;
+}
+
+.speed-decoration-one {
+    width: 300px;
+    height: 300px;
+    animation: upgradeOrbit 20s linear infinite;
+}
+
+.speed-decoration-two {
+    width: 390px;
+    height: 390px;
+    border-style: dashed;
+    animation: upgradeOrbit 28s linear infinite reverse;
+}
+
+/* CTA */
+
+.upgrade-cta {
+    padding: 55px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(0,217,255,.3);
+    background: linear-gradient(115deg,#102b42,#101a30 65%,#122e45);
+}
+
+.upgrade-cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 10%;
+    top: -180px;
+    background: var(--up-cyan);
+    filter: blur(120px);
+    opacity: .18;
+}
+
+.upgrade-cta h2 {
+    font-size: clamp(24px,3.5vw,37px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.upgrade-cta p {
+    color: #a5b7ca;
+    font-size: 13px;
+    margin: 0;
+}
+
+.upgrade-cta-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    color: #06111c;
+    background: var(--up-cyan);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.upgrade-cta-btn:hover {
+    color: #06111c;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,217,255,.25);
+}
+
+.upgrade-cta-btn i {
+    margin-right: 8px;
+}
+
+/* ANIMATIONS */
+
+@keyframes ramFloat {
+    0%,100% { translate: 0 0; rotate: -2deg; }
+    50% { translate: 0 -13px; rotate: 2deg; }
+}
+
+@keyframes ssdFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 13px; }
+}
+
+@keyframes upgradeOrbit {
+    to { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+@keyframes upgradeFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes upgradeBlink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@keyframes upgradeParticle {
+    0% { transform: scale(.6); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes speedFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+@keyframes speedGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px) {
+    .upgrade-hero {
+        padding-top: 70px;
+    }
+
+    .upgrade-visual {
+        min-height: 430px;
+    }
+
+    .upgrade-trust {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:576px) {
+    .upgrade-hero {
+        padding: 106px 0 35px;
+    }
+
+    .upgrade-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .upgrade-hero p {
+        font-size: 12px;
+    }
+
+    .upgrade-stats {
+        gap: 15px;
+    }
+
+    .upgrade-stats h3 {
+        font-size: 17px;
+    }
+
+    .upgrade-visual {
+        min-height: 350px;
+        transform: scale(.82);
+        margin: -10px -30px;
+    }
+
+    .upgrade-float {
+        padding: 10px;
+        font-size: 8px;
+    }
+
+    .upgrade-trust {
+        padding: 18px 10px;
+        gap: 18px 7px;
+    }
+
+    .upgrade-trust div {
+        font-size: 9px;
+    }
+
+    .upgrade-section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .upgrade-heading {
+        margin-bottom: 35px;
+    }
+
+    .upgrade-card {
+        min-height: auto;
+    }
+
+    .upgrade-performance {
+        padding: 65px 0;
+    }
+
+    .upgrade-speed-visual {
+        min-height: 320px;
+    }
+
+    .speed-card {
+        padding: 22px;
+    }
+
+    .upgrade-cta {
+        padding: 30px 22px;
+    }
+
+    .upgrade-cta .col-lg-4 {
+        text-align: left !important;
+        margin-top: 25px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .upgrade-page *,
+    .upgrade-page *::before,
+    .upgrade-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    
+<!-- =============== RAM & STORAGE UPGRADE =============== -->
+<section class="upgrade-page">
+
+    <!-- HERO SECTION -->
+    <div class="upgrade-hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="upgrade-tag">
+                        <span class="upgrade-live-dot"></span>
+                        PERFORMANCE UPGRADE SOLUTIONS
+                    </div>
+
+                    <h1>
+                        Boost Your PC.<br>
+                        <span>Unlock More Power.</span>
+                    </h1>
+
+                    <p>
+                        Upgrade your computer with high-performance RAM
+                        and storage solutions. Experience faster boot times,
+                        smoother multitasking and improved system performance.
+                    </p>
+
+                    <div class="upgrade-actions">
+                        <a href="#upgrade-services" class="upgrade-btn">
+                            Explore Upgrades <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="Contact.html" class="upgrade-outline">
+                            Get Consultation
+                        </a>
+                    </div>
+
+                    <div class="upgrade-stats">
+                        <div>
+                            <h3>DDR4 / DDR5</h3>
+                            <span>Memory Solutions</span>
+                        </div>
+                        <div>
+                            <h3>SSD / HDD</h3>
+                            <span>Storage Solutions</span>
+                        </div>
+                        <div>
+                            <h3>Faster</h3>
+                            <span>System Performance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D HARDWARE VISUAL -->
+                <div class="col-lg-6">
+                    <div class="upgrade-visual">
+
+                        <div class="upgrade-glow"></div>
+                        <div class="upgrade-orbit upgrade-orbit-one"></div>
+                        <div class="upgrade-orbit upgrade-orbit-two"></div>
+
+                        <!-- RAM -->
+                        <div class="ram-module">
+                            <div class="ram-chip ram-chip-one"></div>
+                            <div class="ram-chip ram-chip-two"></div>
+                            <div class="ram-chip ram-chip-three"></div>
+                            <div class="ram-chip ram-chip-four"></div>
+                            <div class="ram-chip ram-chip-five"></div>
+                            <div class="ram-chip ram-chip-six"></div>
+                            <div class="ram-label">DDR5 MEMORY</div>
+                            <div class="ram-connectors">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+                        </div>
+
+                        <!-- SSD -->
+                        <div class="ssd-module">
+                            <div class="ssd-top">
+                                <i class="fas fa-microchip"></i>
+                                <span>NVMe SSD</span>
+                            </div>
+                            <div class="ssd-board">
+                                <div class="ssd-chip"></div>
+                                <div class="ssd-chip small"></div>
+                                <div class="ssd-line"></div>
+                            </div>
+                            <div class="ssd-connector">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+                        </div>
+
+                        <!-- FLOATING BADGES -->
+                        <div class="upgrade-float upgrade-float-one">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <strong>High Speed</strong>
+                                <small>Faster Performance</small>
+                            </div>
+                        </div>
+
+                        <div class="upgrade-float upgrade-float-two">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <strong>More Storage</strong>
+                                <small>Extra Space</small>
+                            </div>
+                        </div>
+
+                        <div class="upgrade-float upgrade-float-three">
+                            <i class="fas fa-memory"></i>
+                            <span>RAM UPGRADE</span>
+                        </div>
+
+                        <div class="upgrade-particle particle-one"></div>
+                        <div class="upgrade-particle particle-two"></div>
+                        <div class="upgrade-particle particle-three"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRUST BAR -->
+    <div class="container">
+        <div class="upgrade-trust">
+            <div><i class="fas fa-memory"></i> RAM Upgrades</div>
+            <div><i class="fas fa-hdd"></i> SSD & HDD Storage</div>
+            <div><i class="fas fa-tachometer-alt"></i> Better Performance</div>
+            <div><i class="fas fa-tools"></i> Upgrade Assistance</div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="container upgrade-section" id="upgrade-services">
+
+        <div class="upgrade-heading text-center">
+            <span>OUR UPGRADE SERVICES</span>
+            <h2>Give Your System a <b>Performance Boost</b></h2>
+            <p>
+                Find the right memory and storage upgrades
+                to improve your computer's capabilities.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <span class="upgrade-number">01</span>
+                    <h4>RAM Upgrade</h4>
+                    <p>
+                        Increase system memory for smoother multitasking,
+                        improved responsiveness and better performance.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <span class="upgrade-number">02</span>
+                    <h4>DDR4 & DDR5 RAM</h4>
+                    <p>
+                        Choose compatible DDR4 and DDR5 memory
+                        modules for desktops and laptops.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <span class="upgrade-number">03</span>
+                    <h4>SSD Upgrade</h4>
+                    <p>
+                        Switch to SSD storage for faster boot times,
+                        quicker application loading and file access.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <span class="upgrade-number">04</span>
+                    <h4>Hard Disk Upgrade</h4>
+                    <p>
+                        Expand your storage capacity with suitable
+                        hard drives for files, media and backups.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <span class="upgrade-number">05</span>
+                    <h4>Laptop Storage Upgrade</h4>
+                    <p>
+                        Improve laptop performance with compatible
+                        RAM and SSD upgrade options.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="upgrade-card">
+                    <div class="upgrade-card-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <span class="upgrade-number">06</span>
+                    <h4>Desktop Performance Upgrade</h4>
+                    <p>
+                        Upgrade desktop memory and storage to support
+                        demanding workloads and everyday computing.
+                    </p>
+                    <a href="Contact.html">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PERFORMANCE COMPARISON -->
+    <div class="upgrade-performance">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                    <div class="upgrade-heading upgrade-heading-left">
+                        <span>WHY UPGRADE YOUR SYSTEM?</span>
+                        <h2>Old System? <b>Give It New Life.</b></h2>
+                    </div>
+
+                    <p class="upgrade-description">
+                        The right RAM and storage upgrades can make
+                        a compatible computer feel more responsive,
+                        reduce loading delays and improve everyday productivity.
+                    </p>
+
+                    <div class="upgrade-benefit">
+                        <div class="benefit-icon"><i class="fas fa-rocket"></i></div>
+                        <div>
+                            <h5>Faster Boot & Loading</h5>
+                            <p>Enjoy quicker startup and application loading with suitable SSD storage.</p>
+                        </div>
+                    </div>
+
+                    <div class="upgrade-benefit">
+                        <div class="benefit-icon"><i class="fas fa-layer-group"></i></div>
+                        <div>
+                            <h5>Smoother Multitasking</h5>
+                            <p>Additional compatible RAM helps manage more applications together.</p>
+                        </div>
+                    </div>
+
+                    <div class="upgrade-benefit">
+                        <div class="benefit-icon"><i class="fas fa-folder-open"></i></div>
+                        <div>
+                            <h5>More Storage Capacity</h5>
+                            <p>Get extra space for documents, software, photos and media.</p>
+                        </div>
+                    </div>
+
+                    <div class="upgrade-benefit">
+                        <div class="benefit-icon"><i class="fas fa-cogs"></i></div>
+                        <div>
+                            <h5>Compatibility Guidance</h5>
+                            <p>Choose memory and storage based on your system specifications.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERFORMANCE VISUAL -->
+                <div class="col-lg-6">
+                    <div class="upgrade-speed-visual">
+
+                        <div class="speed-card">
+                            <div class="speed-card-top">
+                                <span>SYSTEM PERFORMANCE</span>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+
+                            <div class="speed-item">
+                                <div class="speed-label">
+                                    <span>HDD Storage</span>
+                                    <small>Traditional Storage</small>
+                                </div>
+                                <div class="speed-track">
+                                    <div class="speed-progress hdd-progress"></div>
+                                </div>
+                            </div>
+
+                            <div class="speed-item">
+                                <div class="speed-label">
+                                    <span>SSD Storage</span>
+                                    <small>Faster Storage Option</small>
+                                </div>
+                                <div class="speed-track">
+                                    <div class="speed-progress ssd-progress"></div>
+                                </div>
+                            </div>
+
+                            <div class="speed-item">
+                                <div class="speed-label">
+                                    <span>RAM Capacity</span>
+                                    <small>Multitasking Support</small>
+                                </div>
+                                <div class="speed-track">
+                                    <div class="speed-progress ram-progress"></div>
+                                </div>
+                            </div>
+
+                            <div class="speed-note">
+                                <i class="fas fa-info-circle"></i>
+                                Actual performance depends on hardware,
+                                configuration and system compatibility.
+                            </div>
+                        </div>
+
+                        <div class="speed-decoration speed-decoration-one"></div>
+                        <div class="speed-decoration speed-decoration-two"></div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container upgrade-section" id="upgrade-contact">
+        <div class="upgrade-cta">
+            <div class="upgrade-cta-glow"></div>
+
+            <div class="row align-items-center position-relative">
+                <div class="col-lg-8">
+                    <span>UPGRADE YOUR EXPERIENCE</span>
+                    <h2>Ready to Make Your Computer Faster?</h2>
+                    <p>
+                        Get expert guidance to choose the right RAM
+                        and storage upgrade for your device.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="tel:+917410184170" class="upgrade-cta-btn">
+                        <i class="fas fa-phone-alt"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- =============== END RAM & STORAGE UPGRADE =============== -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+
+ <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

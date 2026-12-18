@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support & Services | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+ 
+<style>
+
+/* ============================================
+   IT SUPPORT & SERVICES
+============================================ */
+
+.its-section {
+    --its-cyan: #00ddff;
+    --its-blue: #287dff;
+    --its-bg: #070b16;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--its-bg);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.its-section * {
+    box-sizing: border-box;
+}
+
+.its-container {
+    position: relative;
+    z-index: 2;
+}
+
+.its-bg-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(125px);
+    opacity: .16;
+    pointer-events: none;
+}
+
+.its-glow-one {
+    top: 5%;
+    left: -220px;
+    background: #116bff;
+}
+
+.its-glow-two {
+    top: 45%;
+    right: -220px;
+    background: #00ddff;
+}
+
+.its-grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(0, 221, 255, .14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 221, 255, .14) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+    pointer-events: none;
+}
+
+/* HERO */
+
+.its-hero-content {
+    padding: 50px 0;
+    animation: itsFadeUp 1s ease both;
+}
+
+.its-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(0, 221, 255, .3);
+    border-radius: 50px;
+    background: rgba(0, 221, 255, .07);
+    color: #8ceeff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.its-live-dot,
+.its-card-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 12px #00e5ff;
+    animation: itsPulse 1.5s infinite;
+}
+
+.its-hero-content h1 {
+    margin: 28px 0 20px;
+    font-size: clamp(39px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -2px;
+}
+
+.its-hero-content h1 span,
+.its-heading h2 span,
+.its-advantage-content h2 span {
+    display: block;
+    color: transparent;
+    background: linear-gradient(90deg, #00e5ff, #438cff, #00e5ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: itsGradient 5s linear infinite;
+}
+
+.its-hero-content > p {
+    max-width: 550px;
+    color: #9aabc1;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.its-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.its-btn-primary,
+.its-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 52px;
+    padding: 14px 23px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.its-btn-primary {
+    color: #00131d;
+    background: linear-gradient(110deg, #00e5ff, #438cff);
+    box-shadow: 0 8px 30px rgba(0, 221, 255, .2);
+}
+
+.its-btn-primary:hover {
+    color: #00131d;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 221, 255, .4);
+}
+
+.its-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(0, 221, 255, .4);
+    background: rgba(0, 221, 255, .04);
+}
+
+.its-btn-outline:hover {
+    color: #00ddff;
+    background: rgba(0, 221, 255, .12);
+    transform: translateY(-5px);
+}
+
+.its-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.its-trust-row span {
+    color: #a1b1c6;
+    font-size: 10px;
+}
+
+.its-trust-row i {
+    margin-right: 5px;
+    color: #00ddff;
+}
+
+/* 3D VISUAL */
+
+.its-hero-visual {
+    position: relative;
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    animation: itsFadeIn 1.2s ease both;
+}
+
+.its-orbit {
+    position: absolute;
+    border: 1px solid rgba(0, 221, 255, .18);
+    border-radius: 50%;
+    transform: rotateX(68deg) rotateZ(-25deg);
+}
+
+.its-orbit-one {
+    width: 450px;
+    height: 450px;
+    animation: itsOrbit 20s linear infinite;
+}
+
+.its-orbit-two {
+    width: 350px;
+    height: 350px;
+    border-style: dashed;
+    border-color: rgba(40, 125, 255, .35);
+    animation: itsOrbitReverse 23s linear infinite;
+}
+
+.its-platform {
+    position: absolute;
+    width: 430px;
+    height: 165px;
+    bottom: 80px;
+    transform: rotateX(62deg) rotateZ(-25deg);
+    transform-style: preserve-3d;
+}
+
+.its-platform-top {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(0, 221, 255, .45);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #142c46, #07111f);
+    box-shadow: 0 0 50px rgba(0, 221, 255, .13);
+}
+
+.its-platform-side {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 30px;
+    background: #081322;
+    border: 1px solid #17435d;
+    transform: rotateX(-90deg);
+    transform-origin: top;
+}
+
+/* MONITOR */
+
+.its-monitor {
+    position: absolute;
+    z-index: 3;
+    top: 80px;
+    left: 50%;
+    width: 280px;
+    transform: translateX(-50%) rotateY(-10deg);
+    transform-style: preserve-3d;
+    animation: itsMonitorFloat 5s ease-in-out infinite;
+}
+
+.its-monitor-frame {
+    padding: 10px;
+    border: 2px solid #355970;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #29455c, #08111d);
+    box-shadow: 15px 25px 50px rgba(0, 0, 0, .6),
+                0 0 30px rgba(0, 221, 255, .12);
+}
+
+.its-monitor-screen {
+    height: 195px;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 1px solid #235b79;
+    background: radial-gradient(circle at center, #143450, #050c17);
+}
+
+.its-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid rgba(0, 221, 255, .2);
+}
+
+.its-dashboard-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #00ddff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.its-dashboard-menu {
+    display: flex;
+    gap: 4px;
+}
+
+.its-dashboard-menu span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00ddff;
+}
+
+.its-dashboard-body {
+    padding: 12px;
+}
+
+.its-dashboard-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e7f7ff;
+    font-size: 10px;
+}
+
+.its-dashboard-title > span {
+    color: #00e5a8;
+    font-size: 7px;
+    font-weight: 800;
+}
+
+.its-dashboard-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.its-dashboard-stats > div {
+    display: grid;
+    grid-template-columns: 25px 1fr;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid rgba(0, 221, 255, .2);
+    border-radius: 5px;
+    background: rgba(0, 221, 255, .05);
+}
+
+.its-dashboard-stats i {
+    grid-row: span 2;
+    color: #00ddff;
+    font-size: 14px;
+}
+
+.its-dashboard-stats strong {
+    color: #fff;
+    font-size: 8px;
+}
+
+.its-dashboard-stats small {
+    color: #829bb3;
+    font-size: 7px;
+}
+
+.its-dashboard-ticket {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px;
+    border: 1px solid rgba(0, 221, 255, .18);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, .16);
+}
+
+.its-ticket-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+    background: rgba(0, 221, 255, .1);
+    color: #00ddff;
+    font-size: 11px;
+}
+
+.its-dashboard-ticket > div:nth-child(2) {
+    flex: 1;
+}
+
+.its-dashboard-ticket strong,
+.its-dashboard-ticket small {
+    display: block;
+}
+
+.its-dashboard-ticket strong {
+    color: #fff;
+    font-size: 7px;
+}
+
+.its-dashboard-ticket small {
+    margin-top: 2px;
+    color: #829bb3;
+    font-size: 6px;
+}
+
+.its-ticket-status {
+    color: #00e5a8;
+    font-size: 6px;
+    font-weight: 800;
+}
+
+.its-dashboard-progress {
+    margin-top: 10px;
+}
+
+.its-dashboard-progress > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    color: #a9c0d5;
+    font-size: 7px;
+}
+
+.its-dashboard-progress strong {
+    color: #00ddff;
+}
+
+.its-progress-line {
+    height: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #172d42;
+}
+
+.its-progress-line span {
+    display: block;
+    width: 88%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #00ddff, #287dff);
+    box-shadow: 0 0 10px #00ddff;
+    animation: itsProgress 2s ease-in-out infinite alternate;
+}
+
+.its-dashboard-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: #8fa9c0;
+    font-size: 6px;
+}
+
+.its-dashboard-bottom i {
+    margin-right: 3px;
+    color: #00e5a8;
+    font-size: 5px;
+}
+
+.its-monitor-neck {
+    width: 32px;
+    height: 40px;
+    margin: auto;
+    background: linear-gradient(90deg, #193248, #56738a, #182d40);
+}
+
+.its-monitor-base {
+    width: 110px;
+    height: 10px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(#56738a, #142a3d);
+}
+
+/* TECHNICIAN ILLUSTRATION */
+
+.its-technician {
+    position: absolute;
+    z-index: 4;
+    width: 120px;
+    height: 180px;
+    right: 4%;
+    bottom: 92px;
+    animation: itsTechnicianFloat 5s ease-in-out infinite;
+}
+
+.its-tech-head {
+    position: relative;
+    width: 65px;
+    height: 72px;
+    margin: auto;
+    border-radius: 45% 45% 43% 43%;
+    background: linear-gradient(135deg, #e9b58d, #b87955);
+    box-shadow: inset -8px -4px 10px rgba(75, 35, 20, .2);
+}
+
+.its-tech-hair {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: 56px;
+    height: 25px;
+    border-radius: 50% 50% 25% 25%;
+    background: #1c2735;
+}
+
+.its-tech-ear {
+    position: absolute;
+    top: 29px;
+    left: -5px;
+    width: 9px;
+    height: 17px;
+    border-radius: 50%;
+    background: #c78e6d;
+}
+
+.its-tech-face {
+    position: absolute;
+    top: 27px;
+    left: 15px;
+    display: flex;
+    gap: 17px;
+}
+
+.its-tech-eye {
+    width: 5px;
+    height: 4px;
+    border-radius: 50%;
+    background: #182331;
+}
+
+.its-tech-smile {
+    position: absolute;
+    top: 17px;
+    left: 8px;
+    width: 13px;
+    height: 6px;
+    border-bottom: 2px solid #7e3f36;
+    border-radius: 50%;
+}
+
+.its-tech-headset {
+    position: absolute;
+    top: 8px;
+    left: -5px;
+    width: 75px;
+    height: 60px;
+    border: 4px solid #00ddff;
+    border-bottom: 0;
+    border-radius: 45px 45px 0 0;
+}
+
+.its-tech-neck {
+    width: 24px;
+    height: 17px;
+    margin: -2px auto 0;
+    background: #c78e6d;
+}
+
+.its-tech-body {
+    position: relative;
+    width: 110px;
+    height: 85px;
+    margin: auto;
+    border-radius: 35px 35px 5px 5px;
+    background: linear-gradient(135deg, #1e5c87, #10243c);
+    box-shadow: inset -8px 0 12px rgba(0, 0, 0, .25);
+}
+
+.its-tech-shirt {
+    position: absolute;
+    top: 17px;
+    left: 39px;
+    color: #00ddff;
+    font-size: 22px;
+}
+
+.its-tech-arm {
+    position: absolute;
+    top: 14px;
+    width: 23px;
+    height: 70px;
+    border-radius: 20px;
+    background: linear-gradient(#236b9a, #102c48);
+}
+
+.its-arm-left {
+    left: -12px;
+    transform: rotate(18deg);
+}
+
+.its-arm-right {
+    right: -12px;
+    transform: rotate(-18deg);
+}
+
+/* FLOATING ICONS */
+
+.its-float-icon {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid rgba(0, 221, 255, .45);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #183b58, #091626);
+    color: #00ddff;
+    font-size: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    animation: itsFloat 4s ease-in-out infinite;
+}
+
+.its-icon-support { top: 8%; left: 7%; }
+.its-icon-tools { top: 22%; right: 1%; animation-delay: .7s; }
+.its-icon-shield { bottom: 17%; left: 5%; animation-delay: 1.2s; }
+.its-icon-network { top: 5%; right: 18%; animation-delay: 1.7s; }
+
+/* FLOATING CARDS */
+
+.its-float-card {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 15px;
+    border: 1px solid rgba(0, 221, 255, .25);
+    border-radius: 12px;
+    background: rgba(10, 25, 42, .94);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .4);
+    backdrop-filter: blur(12px);
+    animation: itsFloat 5s ease-in-out infinite;
+}
+
+.its-float-card strong,
+.its-float-card small {
+    display: block;
+}
+
+.its-float-card strong {
+    color: #fff;
+    font-size: 10px;
+}
+
+.its-float-card small {
+    margin-top: 3px;
+    color: #8ea5bd;
+    font-size: 8px;
+}
+
+.its-card-top {
+    top: 35%;
+    left: -3%;
+}
+
+.its-card-bottom {
+    right: -4%;
+    bottom: 12%;
+}
+
+.its-card-bottom > i {
+    color: #00e5a8;
+    font-size: 21px;
+}
+
+/* HEADINGS */
+
+.its-heading {
+    max-width: 720px;
+    margin: 95px auto 50px;
+}
+
+.its-subtitle {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #00ddff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.its-heading h2,
+.its-advantage-content h2 {
+    margin-bottom: 18px;
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.its-heading h2 span {
+    display: inline;
+}
+
+.its-heading p {
+    color: #91a3b9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* SERVICE CARDS */
+
+.its-service-card {
+    position: relative;
+    height: 100%;
+    min-height: 265px;
+    overflow: hidden;
+    padding: 29px;
+    border: 1px solid rgba(100, 160, 210, .15);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #111f34, #0a1221);
+    transition: .4s ease;
+}
+
+.its-service-card::before {
+    content: "";
+    position: absolute;
+    top: -110px;
+    right: -100px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #00ddff;
+    filter: blur(75px);
+    opacity: 0;
+    transition: .4s;
+}
+
+.its-service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 221, 255, .55);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .35),
+                0 0 25px rgba(0, 221, 255, .08);
+}
+
+.its-service-card:hover::before {
+    opacity: .2;
+}
+
+.its-service-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(0, 221, 255, .3);
+    border-radius: 15px;
+    background: rgba(0, 221, 255, .08);
+    color: #00ddff;
+    font-size: 24px;
+    transition: .4s;
+}
+
+.its-service-card:hover .its-service-icon {
+    transform: rotateY(180deg);
+    background: #00ddff;
+    color: #07111d;
+}
+
+.its-card-number {
+    position: absolute;
+    top: 17px;
+    right: 22px;
+    color: rgba(255, 255, 255, .06);
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.its-service-card h4 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.its-service-card p {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    color: #91a3b9;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.its-service-card a {
+    position: relative;
+    z-index: 1;
+    color: #00ddff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.its-service-card a i {
+    margin-left: 5px;
+    transition: .3s;
+}
+
+.its-service-card a:hover i {
+    transform: translateX(6px);
+}
+
+/* ADVANTAGE SECTION */
+
+.its-advantage-section {
+    position: relative;
+    margin-top: 110px;
+    padding: 90px 0;
+    border-top: 1px solid rgba(0, 221, 255, .1);
+    border-bottom: 1px solid rgba(0, 221, 255, .1);
+    background: linear-gradient(110deg, #0d2037, #091322);
+}
+
+.its-advantage-visual {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.its-advantage-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(0, 221, 255, .28);
+    border-radius: 50%;
+    transform: rotateX(65deg) rotateZ(-20deg);
+    animation: itsOrbit 20s linear infinite;
+}
+
+.its-ring-two {
+    width: 245px;
+    height: 245px;
+    border-style: dashed;
+    animation: itsOrbitReverse 18s linear infinite;
+}
+
+.its-advantage-center {
+    position: absolute;
+    z-index: 3;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #00ddff;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #173e5c, #071426);
+    color: #00ddff;
+    box-shadow: 0 0 40px rgba(0, 221, 255, .2);
+    animation: itsCenterFloat 4s ease-in-out infinite;
+}
+
+.its-advantage-center i {
+    font-size: 40px;
+}
+
+.its-advantage-center span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.its-advantage-node {
+    position: absolute;
+    z-index: 4;
+    width: 78px;
+    height: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(0, 221, 255, .4);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #17364f, #091525);
+    color: #00ddff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+    animation: itsFloat 4s ease-in-out infinite;
+}
+
+.its-advantage-node i {
+    font-size: 22px;
+}
+
+.its-advantage-node small {
+    color: #d0e9f7;
+    font-size: 9px;
+}
+
+.its-node-one { top: 0; left: 38%; }
+.its-node-two { top: 30%; right: 0; animation-delay: .5s; }
+.its-node-three { bottom: 0; left: 38%; animation-delay: 1s; }
+.its-node-four { top: 30%; left: 0; animation-delay: 1.5s; }
+
+.its-advantage-content > p {
+    color: #91a3b9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.its-feature-list {
+    display: grid;
+    gap: 15px;
+    margin: 27px 0 32px;
+}
+
+.its-feature-list div {
+    color: #c3d2e3;
+    font-size: 12px;
+}
+
+.its-feature-list i {
+    width: 22px;
+    height: 22px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: rgba(0, 221, 255, .12);
+    color: #00ddff;
+    text-align: center;
+    line-height: 22px;
+}
+
+/* PROCESS */
+
+.its-process-row {
+    padding-bottom: 90px;
+}
+
+.its-process-card {
+    height: 100%;
+    padding: 28px 23px;
+    border: 1px solid rgba(100, 160, 210, .15);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #111f34, #0a1221);
+    transition: .35s;
+}
+
+.its-process-card:hover {
+    transform: translateY(-8px);
+    border-color: #00ddff;
+    box-shadow: 0 15px 35px rgba(0, 221, 255, .08);
+}
+
+.its-process-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: rgba(0, 221, 255, .1);
+    color: #00ddff;
+    font-size: 23px;
+}
+
+.its-process-card > span {
+    color: #00ddff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.its-process-card h5 {
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.its-process-card p {
+    margin: 0;
+    color: #91a3b9;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.its-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+    margin-bottom: 90px;
+    padding: 55px;
+    border: 1px solid rgba(0, 221, 255, .35);
+    border-radius: 22px;
+    background: linear-gradient(110deg, #102c47, #101b30);
+}
+
+.its-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.its-cta-content > span {
+    color: #00ddff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.its-cta-content h2 {
+    margin: 15px 0;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+}
+
+.its-cta-content p {
+    margin-bottom: 25px;
+    color: #98abc2;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.its-cta-graphic {
+    position: relative;
+    z-index: 2;
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 221, 255, .5);
+    border-radius: 30px;
+    background: rgba(0, 221, 255, .07);
+    color: #00ddff;
+    font-size: 65px;
+    animation: itsCenterFloat 4s ease-in-out infinite;
+}
+
+.its-cta-ring {
+    position: absolute;
+    inset: -15px;
+    border: 1px dashed rgba(0, 221, 255, .4);
+    border-radius: 35px;
+    animation: itsRotate 15s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes itsFadeUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes itsFadeIn {
+    from { opacity: 0; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes itsPulse {
+    50% { opacity: .4; box-shadow: 0 0 4px #00ddff; }
+}
+
+@keyframes itsGradient {
+    to { background-position: 200% center; }
+}
+
+@keyframes itsOrbit {
+    to { transform: rotateX(68deg) rotateZ(335deg); }
+}
+
+@keyframes itsOrbitReverse {
+    to { transform: rotateX(68deg) rotateZ(-325deg); }
+}
+
+@keyframes itsRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes itsFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -13px; }
+}
+
+@keyframes itsMonitorFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotateY(-10deg); }
+    50% { transform: translateX(-50%) translateY(-12px) rotateY(-6deg); }
+}
+
+@keyframes itsTechnicianFloat {
+    0%, 100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-10px) rotateY(5deg); }
+}
+
+@keyframes itsProgress {
+    from { width: 65%; }
+    to { width: 92%; }
+}
+
+@keyframes itsCenterFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .its-hero-content {
+        padding: 65px 0 20px;
+        text-align: center;
+    }
+
+    .its-hero-content > p {
+        margin: auto;
+    }
+
+    .its-hero-actions,
+    .its-trust-row {
+        justify-content: center;
+    }
+
+    .its-hero-visual {
+        min-height: 550px;
+    }
+
+    .its-advantage-section {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .its-hero-content h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .its-badge {
+        font-size: 9px;
+    }
+
+    .its-hero-visual {
+        min-height: 450px;
+        transform: scale(.84);
+        transform-origin: top center;
+        margin-bottom: -60px;
+    }
+
+    .its-monitor {
+        top: 65px;
+        width: 250px;
+    }
+
+    .its-monitor-screen {
+        height: 180px;
+    }
+
+    .its-technician {
+        right: 0;
+        bottom: 85px;
+        transform: scale(.85);
+    }
+
+    .its-platform {
+        width: 350px;
+        bottom: 60px;
+    }
+
+    .its-orbit-one {
+        width: 350px;
+        height: 350px;
+    }
+
+    .its-orbit-two {
+        width: 280px;
+        height: 280px;
+    }
+
+    .its-float-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .its-float-card {
+        padding: 9px 11px;
+    }
+
+    .its-card-top {
+        left: 0;
+    }
+
+    .its-card-bottom {
+        right: 0;
+    }
+
+    .its-heading {
+        margin: 65px auto 35px;
+    }
+
+    .its-service-card {
+        min-height: 240px;
+        padding: 24px;
+    }
+
+    .its-advantage-visual {
+        min-height: 350px;
+    }
+
+    .its-cta {
+        padding: 35px 25px;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .its-cta-graphic {
+        width: 110px;
+        height: 110px;
+        font-size: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .its-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .its-hero-content > p {
+        font-size: 12px;
+    }
+
+    .its-hero-actions {
+        flex-direction: column;
+    }
+
+    .its-btn-primary,
+    .its-btn-outline {
+        width: 100%;
+    }
+
+    .its-trust-row {
+        gap: 10px;
+    }
+
+    .its-trust-row span {
+        font-size: 9px;
+    }
+
+    .its-hero-visual {
+        min-height: 380px;
+        transform: scale(.68);
+        margin-left: -12%;
+        margin-right: -12%;
+        margin-bottom: -105px;
+    }
+
+    .its-heading h2 {
+        font-size: 28px;
+    }
+
+    .its-advantage-visual {
+        min-height: 300px;
+        transform: scale(.9);
+    }
+
+    .its-advantage-ring {
+        width: 270px;
+        height: 270px;
+    }
+
+    .its-ring-two {
+        width: 215px;
+        height: 215px;
+    }
+
+    .its-advantage-node {
+        width: 65px;
+        height: 65px;
+    }
+
+    .its-advantage-center {
+        width: 100px;
+        height: 100px;
+    }
+
+    .its-cta-content h2 {
+        font-size: 26px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .its-section *,
+    .its-section *::before,
+    .its-section *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+<!-- ============== IT SUPPORT & SERVICES START ============== -->
+<section class="its-section">
+
+    <div class="its-bg-glow its-glow-one"></div>
+    <div class="its-bg-glow its-glow-two"></div>
+    <div class="its-grid-bg"></div>
+
+    <!-- HERO SECTION -->
+    <div class="container its-container">
+        <div class="row align-items-center min-vh-100 py-5">
+
+            <div class="col-lg-6">
+                <div class="its-hero-content">
+
+                    <div class="its-badge">
+                        <span class="its-live-dot"></span>
+                        PROFESSIONAL IT SUPPORT SERVICES
+                    </div>
+
+                    <h1>
+                        Your Technology.
+                        <span>Our Responsibility.</span>
+                    </h1>
+
+                    <p>
+                        Keep your business running smoothly with reliable
+                        IT support and technical services. From troubleshooting
+                        and system maintenance to network support and IT
+                        management, we help minimize downtime and maximize
+                        productivity.
+                    </p>
+
+                    <div class="its-hero-actions">
+                        <a href="#its-services" class="its-btn-primary">
+                            Explore Our Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="tel:+917410184170" class="its-btn-outline">
+                            <i class="fas fa-headset"></i>
+                            Get IT Support
+                        </a>
+                    </div>
+
+                    <div class="its-trust-row">
+                        <span><i class="fas fa-check-circle"></i> Expert Technicians</span>
+                        <span><i class="fas fa-check-circle"></i> Reliable Support</span>
+                        <span><i class="fas fa-check-circle"></i> Business Focused</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3D SUPPORT DASHBOARD -->
+            <div class="col-lg-6">
+                <div class="its-hero-visual">
+
+                    <div class="its-orbit its-orbit-one"></div>
+                    <div class="its-orbit its-orbit-two"></div>
+
+                    <!-- Platform -->
+                    <div class="its-platform">
+                        <div class="its-platform-top"></div>
+                        <div class="its-platform-side"></div>
+                    </div>
+
+                    <!-- Main Monitor -->
+                    <div class="its-monitor">
+                        <div class="its-monitor-frame">
+
+                            <div class="its-monitor-screen">
+
+                                <div class="its-dashboard-header">
+                                    <div class="its-dashboard-logo">
+                                        <i class="fas fa-headset"></i>
+                                        <span>IT SUPPORT</span>
+                                    </div>
+                                    <div class="its-dashboard-menu">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+
+                                <div class="its-dashboard-body">
+
+                                    <div class="its-dashboard-title">
+                                        <strong>Support Dashboard</strong>
+                                        <span>LIVE</span>
+                                    </div>
+
+                                    <div class="its-dashboard-stats">
+                                        <div>
+                                            <i class="fas fa-desktop"></i>
+                                            <strong>Systems</strong>
+                                            <small>Monitoring</small>
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-shield-alt"></i>
+                                            <strong>Security</strong>
+                                            <small>Protected</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="its-dashboard-ticket">
+                                        <div class="its-ticket-icon">
+                                            <i class="fas fa-ticket-alt"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Technical Support</strong>
+                                            <small>Issue management</small>
+                                        </div>
+                                        <span class="its-ticket-status">ACTIVE</span>
+                                    </div>
+
+                                    <div class="its-dashboard-progress">
+                                        <div>
+                                            <span>System Health</span>
+                                            <strong>OPTIMIZED</strong>
+                                        </div>
+                                        <div class="its-progress-line">
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="its-dashboard-bottom">
+                                        <span><i class="fas fa-circle"></i> Network</span>
+                                        <span><i class="fas fa-circle"></i> Devices</span>
+                                        <span><i class="fas fa-circle"></i> Support</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="its-monitor-neck"></div>
+                        <div class="its-monitor-base"></div>
+                    </div>
+
+                    <!-- 3D Technician -->
+                    <div class="its-technician">
+                        <div class="its-tech-head">
+                            <div class="its-tech-hair"></div>
+                            <div class="its-tech-ear"></div>
+                            <div class="its-tech-face">
+                                <span class="its-tech-eye"></span>
+                                <span class="its-tech-eye"></span>
+                                <span class="its-tech-smile"></span>
+                            </div>
+                            <div class="its-tech-headset"></div>
+                        </div>
+
+                        <div class="its-tech-neck"></div>
+
+                        <div class="its-tech-body">
+                            <div class="its-tech-shirt">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="its-tech-arm its-arm-left"></div>
+                            <div class="its-tech-arm its-arm-right"></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Icons -->
+                    <div class="its-float-icon its-icon-support">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <div class="its-float-icon its-icon-tools">
+                        <i class="fas fa-tools"></i>
+                    </div>
+
+                    <div class="its-float-icon its-icon-shield">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div class="its-float-icon its-icon-network">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+
+                    <!-- Floating Cards -->
+                    <div class="its-float-card its-card-top">
+                        <span class="its-card-dot"></span>
+                        <div>
+                            <strong>Technical Support</strong>
+                            <small>Expert Assistance</small>
+                        </div>
+                    </div>
+
+                    <div class="its-float-card its-card-bottom">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>System Maintenance</strong>
+                            <small>Performance Focused</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SERVICE INTRO -->
+    <div class="container its-container" id="its-services">
+
+        <div class="its-heading text-center">
+            <span class="its-subtitle">WHAT WE DO</span>
+            <h2>Complete <span>IT Support & Services</span></h2>
+            <p>
+                Comprehensive technical support to maintain,
+                protect and improve your business IT environment.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <span class="its-card-number">01</span>
+                    <h4>IT Helpdesk Support</h4>
+                    <p>
+                        Technical assistance for employees, system issues,
+                        user queries and day-to-day IT requirements.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <span class="its-card-number">02</span>
+                    <h4>Desktop & Laptop Support</h4>
+                    <p>
+                        Computer troubleshooting, hardware diagnostics,
+                        operating system issues and device maintenance.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <span class="its-card-number">03</span>
+                    <h4>Network & Connectivity Support</h4>
+                    <p>
+                        Network troubleshooting, LAN connectivity,
+                        router, switch and internet-related assistance.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <span class="its-card-number">04</span>
+                    <h4>Server Support & Maintenance</h4>
+                    <p>
+                        Server monitoring, troubleshooting, configuration
+                        and maintenance for business infrastructure.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span class="its-card-number">05</span>
+                    <h4>Hardware Repair & Maintenance</h4>
+                    <p>
+                        Hardware diagnostics, component replacement,
+                        system upgrades and preventive maintenance.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span class="its-card-number">06</span>
+                    <h4>IT Security Support</h4>
+                    <p>
+                        Antivirus assistance, security updates,
+                        endpoint protection and system security checks.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <span class="its-card-number">07</span>
+                    <h4>AMC & Annual Maintenance</h4>
+                    <p>
+                        Planned maintenance, regular system checks
+                        and ongoing IT infrastructure support.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <span class="its-card-number">08</span>
+                    <h4>Data Backup & Recovery</h4>
+                    <p>
+                        Backup planning, storage assistance and
+                        recovery support to help protect important data.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="its-service-card">
+                    <div class="its-service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <span class="its-card-number">09</span>
+                    <h4>Remote IT Support</h4>
+                    <p>
+                        Remote troubleshooting, software assistance
+                        and technical guidance for supported systems.
+                    </p>
+                    <a href="Contact.html">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SUPPORT ADVANTAGES -->
+    <div class="its-advantage-section">
+        <div class="container its-container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <div class="its-advantage-visual">
+
+                        <div class="its-advantage-ring"></div>
+                        <div class="its-advantage-ring its-ring-two"></div>
+
+                        <div class="its-advantage-center">
+                            <i class="fas fa-headset"></i>
+                            <span>IT CARE</span>
+                        </div>
+
+                        <div class="its-advantage-node its-node-one">
+                            <i class="fas fa-desktop"></i>
+                            <small>Systems</small>
+                        </div>
+
+                        <div class="its-advantage-node its-node-two">
+                            <i class="fas fa-shield-alt"></i>
+                            <small>Security</small>
+                        </div>
+
+                        <div class="its-advantage-node its-node-three">
+                            <i class="fas fa-server"></i>
+                            <small>Servers</small>
+                        </div>
+
+                        <div class="its-advantage-node its-node-four">
+                            <i class="fas fa-wifi"></i>
+                            <small>Network</small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="its-advantage-content">
+
+                        <span class="its-subtitle">YOUR TECHNOLOGY PARTNER</span>
+
+                        <h2>
+                            Less Downtime.
+                            <span>More Productivity.</span>
+                        </h2>
+
+                        <p>
+                            Technology problems can interrupt business
+                            operations. Our IT support approach focuses on
+                            resolving technical issues, maintaining systems
+                            and helping your team work efficiently.
+                        </p>
+
+                        <div class="its-feature-list">
+                            <div><i class="fas fa-check"></i> Proactive system maintenance</div>
+                            <div><i class="fas fa-check"></i> Structured troubleshooting process</div>
+                            <div><i class="fas fa-check"></i> Hardware and software assistance</div>
+                            <div><i class="fas fa-check"></i> Flexible support solutions</div>
+                        </div>
+
+                        <a href="Contact.html" class="its-btn-primary">
+                            Talk to Our IT Team
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- WORK PROCESS -->
+    <div class="container its-container">
+
+        <div class="its-heading text-center">
+            <span class="its-subtitle">HOW WE WORK</span>
+            <h2>Our IT Support <span>Process</span></h2>
+            <p>
+                A clear and organized process to identify,
+                resolve and prevent technology issues.
+            </p>
+        </div>
+
+        <div class="row g-4 its-process-row">
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="its-process-card">
+                    <div class="its-process-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <span>STEP 01</span>
+                    <h5>Issue Identification</h5>
+                    <p>Understand the problem and identify the technical requirements.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="its-process-card">
+                    <div class="its-process-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <span>STEP 02</span>
+                    <h5>Diagnosis & Analysis</h5>
+                    <p>Analyze the issue and determine the appropriate solution.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="its-process-card">
+                    <div class="its-process-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span>STEP 03</span>
+                    <h5>Resolution & Testing</h5>
+                    <p>Implement the fix and verify that the system works correctly.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="its-process-card">
+                    <div class="its-process-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>STEP 04</span>
+                    <h5>Monitoring & Maintenance</h5>
+                    <p>Provide ongoing maintenance to support system reliability.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container its-container">
+        <div class="its-cta">
+
+            <div class="its-cta-content">
+                <span>NEED PROFESSIONAL IT ASSISTANCE?</span>
+                <h2>Let's Keep Your Business Running Smoothly.</h2>
+                <p>
+                    Get dependable technical assistance for your
+                    business systems, hardware and IT infrastructure.
+                </p>
+
+                <a href="tel:+917410184170" class="its-btn-primary">
+                    <i class="fas fa-phone-alt"></i>
+                     Get In Touch
+                </a>
+            </div>
+
+            <div class="its-cta-graphic">
+                <i class="fas fa-headset"></i>
+                <div class="its-cta-ring"></div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- ============== IT SUPPORT & SERVICES END ============== -->
+
+
+
+<!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+
+   <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hardwareElements = document.querySelectorAll(
+                ".ch-product-card, .ch-feature-item, .ch-why-visual, .ch-cta-box"
+            );
+
+            if (!("IntersectionObserver" in window)) return;
+
+            const hardwareObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("ch-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            hardwareElements.forEach(element => {
+
+                element.classList.add("ch-reveal");
+
+                hardwareObserver.observe(element);
+
+            });
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

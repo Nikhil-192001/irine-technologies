@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | IRINE TECHNOLOGIES</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="assets\css\style.css" rel="stylesheet">
+
+
+    <style>
+        /* ================= CAREER SECTION ================= */
+
+        .career-section {
+            background: #071426;
+            color: #fff;
+            padding: 110px 0 80px;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .career-section::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #087bff;
+            filter: blur(180px);
+            opacity: .16;
+            top: 5%;
+            left: -200px;
+            border-radius: 50%;
+        }
+
+        .career-section::after {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #00d4ff;
+            filter: blur(180px);
+            opacity: .12;
+            bottom: 5%;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .career-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HERO */
+
+        .career-hero {
+            min-height: 550px;
+        }
+
+        .career-tag {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid rgba(0, 195, 255, .4);
+            border-radius: 30px;
+            color: #00d4ff;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .career-content h1 {
+            font-size: clamp(32px, 4.5vw, 55px);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 22px;
+        }
+
+        .career-content h1 span,
+        .career-heading h2 span {
+            color: #00c8ff;
+        }
+
+        .career-content p {
+            color: #aebdd0;
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 540px;
+        }
+
+        .career-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .career-btn,
+        .career-outline-btn {
+            padding: 14px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .career-btn {
+            color: #071426;
+            background: #00d4ff;
+        }
+
+        .career-btn:hover {
+            color: #fff;
+            background: #087bff;
+            transform: translateY(-4px);
+        }
+
+        .career-outline-btn {
+            color: #fff;
+            border: 1px solid #00c8ff;
+        }
+
+        .career-outline-btn:hover {
+            background: #00c8ff;
+            color: #071426;
+        }
+
+        .career-stats {
+            display: flex;
+            gap: 45px;
+            margin-top: 45px;
+            flex-wrap: wrap;
+        }
+
+        .career-stats h3 {
+            font-size: 23px;
+            color: #00d4ff;
+            font-weight: 700;
+        }
+
+        .career-stats span {
+            font-size: 11px;
+            color: #aebdd0;
+        }
+
+
+        /* ================= 3D VISUAL ================= */
+
+        .career-visual {
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .career-3d-card {
+            width: 290px;
+            height: 350px;
+            border-radius: 25px;
+            border: 1px solid rgba(0, 212, 255, .5);
+            background: linear-gradient(145deg,
+                    rgba(18, 51, 86, .95),
+                    rgba(5, 17, 37, .98));
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .5),
+                inset 0 0 30px rgba(0, 212, 255, .1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: cardFloat 5s ease-in-out infinite;
+        }
+
+        .card-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: #00d4ff;
+            filter: blur(100px);
+            opacity: .2;
+            top: 0;
+        }
+
+        .career-card-icon {
+            width: 85px;
+            height: 85px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00d4ff, #087bff);
+            color: #fff;
+            font-size: 35px;
+            box-shadow: 0 10px 35px rgba(0, 180, 255, .4);
+            transform: translateZ(50px);
+            margin-bottom: 30px;
+        }
+
+        .career-3d-card h2 {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            transform: translateZ(35px);
+        }
+
+        .career-3d-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #00d4ff;
+            transform: translateZ(40px);
+        }
+
+        .career-3d-card p {
+            color: #b4c8dc;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .career-card-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #00d4ff;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: rotateY(-8deg) rotateX(5deg) translateY(0);
+            }
+
+            50% {
+                transform: rotateY(8deg) rotateX(-5deg) translateY(-18px);
+            }
+        }
+
+        /* ORBITS */
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(0, 212, 255, .3);
+            border-radius: 50%;
+            transform: rotate(-25deg);
+        }
+
+        .orbit-one {
+            width: 420px;
+            height: 180px;
+            animation: orbitRotate 12s linear infinite;
+        }
+
+        .orbit-two {
+            width: 360px;
+            height: 300px;
+            border-color: rgba(0, 212, 255, .15);
+            animation: orbitRotate 15s linear infinite reverse;
+        }
+
+        @keyframes orbitRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* FLOATING ICONS */
+
+        .floating-shape {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background: rgba(8, 123, 255, .16);
+            border: 1px solid rgba(0, 212, 255, .6);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00d4ff;
+            font-size: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            z-index: 4;
+        }
+
+        .shape-one {
+            top: 35px;
+            left: 10%;
+            animation: floating 4s infinite ease-in-out;
+        }
+
+        .shape-two {
+            right: 5%;
+            top: 90px;
+            animation: floating 5s infinite ease-in-out;
+        }
+
+        .shape-three {
+            bottom: 70px;
+            left: 8%;
+            animation: floating 4.5s infinite ease-in-out;
+        }
+
+        .shape-four {
+            bottom: 40px;
+            right: 8%;
+            animation: floating 3.5s infinite ease-in-out;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-22px) rotate(12deg);
+            }
+        }
+
+        .visual-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 212, 255, .06);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+
+        /* ================= WHY JOIN US ================= */
+
+        .career-why {
+            padding: 90px 0 70px;
+        }
+
+        .career-heading {
+            margin-bottom: 45px;
+        }
+
+        .career-heading>span {
+            color: #00d4ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .career-heading h2 {
+            font-size: clamp(25px, 3vw, 36px);
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .career-heading p {
+            color: #aebdd0;
+            font-size: 14px;
+        }
+
+        .career-benefit {
+            height: 100%;
+            padding: 35px 28px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .035);
+            border: 1px solid rgba(0, 212, 255, .17);
+            transition: .4s;
+            transform-style: preserve-3d;
+        }
+
+        .career-benefit:hover {
+            transform: translateY(-12px) rotateX(4deg);
+            background: rgba(0, 125, 255, .12);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+        }
+
+        .benefit-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00d4ff;
+            background: rgba(0, 212, 255, .12);
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        .career-benefit h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .career-benefit p {
+            color: #aebdd0;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 0;
+        }
+
+
+        /* ================= JOB CARDS ================= */
+
+        .career-positions {
+            padding: 65px 0;
+        }
+
+        .job-card {
+            height: 100%;
+            padding: 30px 25px;
+            background: linear-gradient(145deg,
+                    rgba(19, 48, 79, .8),
+                    rgba(7, 20, 38, .9));
+            border: 1px solid rgba(0, 212, 255, .2);
+            border-radius: 16px;
+            transition: .4s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-12px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 150, 255, .13);
+        }
+
+        .job-icon {
+            height: 65px;
+            width: 65px;
+            background: linear-gradient(135deg, #00d4ff, #087bff);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 16px;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        .job-type {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .job-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .job-card p {
+            font-size: 13px;
+            color: #aebdd0;
+            line-height: 1.8;
+            min-height: 75px;
+        }
+
+        .job-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            color: #b7c7d9;
+            font-size: 11px;
+        }
+
+        .job-details i {
+            color: #00d4ff;
+            margin-right: 5px;
+        }
+
+        .job-card>a {
+            display: inline-block;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .job-card>a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+
+        /* ================= BOTTOM CTA ================= */
+
+        .career-cta {
+            padding: 40px;
+            border-radius: 18px;
+            background: linear-gradient(110deg, #0756a5, #087bff, #00bde8);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 40px;
+            box-shadow: 0 15px 45px rgba(0, 120, 255, .2);
+        }
+
+        .career-cta h2 {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .career-cta p {
+            font-size: 13px;
+            margin: 10px 0 0;
+            color: #e1f4ff;
+        }
+
+        .career-cta a {
+            background: #fff;
+            color: #0756a5;
+            padding: 15px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .career-cta a:hover {
+            background: #071426;
+            color: #00d4ff;
+            transform: translateY(-4px);
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .career-section {
+                padding-top: 90px;
+            }
+
+            .career-content {
+                text-align: center;
+            }
+
+            .career-content p {
+                margin: auto;
+            }
+
+            .career-buttons,
+            .career-stats {
+                justify-content: center;
+            }
+
+            .career-visual {
+                margin-top: 50px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .career-section {
+                padding: 75px 0 50px;
+            }
+
+            .career-hero {
+                min-height: auto;
+            }
+
+            .career-content h1 {
+                font-size: 32px;
+            }
+
+            .career-content p {
+                font-size: 13px;
+            }
+
+            .career-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .career-btn,
+            .career-outline-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .career-stats {
+                gap: 22px;
+            }
+
+            .career-stats h3 {
+                font-size: 19px;
+            }
+
+            .career-stats span {
+                font-size: 10px;
+            }
+
+            .career-visual {
+                height: 390px;
+                transform: scale(.9);
+                margin: 20px -15px;
+            }
+
+            .career-3d-card {
+                width: 250px;
+                height: 310px;
+            }
+
+            .orbit-one {
+                width: 320px;
+                height: 150px;
+            }
+
+            .orbit-two {
+                width: 300px;
+                height: 250px;
+            }
+
+            .floating-shape {
+                width: 50px;
+                height: 50px;
+                font-size: 19px;
+            }
+
+            .career-why {
+                padding-top: 50px;
+            }
+
+            .career-cta {
+                padding: 30px 20px;
+                text-align: center;
+                flex-direction: column;
+            }
+
+            .career-cta h2 {
+                font-size: 21px;
+            }
+
+            .career-cta a {
+                white-space: normal;
+            }
+
+        }
+
+        /* Accessibility: reduce motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .career-section *,
+            .career-section *::before,
+            .career-section *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <style>
+        .application-section {
+            padding: 80px 0;
+            background: #071426;
+            color: #fff;
+        }
+
+        .application-tag {
+            color: #00d4ff;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .application-section h2 {
+            font-size: 35px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .application-section h2 span {
+            color: #00d4ff;
+        }
+
+        .application-section p {
+            color: #aebdd0;
+        }
+
+        .application-box {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            border: 1px solid rgba(0, 212, 255, .3);
+            border-radius: 18px;
+            background: #10233b;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+        }
+
+        .application-box label {
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .application-box .form-control,
+        .application-box .form-select {
+            background: #071426;
+            color: #fff;
+            border: 1px solid #29445f;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .application-box .form-control:focus,
+        .application-box .form-select:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, .2);
+        }
+
+        .application-box .form-control::placeholder {
+            color: #8497aa;
+        }
+
+        .application-box .form-select option {
+            background: #071426;
+            color: #fff;
+        }
+
+        .application-submit {
+            background: linear-gradient(90deg, #087bff, #00c8ff);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .application-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 180, 255, .3);
+        }
+
+        @media(max-width:576px) {
+            .application-box {
+                padding: 22px 16px;
+            }
+
+            .application-section h2 {
+                font-size: 27px;
+            }
+
+            .application-submit {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+       <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="career.html">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Solutions.html">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="outline-btn">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav><br><br>
+
+
+
+
+
+
+
+    <!-- ================= TEAM US SECTION ================= -->
+
+    <!-- ================= OUR TEAM SECTION ================= -->
+
+
+    <!-- ================= CAREER SECTION START ================= -->
+
+    <section class="career-section">
+        <div class="container">
+
+            <!-- Hero Content -->
+            <div class="row align-items-center career-hero">
+
+                <div class="col-lg-6 career-content">
+
+                    <span class="career-tag">
+                        <i class="fas fa-briefcase me-2"></i>
+                        BUILD YOUR FUTURE WITH US
+                    </span>
+
+                    <h1>
+                        Shape Your <span>Future</span><br>
+                        With IRINE TECHNOLOGIES
+                    </h1>
+
+                    <p>
+                        Join our innovative team and turn your passion for
+                        technology into meaningful achievements. Learn,
+                        grow, innovate, and build your career with us.
+                    </p>
+
+                    <div class="career-buttons">
+                        <a href="#open-positions" class="career-btn">
+                            Explore Opportunities
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+
+                        <a href="mailto:irinetechologies@gmail.com" class="career-outline-btn">
+                            Send Your Resume
+                        </a>
+                    </div>
+
+                    <div class="career-stats">
+                        <div>
+                            <h3>100%</h3>
+                            <span>Growth Mindset</span>
+                        </div>
+
+                        <div>
+                            <h3>24/7</h3>
+                            <span>Learning Culture</span>
+                        </div>
+
+                        <div>
+                            <h3>1 Team</h3>
+                            <span>One Vision</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 3D Animation -->
+                <div class="col-lg-6">
+
+                    <div class="career-visual">
+
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+
+                        <div class="floating-shape shape-one">
+                            <i class="fas fa-code"></i>
+                        </div>
+
+                        <div class="floating-shape shape-two">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+
+                        <div class="floating-shape shape-three">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+
+                        <div class="floating-shape shape-four">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+
+                        <div class="career-3d-card">
+
+                            <div class="card-glow"></div>
+
+                            <div class="career-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+
+                            <h2>YOUR FUTURE</h2>
+                            <h3>STARTS HERE</h3>
+
+                            <p>
+                                Innovate. Collaborate. Grow.
+                            </p>
+
+                            <div class="career-card-bottom">
+                                <span>IRINE TECHNOLOGIES</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="visual-circle"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Why Join Us -->
+            <div class="career-why">
+
+                <div class="text-center career-heading">
+                    <span>WHY WORK WITH US</span>
+                    <h2>Grow Beyond Your <span>Limits</span></h2>
+                    <p>
+                        We create opportunities for talented people to
+                        learn, innovate and achieve more.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="career-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4>Continuous Learning</h4>
+                            <p>
+                                Improve your skills with new technologies,
+                                practical experience and learning opportunities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="career-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-people-group"></i>
+                            </div>
+                            <h4>Collaborative Culture</h4>
+                            <p>
+                                Work with passionate people, share ideas
+                                and create innovative technology solutions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="career-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Career Growth</h4>
+                            <p>
+                                Build your professional journey with
+                                opportunities to develop and advance.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Open Positions -->
+            <div class="career-positions" id="open-positions">
+
+                <div class="text-center career-heading">
+                    <span>JOIN OUR TEAM</span>
+                    <h2>Explore Career <span>Opportunities</span></h2>
+                    <p>
+                        Find your place in our growing technology team.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="job-card">
+                            <div class="job-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+
+                            <span class="job-type">IT & DEVELOPMENT</span>
+
+                            <h4>Web Developer</h4>
+
+                            <p>
+                                Help us create modern, responsive and
+                                user-friendly web experiences.
+                            </p>
+
+                            <div class="job-details">
+                                <span><i class="fas fa-location-dot"></i> Pune</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+
+                            <a href="mailto:irinetechologies@gmail.com?subject=Application%20for%20Web%20Developer">
+                                Apply Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="job-card">
+                            <div class="job-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+
+                            <span class="job-type">IT INFRASTRUCTURE</span>
+
+                            <h4>IT Support Engineer</h4>
+
+                            <p>
+                                Work with computer hardware, networking,
+                                troubleshooting and technical support.
+                            </p>
+
+                            <div class="job-details">
+                                <span><i class="fas fa-location-dot"></i> Pune</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+
+                            <a
+                                href="mailto:irinetechologies@gmail.com?subject=Application%20for%20IT%20Support%20Engineer">
+                                Apply Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="job-card">
+                            <div class="job-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+
+                            <span class="job-type">DIGITAL MARKETING</span>
+
+                            <h4>Digital Marketing Executive</h4>
+
+                            <p>
+                                Help businesses grow through SEO,
+                                digital campaigns and online marketing.
+                            </p>
+
+                            <div class="job-details">
+                                <span><i class="fas fa-location-dot"></i> Pune</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+
+                            <a href="mailto:irinetechologies@gmail.com?subject=Application%20for%20Digital%20Marketing">
+                                Apply Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="job-card">
+                            <div class="job-icon">
+                               <i class="fas fa-user-tie"></i>
+                            </div>
+
+                            <span class="job-type">HR (Human Resource)</span>
+
+                            <h4>Human Resource Administrator</h4>
+
+                            <p>
+                                Manage recruitment, employee records, HR operations, and workplace coordination to
+                                support organizational growth.
+                            </p>
+
+                            <div class="job-details">
+                                <span><i class="fas fa-location-dot"></i> Pune</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+
+                            <a href="mailto:irinetechologies@gmail.com?subject=Application%20for%20Human%20Resource">
+                                Apply Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="job-card">
+                            <div class="job-icon">
+                               <i class="fas fa-calculator"></i>
+                            </div>
+
+                            <span class="job-type">Accounts Assistant</span>
+
+                            <h4>Accounts Assistant Executive</h4>
+
+                            <p>
+                                Handle daily accounting tasks, maintain financial records, process invoices, and assist
+                                with reports and transactions.
+                            </p>
+
+                            <div class="job-details">
+                                <span><i class="fas fa-location-dot"></i> Pune</span>
+                                <span><i class="fas fa-clock"></i> Full Time</span>
+                            </div>
+
+                            <a href="mailto:irinetechologies@gmail.com?subject=Application%20for%20Digital%20Marketing">
+                                Apply Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bottom CTA -->
+            <div class="career-cta">
+
+                <div>
+                    <h2>Don't See Your Perfect Role?</h2>
+                    <p>
+                        We are always interested in connecting with talented people.
+                        Share your resume with us.
+                    </p>
+                </div>
+
+                <a href="mailto:irinetechologies@gmail.com?subject=Career%20Opportunity">
+                    Submit Your Resume
+                    <i class="fas fa-paper-plane ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAREER APPLICATION FORM -->
+
+    <section class="application-section" id="apply-now">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <span class="application-tag">JOIN OUR TEAM</span>
+                <h2>Apply For Your <span>Dream Job</span></h2>
+                <p>Submit your details and our team will contact you.</p>
+            </div>
+
+            <div class="application-box">
+
+                <form action="apply.php" method="POST" enctype="multipart/form-data">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" class="form-control" placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" class="form-control" placeholder="Enter your email"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Phone Number *</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="Enter phone number"
+                                pattern="[0-9+() -]{7,20}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Applying For *</label>
+                            <select name="position" class="form-select" required>
+                                <option value="">Select Position</option>
+                                <option>Web Developer</option>
+                                <option>IT Support Engineer</option>
+                                <option>Digital Marketing Executive</option>
+                                <option>HR (Human Resource)</option>
+                                <option>Accounts Assistant</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Experience *</label>
+                            <select name="experience" class="form-select" required>
+                                <option value="">Select Experience</option>
+                                <option>Fresher</option>
+                                <option>0-1 Years</option>
+                                <option>1-3 Years</option>
+                                <option>3-5 Years</option>
+                                <option>5+ Years</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Upload Resume (PDF/DOC/DOCX) *</label>
+                            <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label>Message</label>
+                            <textarea name="message" class="form-control" rows="4"
+                                placeholder="Tell us about yourself..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="application-submit">
+                                Submit Application
+                                <i class="fas fa-paper-plane ms-2"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CAREER SECTION END ================= -->
+
+
+    <!-- Floating Contact Buttons -->
+
+<div class="floating-contact-buttons">
+
+    <!-- Call Button -->
+    <a href="tel:+917410184170"
+       class="floating-call-btn"
+       aria-label="Call us">
+
+        <span class="floating-contact-tooltip">Call Us</span>
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/917410184170?text=Hello%20IRINE%20TECHNOLOGIES%2C%20I%20need%20your%20services."
+       class="floating-whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <span class="floating-contact-tooltip">WhatsApp Us</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</div>
+
+
+
+    <footer class="simple-footer">
+        <div class="container">
+
+            <div class="row g-4" style="text-align: left;">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand" href="index.html">IRINE<span> TECHNOLOGIES</span></a>
+                    <p>
+                        We provides reliable IT infrastructure, computer hardware, networking, security, and technical
+                        support solutions to keep your business running smoothly.
+                    </p>
+
+                    <div class="footer-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="Solutions.html">Solutions</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="IT-Hardware-Solutions.html">Hardware Support</a></li>
+                        <li><a href="Rental-Desktops-Laptops.html">Lease Workstation</a></li>
+                        <li><a href="cctv-surveillance.html">CCTV Installation</a></li>
+                        <li><a href="seo.html">SEO</a></li>
+                        <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="Web-Development.html">Web Development</a></li>
+                        <li><a href="App-Development.html">App Developement</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-location-dot text-info me-2"></i> 101, CTS No.278, Balaji Niwas, opp. Sakhlipir
+                        Talim, near Chacha Halwai Building, New Nana Peth, Ganesh Peth, Pune, Maharashtra 411002
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-info me-2"></i>
+                        <a href="tel:+917410184170" class="text-decoration-none text-light">
+                            +91 7410184170
+                        </a>
+                        <br>
+                        <span class="ms-4">
+                            <a href="tel:+917276303045" class="text-decoration-none text-light">
+                                +91 7276303045
+                            </a>
+                        </span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope text-info me-2"></i>
+                        <a href="mailto:irinetechologies@gmail.com" class="text-decoration-none text-light">
+                            irinetechologies@gmail.com
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 IRINE TECHNOLOGIES. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-secondary">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+
+</html>
